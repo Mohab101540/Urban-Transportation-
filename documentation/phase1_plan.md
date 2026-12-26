@@ -134,7 +134,7 @@ flowchart LR
 
 ## 8. Draft database
 
-The keys were tested in Phase 2. Road distance had to be added to the segment key, and four traffic segments need a series number.
+The keys were tested in Phase 2. The segment key is route, direction, route type, stop order, both stops and road distance, and four traffic segments need a series number.
 
 ```mermaid
 erDiagram

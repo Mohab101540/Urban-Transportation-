@@ -1,0 +1,331 @@
+{
+  "speed_repeats": {
+    "2023-01": {
+      "rows": 487693,
+      "trips_per_day": 234775,
+      "differ_only_in_stop_order": {
+        "groups": 491,
+        "rows": 982,
+        "groups_with_identical_values": 0,
+        "trips": 6593,
+        "routes": 3
+      },
+      "differ_only_in_road_distance": {
+        "groups": 14280,
+        "rows": 28663,
+        "groups_with_identical_values": 1,
+        "trips": 283723
+      }
+    },
+    "2023-02": {
+      "rows": 478440,
+      "trips_per_day": 236030,
+      "differ_only_in_stop_order": {
+        "groups": 477,
+        "rows": 954,
+        "groups_with_identical_values": 0,
+        "trips": 5874,
+        "routes": 3
+      },
+      "differ_only_in_road_distance": {
+        "groups": 6278,
+        "rows": 12575,
+        "groups_with_identical_values": 0,
+        "trips": 127474
+      }
+    },
+    "2023-03": {
+      "rows": 476320,
+      "trips_per_day": 241461,
+      "differ_only_in_stop_order": {
+        "groups": 479,
+        "rows": 958,
+        "groups_with_identical_values": 0,
+        "trips": 6895,
+        "routes": 3
+      },
+      "differ_only_in_road_distance": {
+        "groups": 5151,
+        "rows": 10307,
+        "groups_with_identical_values": 0,
+        "trips": 122157
+      }
+    },
+    "2023-04": {
+      "rows": 478206,
+      "trips_per_day": 234109,
+      "differ_only_in_stop_order": {
+        "groups": 0,
+        "rows": 0,
+        "groups_with_identical_values": 0,
+        "trips": 0,
+        "routes": 0
+      },
+      "differ_only_in_road_distance": {
+        "groups": 7233,
+        "rows": 14478,
+        "groups_with_identical_values": 0,
+        "trips": 148489
+      }
+    },
+    "2023-05": {
+      "rows": 479057,
+      "trips_per_day": 235081,
+      "differ_only_in_stop_order": {
+        "groups": 0,
+        "rows": 0,
+        "groups_with_identical_values": 0,
+        "trips": 0,
+        "routes": 0
+      },
+      "differ_only_in_road_distance": {
+        "groups": 6706,
+        "rows": 13434,
+        "groups_with_identical_values": 0,
+        "trips": 153217
+      }
+    },
+    "2023-06": {
+      "rows": 475408,
+      "trips_per_day": 237073,
+      "differ_only_in_stop_order": {
+        "groups": 73,
+        "rows": 146,
+        "groups_with_identical_values": 0,
+        "trips": 1034,
+        "routes": 4
+      },
+      "differ_only_in_road_distance": {
+        "groups": 5360,
+        "rows": 10724,
+        "groups_with_identical_values": 0,
+        "trips": 122244
+      }
+    },
+    "2023-07": {
+      "rows": 476390,
+      "trips_per_day": 228947,
+      "differ_only_in_stop_order": {
+        "groups": 0,
+        "rows": 0,
+        "groups_with_identical_values": 0,
+        "trips": 0,
+        "routes": 0
+      },
+      "differ_only_in_road_distance": {
+        "groups": 8563,
+        "rows": 17177,
+        "groups_with_identical_values": 0,
+        "trips": 175145
+      }
+    },
+    "2023-08": {
+      "rows": 531353,
+      "trips_per_day": 235546,
+      "differ_only_in_stop_order": {
+        "groups": 60093,
+        "rows": 120186,
+        "groups_with_identical_values": 22,
+        "trips": 970273,
+        "routes": 74
+      },
+      "differ_only_in_road_distance": {
+        "groups": 5082,
+        "rows": 10166,
+        "groups_with_identical_values": 0,
+        "trips": 100406
+      }
+    },
+    "2023-09": {
+      "rows": 483862,
+      "trips_per_day": 226718,
+      "differ_only_in_stop_order": {
+        "groups": 134,
+        "rows": 268,
+        "groups_with_identical_values": 0,
+        "trips": 1198,
+        "routes": 1
+      },
+      "differ_only_in_road_distance": {
+        "groups": 9504,
+        "rows": 19055,
+        "groups_with_identical_values": 0,
+        "trips": 191954
+      }
+    },
+    "2023-10": {
+      "rows": 477632,
+      "trips_per_day": 232626,
+      "differ_only_in_stop_order": {
+        "groups": 0,
+        "rows": 0,
+        "groups_with_identical_values": 0,
+        "trips": 0,
+        "routes": 0
+      },
+      "differ_only_in_road_distance": {
+        "groups": 6271,
+        "rows": 12555,
+        "groups_with_identical_values": 0,
+        "trips": 141744
+      }
+    },
+    "2023-11": {
+      "rows": 481255,
+      "trips_per_day": 230322,
+      "differ_only_in_stop_order": {
+        "groups": 74,
+        "rows": 148,
+        "groups_with_identical_values": 1,
+        "trips": 1054,
+        "routes": 4
+      },
+      "differ_only_in_road_distance": {
+        "groups": 7895,
+        "rows": 15826,
+        "groups_with_identical_values": 1,
+        "trips": 169096
+      }
+    },
+    "2023-12": {
+      "rows": 483431,
+      "trips_per_day": 221888,
+      "differ_only_in_stop_order": {
+        "groups": 495,
+        "rows": 990,
+        "groups_with_identical_values": 1,
+        "trips": 6266,
+        "routes": 4
+      },
+      "differ_only_in_road_distance": {
+        "groups": 9669,
+        "rows": 19371,
+        "groups_with_identical_values": 0,
+        "trips": 195724
+      }
+    }
+  },
+  "subway_gaps": {
+    "missing_station_hours": 85960,
+    "share_between_midnight_and_5am": 0.5043508608655188,
+    "missing_by_hour": {
+      "0": 6426,
+      "1": 10462,
+      "2": 12206,
+      "3": 9673,
+      "4": 4587,
+      "5": 2363,
+      "6": 2132,
+      "7": 2069,
+      "8": 2100,
+      "9": 2089,
+      "10": 2131,
+      "11": 2147,
+      "12": 2083,
+      "13": 2047,
+      "14": 1993,
+      "15": 1969,
+      "16": 1979,
+      "17": 2023,
+      "18": 2060,
+      "19": 2194,
+      "20": 2260,
+      "21": 2397,
+      "22": 2912,
+      "23": 3658
+    },
+    "gaps": 28734,
+    "hours_in_gaps_up_to_6h": 44111,
+    "hours_in_gaps_7_to_23h": 26628,
+    "hours_in_gaps_24h_or_more": 15221,
+    "stations_with_gap_24h_or_more": 100,
+    "longest_gaps": [
+      {
+        "station_complex_id": "114",
+        "start": "2023-08-31 19:00:00",
+        "hours": 106
+      },
+      {
+        "station_complex_id": "111",
+        "start": "2023-08-30 22:00:00",
+        "hours": 83
+      },
+      {
+        "station_complex_id": "247",
+        "start": "2023-05-26 22:00:00",
+        "hours": 78
+      },
+      {
+        "station_complex_id": "114",
+        "start": "2023-05-26 22:00:00",
+        "hours": 68
+      },
+      {
+        "station_complex_id": "252",
+        "start": "2023-05-27 13:00:00",
+        "hours": 62
+      }
+    ]
+  },
+  "clock_change_riders": {
+    "bus": {
+      "2023-03-12T01": 2592,
+      "2023-03-12T02": 0,
+      "2023-03-12T03": 1407,
+      "2023-10-29T01": 3820,
+      "2023-11-05T00": 6815,
+      "2023-11-05T01": 3632,
+      "2023-11-05T02": 799
+    },
+    "subway": {
+      "2023-03-12T01": 17964,
+      "2023-03-12T02": 0,
+      "2023-03-12T03": 13107,
+      "2023-10-29T01": 34844,
+      "2023-11-05T00": 38945,
+      "2023-11-05T01": 30374,
+      "2023-11-05T02": 6829
+    }
+  },
+  "bx18_riders_by_month": {
+    "2023-01": 6642
+  },
+  "paired_traffic_counts": {
+    "50963 WB": {
+      "pairs": 1139,
+      "correlation": 0.72,
+      "mean_volumes": [
+        70.0,
+        72.0
+      ]
+    },
+    "144019 WB": {
+      "pairs": 1337,
+      "correlation": 0.48,
+      "mean_volumes": [
+        197.4,
+        158.4
+      ]
+    },
+    "144024 SB": {
+      "pairs": 1152,
+      "correlation": -0.5,
+      "mean_volumes": [
+        226.3,
+        203.5
+      ]
+    },
+    "196368 EB": {
+      "pairs": 1139,
+      "correlation": 0.77,
+      "mean_volumes": [
+        77.0,
+        65.0
+      ]
+    }
+  },
+  "checksums": {
+    "files": 135,
+    "matching": 135
+  }
+}
