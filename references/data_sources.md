@@ -16,7 +16,7 @@ All sources were accessed on **27 December 2026**. Column names, row counts and 
 ### Terms of use
 
 - **S1 to S5 (data.ny.gov):** [OPEN-NY Terms of Use](https://data.ny.gov/download/77gx-ii52/application/pdf), last modified 8 March 2013. We read this document. Lawful reuse is allowed and attribution is not required. The State gives no warranty of accuracy. We cite the MTA anyway, as the course requires.
-- **S6 (NYC Open Data):** the older terms page we tried returned a 404 error. **To do in Phase 2:** find and read the current terms.
+- **S6 (NYC Open Data):** the city's [Open Data FAQ](https://www.nyc.gov/opendata/get-started/FAQs) says there are no restrictions on the use of Open Data. The general [NYC.gov terms](https://www.nyc.gov/main/terms-of-use) cover the website, reserve rights in its content and give no warranty. They do not mention Open Data datasets. We rely on the FAQ and cite NYC DOT.
 - None of the six datasets has a value in its portal licence field.
 
 ## Checks run

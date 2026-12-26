@@ -1,0 +1,70 @@
+source,column,rows,type,missing,min,max
+S1,transit_timestamp,3723000,str,0,2023-01-01T00:00:00.000,2023-12-31T23:00:00.000
+S1,bus_route,3723000,str,0,B1,X9
+S1,ridership,3723000,int64,0,0,3028
+S1,transfers,3723000,int64,0,0,635
+S2,year,5809047,int64,0,2023,2023
+S2,month,5809047,int64,0,1,12
+S2,timestamp,5809047,str,0,2023-01-01T00:00:00.000,2023-12-01T23:00:00.000
+S2,day_of_week,5809047,str,0,Friday,Wednesday
+S2,hour_of_day,5809047,int64,0,0,23
+S2,route_id,5809047,str,0,B1,X68
+S2,direction,5809047,str,0,E,W
+S2,borough,5809047,str,0,Bronx,Staten Island
+S2,route_type,5809047,str,0,Express,School Limited
+S2,stop_order,5809047,int64,0,1,124
+S2,timepoint_stop_id,5809047,int64,0,100014,992055
+S2,timepoint_stop_name,5809047,str,1176,1 AV/ E 97 ST,ZEREGA AV/CASTLE HILL AV
+S2,timepoint_stop_latitude,5809047,float64,1176,40.502981,40.932045
+S2,timepoint_stop_longitude,5809047,float64,1176,-74.25147,-73.701868
+S2,next_timepoint_stop_id,5809047,int64,0,100014,992055
+S2,next_timepoint_stop_name,5809047,str,1016,1 AV / 23 ST,ZEREGA AV/CASTLE HILL AV
+S2,next_timepoint_stop_latitude,5809047,float64,1016,40.502981,40.933637
+S2,next_timepoint_stop_longitude,5809047,float64,1016,-74.25147,-73.701382
+S2,road_distance,5809047,float64,0,0.022,26.126
+S2,average_travel_time,5809047,float64,0,0.033318,89.96664
+S2,average_road_speed,5809047,float64,0,0.2174789262920454,39.99855166429663
+S2,bus_trip_count,5809047,int64,0,1,110
+S3,week,49336,str,0,2023-04-03T00:00:00.000,2023-09-25T00:00:00.000
+S3,day_type,49336,str,0,Weekday,Weekend
+S3,borough,49336,str,0,Bronx,Staten Island
+S3,route,49336,str,0,BM1,X68
+S3,direction,49336,str,0,EB,WB
+S3,hour,49336,int64,0,0,23
+S3,load_percentage,49336,float64,0,0.02,1.0
+S3,trips_with_apc,49336,int64,0,1,56
+S4,transit_timestamp,3662892,str,0,2023-01-01T00:00:00.000,2023-12-31T23:00:00.000
+S4,transit_mode,3662892,str,0,staten_island_railway,tram
+S4,station_complex_id,3662892,str,0,1,TRAM2
+S4,ridership,3662892,float64,0,1.0,20055.0
+S4,transfers,3662892,float64,0,-9.0,2425.0
+S5,complex_id,445,str,0,1,99
+S5,is_complex,445,bool,0,False,True
+S5,number_of_stations_in_complex,445,int64,0,1,5
+S5,stop_name,445,str,0,1 Av,Zerega Av
+S5,display_name,445,str,0,1 Av (L),Zerega Av (6)
+S5,constituent_station_names,445,str,0,1 Av,Zerega Av
+S5,station_ids,445,str,0,1,99
+S5,gtfs_stop_ids,445,str,0,101,S31
+S5,borough,445,str,0,Bk,SI
+S5,cbd,445,bool,0,False,True
+S5,daytime_routes,445,str,0,1,SIR
+S5,structure_type,445,str,0,At Grade,Viaduct
+S5,latitude,445,float64,0,40.512764,40.903125
+S5,longitude,445,float64,0,-74.251961,-73.755405
+S5,ada,445,int64,0,0,2
+S5,ada_notes,445,str,431,A C accessible; 1 not accessible,Uptown only
+S6,requestid,85106,int64,0,35707,37829
+S6,boro,85106,str,0,Bronx,Staten Island
+S6,yr,85106,int64,0,2023,2023
+S6,m,85106,int64,0,1,12
+S6,d,85106,int64,0,1,31
+S6,hh,85106,int64,0,0,23
+S6,mm,85106,int64,0,0,45
+S6,vol,85106,int64,0,0,1698
+S6,segmentid,85106,int64,0,5164,9003591
+S6,wktgeom,85106,str,0,POINT (1000710.2377161981 183056.38482846253),POINT (999725.6730184525 192836.2813155484)
+S6,street,85106,str,0,171 STREET,YORK AVENUE
+S6,fromst,85106,str,0,1 Avenue,West 60 Street
+S6,tost,85106,str,0,1 Avenue,Western Avenue
+S6,direction,85106,str,0,EB,WB

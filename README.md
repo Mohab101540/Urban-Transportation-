@@ -6,12 +6,12 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 
 ## Status
 
-**Phase 1 (planning): plan drafted, awaiting team approval.** There is no pipeline code yet, and no analytical findings have been produced.
+**Phase 2 (data acquisition and exploration) is ready for review.** All six sources are downloaded and tested. No analytical findings have been produced yet.
 
 | Phase | State |
 |---|---|
-| 1. Discovery and planning | Drafted |
-| 2. Data acquisition and exploration | Not started |
+| 1. Discovery and planning | Approved by Mohab |
+| 2. Data acquisition and exploration | In review |
 | 3. Python data engineering | Not started |
 | 4. SQL database and analysis | Not started |
 | 5. Tableau dashboards | Not started |
@@ -22,6 +22,8 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 ## Documents
 
 - [Phase 1 plan](documentation/phase1_plan.md): scope, dataset comparison, questions, database draft, workload and schedule
+- [Phase 2 exploration](documentation/phase2_exploration.md): what we downloaded, data problems and decisions
+- [Data folder guide](data/README.md): how to download the data yourself
 - [Data sources](references/data_sources.md): citations, terms of use and the checks run on each source
 
 ## Planned stack

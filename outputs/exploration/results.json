@@ -1,0 +1,166 @@
+{
+  "S1_bus_ridership": {
+    "rows": 3723000,
+    "riders": 398414042.0,
+    "duplicate_keys": 0,
+    "zero_rows": 1465361,
+    "negative_rows": 0,
+    "fractional_rows": 0,
+    "ids": 425,
+    "ids_with_no_riders": 78,
+    "missing_hours": [],
+    "ids_reporting_per_hour": {
+      "min": 425,
+      "max": 425
+    },
+    "clock_change_ids": {
+      "2023-03-12 01:00": 425,
+      "2023-03-12 02:00": 425,
+      "2023-03-12 03:00": 425,
+      "2023-11-05 00:00": 425,
+      "2023-11-05 01:00": 425,
+      "2023-11-05 02:00": 425
+    },
+    "zero_rows_on_routes_with_riders": 782081
+  },
+  "S2_bus_speeds": {
+    "duplicate_keys": 0,
+    "duplicate_keys_ignoring_distance": 92339,
+    "under_5_trips": 676509,
+    "zero_distance": 0,
+    "speed_mismatch": 1387,
+    "weekday_mismatch": 4977538,
+    "over_30_mph": 17698,
+    "under_2_mph": 5996,
+    "coord_gaps_fillable": 0,
+    "coord_gaps": 2,
+    "coord_gap_rows": 2192,
+    "coord_gap_stop_ids": [
+      992049,
+      992055
+    ],
+    "stops": 3210,
+    "stops_with_several_positions": 0,
+    "rows": 5809047,
+    "routes": 346,
+    "routes_with_several_types": 114,
+    "routes_with_several_boroughs": 0,
+    "rows_per_month": [
+      487693,
+      478440,
+      476320,
+      478206,
+      479057,
+      475408,
+      476390,
+      531353,
+      483862,
+      477632,
+      481255,
+      483431
+    ],
+    "route_types": {
+      "Express": 572489,
+      "Limited": 326600,
+      "Local": 4663094,
+      "SBS": 193060,
+      "School": 52773,
+      "School Limited": 1031
+    }
+  },
+  "S3_express_capacity": {
+    "rows": 49336,
+    "routes": 79,
+    "weeks": 26,
+    "duplicate_keys": 0,
+    "under_3_trips": 18956,
+    "at_100_percent": 12,
+    "at_100_percent_max_trips": 2,
+    "mean_load_unweighted": 0.2923534538673585,
+    "mean_load_weighted": 0.3632614013659275,
+    "p99_load": 0.73
+  },
+  "S4_subway_ridership": {
+    "rows": 3662892,
+    "riders": 1147147510.0,
+    "duplicate_keys": 0,
+    "zero_rows": 0,
+    "negative_rows": 0,
+    "fractional_rows": 0,
+    "ids": 428,
+    "ids_with_no_riders": 0,
+    "missing_hours": [
+      "2023-03-12 02:00:00"
+    ],
+    "ids_reporting_per_hour": {
+      "min": 357,
+      "max": 428
+    },
+    "clock_change_ids": {
+      "2023-03-12 01:00": 388,
+      "2023-03-12 02:00": 0,
+      "2023-03-12 03:00": 384,
+      "2023-11-05 00:00": 385,
+      "2023-11-05 01:00": 390,
+      "2023-11-05 02:00": 365
+    }
+  },
+  "S6_traffic_counts": {
+    "rows": 85106,
+    "segments": 127,
+    "identical_rows": 0,
+    "repeated_keys": 4767,
+    "largest_repeat": 2,
+    "repeated_keys_with_same_volume": 0,
+    "repeated_segments": [
+      50963,
+      144019,
+      144024,
+      196368
+    ],
+    "zero_volume_rows": 2019,
+    "site_days": 844,
+    "complete_site_days": 828,
+    "median_days_per_segment": 5.0,
+    "segments_with_two_locations": [
+      41425
+    ]
+  },
+  "joins": {
+    "bus_routes_matched_as_published": 342,
+    "bus_rider_share_as_published": 0.9861587734902175,
+    "bus_routes_matched_after_fix": 346,
+    "bus_rider_share_after_fix": 0.9999833289008423,
+    "id_collisions_after_fix": 0,
+    "unmatched_routes_with_riders": {
+      "BX18": 6642.0
+    },
+    "speed_routes_without_ridership": [],
+    "capacity_routes_in_both": 79,
+    "subway_ids_matched": 426,
+    "subway_unmatched": {
+      "TRAM1": 1551592.0,
+      "TRAM2": 1391973.0
+    },
+    "complexes_without_ridership": 19,
+    "complexes_without_ridership_not_on_staten_island": []
+  },
+  "aggregation_check": {
+    "bus": {
+      "detail_rows": 1713600,
+      "duplicate_detail_keys": 0,
+      "fare_classes": 12,
+      "aggregated_rows": 71400,
+      "same_keys": true,
+      "largest_difference": 0.0
+    },
+    "subway": {
+      "detail_rows": 491415,
+      "duplicate_detail_keys": 0,
+      "fare_classes": 10,
+      "aggregated_rows": 70423,
+      "same_keys": true,
+      "largest_difference": 0.0
+    }
+  }
+}

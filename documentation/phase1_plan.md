@@ -1,6 +1,6 @@
 # Phase 1 plan
 
-Status: **draft for team approval**, 27 December 2026. Evidence for every number here is in [data_sources.md](../references/data_sources.md).
+Status: **approved by Mohab**, 27 December 2026, and corrected after [Phase 2](phase2_exploration.md). Evidence for every number here is in [data_sources.md](../references/data_sources.md).
 
 ## 1. What we found at the start
 
@@ -84,12 +84,12 @@ Capacity has a third level: week, weekday or weekend, direction and hour. Riders
 
 **Bus ridership has no borough or route type.** Both must come from the speed table:
 
-- **Borough:** each of the 341 routes had exactly one borough value in May 2023. We will confirm this for the full year.
+- **Borough:** each of the 341 routes had exactly one borough value in May 2023. Phase 2 confirmed this for all 346 routes over the full year.
 - **Route type:** 114 of those 341 routes run more than one type, such as Local and Limited. Ridership covers all types combined. For Q6 we will combine speeds across types and label each route with a primary type, the one with the most bus trips.
 
 ## 6. Known data problems
 
-These are already confirmed in the live data and form the starting list for the 40% data-processing criterion.
+This is the starting list from Phase 1 samples, for the 40% data-processing criterion. The full-year list and final decisions are in [phase2_exploration.md](phase2_exploration.md).
 
 | Problem | Evidence | Planned handling |
 |---|---|---|
@@ -97,8 +97,8 @@ These are already confirmed in the live data and form the starting list for the 
 | Many zero-ridership rows | 27,702 of 71,400 route-hours in the test week | Separate inactive routes from true zeros. Keep a flag, do not delete silently |
 | Speeds based on few trips | 51,223 of 479,057 rows in May have under 5 trips | Flag and weight by trips |
 | Loads based on few trips | 18,956 of 49,336 rows have under 3 measured trips | Flag and weight by trips |
-| Missing stop coordinates | 98 rows in May (87 for the next stop) | Fill from the same stop ID elsewhere, else keep out of maps only |
-| Candidate duplicate traffic counts | 4,767 repeated site, direction and time keys | `requestid` does not separate them, so compare volumes before deciding |
+| Missing stop coordinates | 98 rows in May (87 for the next stop) | Cannot be filled (Phase 2). Keep in the analysis, leave off maps |
+| Candidate duplicate traffic counts | 4,767 repeated site, direction and time keys | Volumes always differ (Phase 2), so keep both and flag them |
 | Numbers stored as text | All API values arrive as text | Explicit types, with failures counted |
 | Different map systems | Traffic sites appear to use New York State Plane feet (EPSG:2263) | Convert to latitude and longitude, then spot-check |
 | Clock-change hours | Station complex 611 is one hour short in March, route M15 is not | Document and handle both clock-change days |
@@ -134,7 +134,7 @@ flowchart LR
 
 ## 8. Draft database
 
-This is a proposal. The real keys must be tested for uniqueness in Phase 2 before we build it.
+The keys were tested in Phase 2. Road distance had to be added to the segment key, and four traffic segments need a series number.
 
 ```mermaid
 erDiagram
@@ -154,9 +154,9 @@ erDiagram
 
 | Fact table | One row is | Expected rows |
 |---|---|---|
-| `fact_bus_ridership` | Route, date, hour | Up to about 3.7M (425 routes x 8,760 hours) |
-| `fact_subway_ridership` | Station complex, date, hour | Up to about 3.7M |
-| `fact_segment_speed` | Segment, month, day of week, hour | About 5.8M |
+| `fact_bus_ridership` | Route, date, hour | About 3.0M after removing 78 unused route codes |
+| `fact_subway_ridership` | Station complex, date, hour | 3,662,892 |
+| `fact_segment_speed` | Segment (including road distance), month, day of week, hour | 5,809,047 |
 | `fact_express_load` | Route, direction, week, day type, hour | 49,336 |
 | `fact_traffic_count` | Site, direction, date, 15 minutes | Up to 85,106 |
 
@@ -212,7 +212,7 @@ We do not have the submission date, so this is a suggested six-week plan. Send t
 | Risk | Response |
 |---|---|
 | Portal slow or timing out (seen in testing) | Download month by month, retry, keep local copies |
-| Keys not unique | Tested in Phase 2 before the schema is final |
+| Keys not unique | Tested in Phase 2 and resolved, except four traffic segments |
 | Low computer memory | Process monthly chunks |
 | Too much scope | Drop Q9 first, then Q8. Q1 to Q7 are the core |
 | Data only on Mohab's computer | Scripts let each member download it again |
