@@ -1,0 +1,25 @@
+# Large data: re-created by the download scripts
+data/raw/
+data/processed/
+
+# Secrets
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Tableau and Office temporary files
+*.twb~*
+*.twbx~*
+~$*
+
+# Operating system and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
