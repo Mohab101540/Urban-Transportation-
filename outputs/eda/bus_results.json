@@ -1,0 +1,85 @@
+{
+  "peak_hours": [
+    7,
+    8,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "share_of_weekday_riders_in_peak_hours": 0.5484811346081865,
+  "busiest_slot": {
+    "day": "Wednesday",
+    "hour": 7,
+    "average_riders": 129175.23076923077
+  },
+  "weekday_riders_per_day": {
+    "Jan": 1278364,
+    "Feb": 1309330,
+    "Mar": 1371121,
+    "Apr": 1315280,
+    "May": 1386425,
+    "Jun": 1287135,
+    "Jul": 1226494,
+    "Aug": 1193264,
+    "Sep": 1295178,
+    "Oct": 1312736,
+    "Nov": 1216745,
+    "Dec": 1126292
+  },
+  "average_riders_per_day": {
+    "Holiday": 752431,
+    "Weekday": 1277606,
+    "Weekend": 685842
+  },
+  "unusual_days": 14,
+  "unusual_days_that_are_holidays": 8,
+  "largest_mph_change_if_outliers_removed": 0.07039904043826617,
+  "weekday_speed_mph": {
+    "Local": {
+      "slowest_hour": 15,
+      "slowest": 6.308826619397225,
+      "fastest_hour": 3,
+      "fastest": 12.147383696633437
+    },
+    "SBS": {
+      "slowest_hour": 15,
+      "slowest": 7.729903093341095,
+      "fastest_hour": 3,
+      "fastest": 13.310297335123325
+    },
+    "Express": {
+      "slowest_hour": 10,
+      "slowest": 11.694495687092253,
+      "fastest_hour": 2,
+      "fastest": 18.114536716992138
+    }
+  },
+  "outlier_rules": {
+    "z_score_3": {
+      "rows": 83999,
+      "share": 0.01486,
+      "share_on_normally_fast_segments": 0.849,
+      "slow_outliers": 0
+    },
+    "iqr_1.5": {
+      "rows": 210186,
+      "share": 0.03717,
+      "share_on_normally_fast_segments": 0.585,
+      "slow_outliers": 0
+    },
+    "iqr_3": {
+      "rows": 48562,
+      "share": 0.00859,
+      "share_on_normally_fast_segments": 0.944,
+      "slow_outliers": 0
+    },
+    "ours_3x_segment_median": {
+      "rows": 4021,
+      "share": 0.00071,
+      "share_on_normally_fast_segments": 0.133,
+      "slow_outliers": 2679
+    }
+  }
+}

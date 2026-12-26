@@ -1,0 +1,15 @@
+date,month,day_of_week,day_type,ridership,ratio_to_usual
+2023-12-25,12,Monday,Holiday,358336,0.29
+2023-11-23,11,Thursday,Holiday,443196,0.34
+2023-07-04,7,Tuesday,Holiday,592309,0.453
+2023-09-04,9,Monday,Holiday,642732,0.52
+2023-01-02,1,Monday,Holiday,691281,0.56
+2023-05-29,5,Monday,Holiday,710860,0.576
+2023-11-24,11,Friday,Weekday,757879,0.62
+2023-12-26,12,Tuesday,Weekday,850974,0.651
+2023-01-16,1,Monday,Holiday,826154,0.669
+2023-12-27,12,Wednesday,Weekday,897340,0.672
+2023-12-28,12,Thursday,Weekday,909863,0.699
+2023-02-04,2,Saturday,Weekend,550341,0.703
+2023-02-20,2,Monday,Holiday,868957,0.704
+2023-01-01,1,Sunday,Weekend,436584,0.705

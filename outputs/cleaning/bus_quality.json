@@ -1,0 +1,191 @@
+{
+  "tables": [
+    {
+      "table": "bus_segment_speeds",
+      "rows_before": 5809047,
+      "columns_before": 22,
+      "rows_after": 5654531,
+      "columns_after": 12
+    },
+    {
+      "table": "bus_ridership",
+      "rows_before": 3723000,
+      "columns_before": 4,
+      "rows_after": 3039373,
+      "columns_after": 6
+    }
+  ],
+  "changes": [
+    {
+      "table": "bus_segment_speeds",
+      "rule": "Split rows for one segment and hour",
+      "action": "combined",
+      "rows": 154516,
+      "reason": "Parts of one hour, weighted by trips. Not double counts"
+    },
+    {
+      "table": "bus_segment_speeds",
+      "rule": "Published timestamp",
+      "action": "column dropped",
+      "rows": 5809047,
+      "reason": "Disagrees with the day of week. Month, day and hour are kept"
+    },
+    {
+      "table": "bus_segment_speeds",
+      "rule": "Published speed is not distance / time",
+      "action": "flagged",
+      "rows": 1206,
+      "reason": "Speed is recalculated for every row"
+    },
+    {
+      "table": "bus_segment_speeds",
+      "rule": "Fewer than 5 trips",
+      "action": "flagged",
+      "rows": 596895,
+      "reason": "Little evidence behind the speed"
+    },
+    {
+      "table": "bus_segment_speeds",
+      "rule": "More than 3x from segment median",
+      "action": "flagged",
+      "rows": 4021,
+      "reason": "Unusual but possible, so kept"
+    },
+    {
+      "table": "bus_stops",
+      "rule": "Stop without name or coordinates",
+      "action": "flagged",
+      "rows": 2,
+      "reason": "Not available anywhere in the source"
+    },
+    {
+      "table": "bus_ridership",
+      "rule": "Route codes Q06, Q07, Q08, Q09",
+      "action": "renamed",
+      "rows": 35040,
+      "reason": "Speed data writes them without the zero"
+    },
+    {
+      "table": "bus_ridership",
+      "rule": "78 route codes with no riders in 2023",
+      "action": "removed",
+      "rows": 683280,
+      "reason": "Listed in bus_unused_routes.csv"
+    },
+    {
+      "table": "bus_ridership",
+      "rule": "02:00 on 12 March",
+      "action": "removed",
+      "rows": 347,
+      "reason": "This hour did not exist: clocks moved forward"
+    },
+    {
+      "table": "bus_ridership",
+      "rule": "service_status = no_riders",
+      "action": "flagged",
+      "rows": 77965,
+      "reason": "Buses ran in this month, weekday and hour, but nobody boarded"
+    },
+    {
+      "table": "bus_ridership",
+      "rule": "service_status = no_service_seen",
+      "action": "flagged",
+      "rows": 703769,
+      "reason": "No bus trips recorded, so the zero is probably filler"
+    },
+    {
+      "table": "bus_ridership",
+      "rule": "service_status = riders_without_speed_data",
+      "action": "flagged",
+      "rows": 27650,
+      "reason": "Riders exist but speed data has no trips"
+    },
+    {
+      "table": "bus_routes",
+      "rule": "Route missing from speed data",
+      "action": "marked Unknown",
+      "rows": 1,
+      "reason": "BX18 had riders in January only"
+    }
+  ],
+  "checks": [
+    {
+      "check": "Bus trips in speed data",
+      "before": 84995552.0,
+      "after": 84995552.0,
+      "passed": true
+    },
+    {
+      "check": "Bus miles in speed data",
+      "before": 110781194.555,
+      "after": 110781194.555,
+      "passed": true
+    },
+    {
+      "check": "Bus minutes in speed data",
+      "before": 803408031.026004,
+      "after": 803408031.0260041,
+      "passed": true
+    },
+    {
+      "check": "Speed rows: before = after + combined",
+      "before": 5809047.0,
+      "after": 5809047.0,
+      "passed": true
+    },
+    {
+      "check": "Repeated speed keys",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Repeated stop ids",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Routes with more than one borough",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Route codes that clash after renaming",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Bus riders",
+      "before": 398414042.0,
+      "after": 398414042.0,
+      "passed": true
+    },
+    {
+      "check": "Bus transfers",
+      "before": 73495567.0,
+      "after": 73495567.0,
+      "passed": true
+    },
+    {
+      "check": "Ridership rows: before = after + removed",
+      "before": 3723000.0,
+      "after": 3723000.0,
+      "passed": true
+    },
+    {
+      "check": "Repeated ridership keys",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Riders after joining to speeds",
+      "before": 398414042.0,
+      "after": 398414042.0,
+      "passed": true
+    }
+  ]
+}

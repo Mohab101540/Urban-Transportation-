@@ -14,6 +14,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from common import fix_route
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "outputs" / "exploration"
@@ -28,11 +30,6 @@ def files(folder):
     if not found:
         raise SystemExit(f"No files in {RAW / folder}. Run download_data.py first.")
     return found
-
-
-def fix_route(series):
-    """Q06 in the ridership table is Q6 in the speed table."""
-    return series.str.replace(r"^Q0(\d)$", r"Q\1", regex=True)
 
 
 class ColumnProfile:

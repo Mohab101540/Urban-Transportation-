@@ -1,0 +1,14 @@
+table,rule,action,rows,reason
+bus_segment_speeds,Split rows for one segment and hour,combined,154516,"Parts of one hour, weighted by trips. Not double counts"
+bus_segment_speeds,Published timestamp,column dropped,5809047,"Disagrees with the day of week. Month, day and hour are kept"
+bus_segment_speeds,Published speed is not distance / time,flagged,1206,Speed is recalculated for every row
+bus_segment_speeds,Fewer than 5 trips,flagged,596895,Little evidence behind the speed
+bus_segment_speeds,More than 3x from segment median,flagged,4021,"Unusual but possible, so kept"
+bus_stops,Stop without name or coordinates,flagged,2,Not available anywhere in the source
+bus_ridership,"Route codes Q06, Q07, Q08, Q09",renamed,35040,Speed data writes them without the zero
+bus_ridership,78 route codes with no riders in 2023,removed,683280,Listed in bus_unused_routes.csv
+bus_ridership,02:00 on 12 March,removed,347,This hour did not exist: clocks moved forward
+bus_ridership,service_status = no_riders,flagged,77965,"Buses ran in this month, weekday and hour, but nobody boarded"
+bus_ridership,service_status = no_service_seen,flagged,703769,"No bus trips recorded, so the zero is probably filler"
+bus_ridership,service_status = riders_without_speed_data,flagged,27650,Riders exist but speed data has no trips
+bus_routes,Route missing from speed data,marked Unknown,1,BX18 had riders in January only

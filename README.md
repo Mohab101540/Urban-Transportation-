@@ -6,13 +6,13 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 
 ## Status
 
-**Phase 2 (data acquisition and exploration) is ready for review.** All six sources are downloaded and tested. No analytical findings have been produced yet.
+**Phase 3 is in progress.** Bus ridership and speeds are cleaned and ready for review. Capacity, traffic counts and subway data are still to be cleaned by their owners.
 
 | Phase | State |
 |---|---|
 | 1. Discovery and planning | Approved by Mohab |
 | 2. Data acquisition and exploration | In review |
-| 3. Python data engineering | Not started |
+| 3. Python data engineering | Bus part in review, other parts to do |
 | 4. SQL database and analysis | Not started |
 | 5. Tableau dashboards | Not started |
 | 6. Integration and validation | Not started |
@@ -23,6 +23,8 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 
 - [Phase 1 plan](documentation/phase1_plan.md): scope, dataset comparison, questions, database draft, workload and schedule
 - [Phase 2 exploration](documentation/phase2_exploration.md): what we downloaded, data problems and decisions
+- [Phase 3 bus cleaning](documentation/phase3_bus_cleaning.md): changes, checks and first findings
+- [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners
 - [Data folder guide](data/README.md): how to download the data yourself
 - [Data sources](references/data_sources.md): citations, terms of use and the checks run on each source
 
