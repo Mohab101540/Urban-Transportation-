@@ -44,6 +44,22 @@ All sources were accessed on **27 December 2026**. Column names, row counts and 
 
 Full-table counts for S1 and S4 timed out on the portal, so we do not quote them.
 
+### Data quality results
+
+| Source | Finding | Result | Scope |
+|---|---|---|---|
+| S1 | Route-hours with zero riders | 27,702 of 71,400 | 8-14 May 2023 |
+| S2 | Rows based on under 5 bus trips | 51,223 of 479,057 | May 2023 |
+| S2 | Missing coordinates | 98 (stop), 87 (next stop) | May 2023 |
+| S2 | Speed range | 0.24 to 39.99 mph | May 2023 |
+| S2 | Routes with more than one route type | 114 of 341 | May 2023 |
+| S2 | Routes with more than one borough | 0 of 341 | May 2023 |
+| S3 | Rows based on under 3 measured trips | 18,956 of 49,336 | All |
+| S3 | Rows at the maximum load of 100% | 12 | All |
+| S6 | Repeated site, direction and time keys | 4,767, also when `requestid` is included | 2023 |
+
+Chicago row counts on the same date: 1,346,639 rail station-days, 1,131,237 bus route-days, and 10,776,684 traffic records by region.
+
 ### Queries to repeat the checks
 
 Send each query to `https://<host>/resource/<id>.json?$query=<query>`.
@@ -54,17 +70,29 @@ SELECT bus_route, count(*) AS n, sum(ridership) AS riders
 WHERE transit_timestamp >= '2023-05-08T00:00:00' AND transit_timestamp < '2023-05-15T00:00:00'
 GROUP BY bus_route LIMIT 5000
 
+-- S1: route-hour extract, zero rows counted from the result (data.ny.gov/kv7t-n8in)
+SELECT transit_timestamp, bus_route, sum(ridership) AS ridership, sum(transfers) AS transfers
+WHERE transit_timestamp >= '2023-05-08T00:00:00' AND transit_timestamp < '2023-05-15T00:00:00'
+GROUP BY transit_timestamp, bus_route LIMIT 100000
+
 -- S2: routes present in May 2023 (data.ny.gov/58t6-89vi)
 SELECT route_id, route_type, count(*) AS n WHERE year=2023 AND month=5
 GROUP BY route_id, route_type LIMIT 5000
 
--- S2: missing values (data.ny.gov/58t6-89vi)
-SELECT count(*) AS n, count(timepoint_stop_latitude) AS lat, count(next_timepoint_stop_latitude) AS nlat
+-- S2: missing values, thin samples and range (data.ny.gov/58t6-89vi)
+SELECT count(*) AS n, count(timepoint_stop_latitude) AS lat, count(next_timepoint_stop_latitude) AS nlat,
+       sum(case(bus_trip_count<5,1,true,0)) AS under5,
+       min(average_road_speed) AS lo, max(average_road_speed) AS hi
 WHERE year=2023 AND month=5
+
+-- S2: routes in more than one borough, returns no rows (data.ny.gov/58t6-89vi)
+SELECT route_id, count(distinct borough) AS b WHERE year=2023 AND month=5
+GROUP BY route_id HAVING count(distinct borough)>1 LIMIT 1000
 
 -- S3: routes and thin samples (data.ny.gov/4tpr-3bvc)
 SELECT count(*) AS n, count(distinct route) AS routes,
-       sum(case(trips_with_apc<3,1,true,0)) AS under3
+       sum(case(trips_with_apc<3,1,true,0)) AS under3,
+       max(load_percentage) AS max_load, sum(case(load_percentage>=1,1,true,0)) AS at_max
 
 -- S4: complexes for the test week (data.ny.gov/wujg-7c2s)
 SELECT transit_mode, station_complex_id, count(*) AS n, sum(ridership) AS riders
@@ -74,6 +102,9 @@ GROUP BY transit_mode, station_complex_id LIMIT 5000
 -- S6: candidate duplicates (data.cityofnewyork.us/7ym2-wayt)
 SELECT segmentid, direction, m, d, hh, mm, count(*) AS n WHERE yr=2023
 GROUP BY segmentid, direction, m, d, hh, mm HAVING count(*)>1 LIMIT 50000
+
+-- Chicago row counts: run on 5neh-572f, jyb9-n7fm and kf7e-cur8 (data.cityofchicago.org)
+SELECT count(*) AS n
 ```
 
 ## Considered and not selected

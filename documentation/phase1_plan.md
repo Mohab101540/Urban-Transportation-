@@ -57,7 +57,7 @@ TfL and TLC were judged from search results only, so treat those columns as prov
 | Q3 | Which routes and stations carry the most people? | S1, S4, S5 | SQL ranking with window functions | Ranked list and station map |
 | Q4 | Where and when are buses slowest? | S2 | Trip-weighted speed by segment and hour | Segment map |
 | Q5 | How much speed is lost at peak times? | S2 | Peak speed compared with the same segment's late-evening speed | Ranking of worst segments |
-| Q6 | Are busy routes also slow routes? | S1 + S2 | Join on route, month, weekday and hour, then rank correlation within route type | Scatter plot with quadrants |
+| Q6 | Are busy routes also slow routes? | S1 + S2 | Join on route, month, weekday and hour, then rank correlation within primary route type (section 5) | Scatter plot with quadrants |
 | Q7 | Which express routes run close to full, and which have spare room? | S3 + S1 | Load percentage weighted by trips measured | Route by hour heatmap |
 | Q8 | What kinds of daily demand pattern exist? | S1, S4 | K-means on each route's or station's share of riders by hour | Named clusters on a map |
 | Q9 | At sampled streets, do vehicle counts and bus speeds move together through the day? | S6 + S2 | Match counting sites to stops within 250 m, compare hourly shapes | Small set of site profiles |
@@ -80,7 +80,12 @@ Joining daily ridership straight to segments would count the same riders many ti
 2. Roll speeds up to the same level, as total distance divided by total time, weighted by bus trips. A plain average of speeds would be wrong.
 3. Only then join, and check that total ridership is unchanged.
 
-Capacity has a third level: week, weekday or weekend, direction and hour. Ridership has no direction, so Q7 compares them only after combining directions.
+Capacity has a third level: week, weekday or weekend, direction and hour. Ridership has no direction. Q7 therefore reports load **by direction**, because averaging both ways would hide a full peak direction. We combine directions only when comparing with ridership.
+
+**Bus ridership has no borough or route type.** Both must come from the speed table:
+
+- **Borough:** each of the 341 routes had exactly one borough value in May 2023. We will confirm this for the full year.
+- **Route type:** 114 of those 341 routes run more than one type, such as Local and Limited. Ridership covers all types combined. For Q6 we will combine speeds across types and label each route with a primary type, the one with the most bus trips.
 
 ## 6. Known data problems
 
@@ -93,10 +98,11 @@ These are already confirmed in the live data and form the starting list for the 
 | Speeds based on few trips | 51,223 of 479,057 rows in May have under 5 trips | Flag and weight by trips |
 | Loads based on few trips | 18,956 of 49,336 rows have under 3 measured trips | Flag and weight by trips |
 | Missing stop coordinates | 98 rows in May (87 for the next stop) | Fill from the same stop ID elsewhere, else keep out of maps only |
-| Candidate duplicate traffic counts | 4,767 repeated site, direction and time keys | Compare `requestid` and volume before deciding |
+| Candidate duplicate traffic counts | 4,767 repeated site, direction and time keys | `requestid` does not separate them, so compare volumes before deciding |
 | Numbers stored as text | All API values arrive as text | Explicit types, with failures counted |
 | Different map systems | Traffic sites appear to use New York State Plane feet (EPSG:2263) | Convert to latitude and longitude, then spot-check |
 | Clock-change hours | Station complex 611 is one hour short in March, route M15 is not | Document and handle both clock-change days |
+| Load may be capped | The highest load is exactly 100%, on 12 rows | Check the publisher's definition. Crowding beyond full may be invisible |
 | Tram stations unmatched | `TRAM1`, `TRAM2` missing from the complexes table | Add as reference rows or report separately |
 
 Outliers: May 2023 speeds range from 0.24 to 39.99 mph, so nothing is obviously impossible. We will investigate extremes by segment and flag them. We will not trim them by formula alone.
@@ -117,6 +123,10 @@ flowchart LR
 ```
 
 **Download.** Full-detail bus ridership is about 1.7 million rows a week. We will ask the API to sum over fare types to route and hour, and save both the exact query and the untouched response. One test week returned in 9 seconds. We will also keep **one full-detail week** to prove the summing is correct.
+
+**Normalisation.** For Q8, each hour becomes a share of that route's or station's daily riders, so clusters reflect the pattern and not the size.
+
+**Encoding.** Day type, peak period and route type become ordered or one-hot codes only where an analysis needs them. The database keeps readable labels.
 
 **MySQL.** The existing MySQL service is disabled and stores data on drive C. In Phase 4 we propose a separate instance with its data on drive D, leaving the existing service alone.
 
@@ -150,6 +160,8 @@ erDiagram
 | `fact_express_load` | Route, direction, week, day type, hour | 49,336 |
 | `fact_traffic_count` | Site, direction, date, 15 minutes | Up to 85,106 |
 
+Route type is part of the segment key in `dim_route_segment`, so Local and Limited rows on the same street stay separate. `dim_route` holds only the derived primary type.
+
 Why several fact tables? Each source measures at a different level of detail. Forcing them into one table would create duplicates or blanks. Shared dimensions let us combine them safely.
 
 **Planned SQL:** inner and left joins, `GROUP BY` with `HAVING`, `CASE` for peak periods, CTEs for the join in section 5, and window functions for rankings and peak-hour share.
@@ -162,7 +174,7 @@ Why several fact tables? Each source measures at a different level of detail. Fo
 | 2. Congestion | Where buses lose time | Q4, Q5, Q9 |
 | 3. Demand and capacity | Busy, slow and full routes | Q6, Q7, Q8 |
 
-Shared filters: borough, route type, day type and hour. Every KPI will be checked against its SQL query.
+Shared filters: borough, primary route type, day type and hour. Route type applies to bus charts only. Every KPI will be checked against its SQL query.
 
 ## 10. Workload
 
