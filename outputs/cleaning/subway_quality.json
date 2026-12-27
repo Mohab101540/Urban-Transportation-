@@ -1,0 +1,149 @@
+{
+  "tables": [
+    {
+      "table": "subway_ridership",
+      "rows_before": 3662892,
+      "columns_before": 5,
+      "rows_after": 3707003,
+      "columns_after": 6
+    },
+    {
+      "table": "station_complexes",
+      "rows_before": 445,
+      "columns_before": 16,
+      "rows_after": 447,
+      "columns_after": 8
+    }
+  ],
+  "changes": [
+    {
+      "table": "subway_ridership",
+      "rule": "Negative transfers",
+      "action": "set to zero",
+      "rows": 3,
+      "reason": "A count cannot be negative. All at station 204 on 21 December, 10:00 to 12:00"
+    },
+    {
+      "table": "subway_ridership",
+      "rule": "Gap of up to 6 hours",
+      "action": "filled with zero, is_filled",
+      "rows": 44111,
+      "reason": "The source leaves out hours with no riders"
+    },
+    {
+      "table": "subway_ridership",
+      "rule": "Filled hour that usually has 100+ riders",
+      "action": "noted only",
+      "rows": 4184,
+      "reason": "May be a short closure, not a quiet hour. Included in the row above"
+    },
+    {
+      "table": "subway_ridership",
+      "rule": "Gap of more than 6 hours",
+      "action": "left missing",
+      "rows": 41849,
+      "reason": "The station may have been closed"
+    },
+    {
+      "table": "station_complexes",
+      "rule": "Borough codes M, Bx, Bk, Q, SI",
+      "action": "written in full",
+      "rows": 445,
+      "reason": "Matches the borough names in the bus tables"
+    },
+    {
+      "table": "station_complexes",
+      "rule": "TRAM1 and TRAM2 missing from the stations file",
+      "action": "added",
+      "rows": 2,
+      "reason": "Names and coordinates come from the full-detail week"
+    },
+    {
+      "table": "station_complexes",
+      "rule": "Station without ridership",
+      "action": "flagged",
+      "rows": 19,
+      "reason": "All on Staten Island. Kept so that the station list is complete"
+    }
+  ],
+  "checks": [
+    {
+      "check": "Rows at 02:00 on 12 March before cleaning",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Subway riders",
+      "before": 1147147510.0,
+      "after": 1147147510.0,
+      "passed": true
+    },
+    {
+      "check": "Subway transfers: before + negatives set to zero = after",
+      "before": 49756873.0,
+      "after": 49756873.0,
+      "passed": true
+    },
+    {
+      "check": "Ridership rows: before + filled = after",
+      "before": 3707003.0,
+      "after": 3707003.0,
+      "passed": true
+    },
+    {
+      "check": "All station-hours = rows after + left missing",
+      "before": 3748852.0,
+      "after": 3748852.0,
+      "passed": true
+    },
+    {
+      "check": "Rows at 02:00 on 12 March after cleaning",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Repeated ridership keys",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Stations whose hourly shares do not add to 1",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Stations without ridership outside Staten Island",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Stations: before + trams = after",
+      "before": 447.0,
+      "after": 447.0,
+      "passed": true
+    },
+    {
+      "check": "Repeated station ids",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Empty values in stations",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Ridership ids missing from stations",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    }
+  ]
+}

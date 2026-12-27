@@ -8,7 +8,7 @@ This file fixes the table names, columns and owners, so each member can work bef
 |---|---|---|---|
 | `calendar`, all `bus_*` tables | Mohab | `python/clean_bus.py` | Ready |
 | `express_load`, `traffic_counts`, `count_sites`, `site_stop_links` | Youssef | `python/clean_capacity_traffic.py` | To do |
-| `station_complexes`, `subway_ridership`, `station_hourly_share` | Vincent | `python/clean_subway.py` | To do |
+| `station_complexes`, `subway_ridership`, `station_hourly_share` | Vincent | `python/clean_subway.py` | Ready |
 
 ## Shared definitions
 
@@ -75,10 +75,25 @@ These live in `python/common.py`. Import them, do not copy them.
 
 `express_load.day_type` holds the publisher's own values, `Weekday` and `Weekend`. It has no `Holiday`.
 
-## Agreed: Vincent
+## Ready: Vincent
 
-| Table | Key | Columns |
-|---|---|---|
-| `station_complexes` | `complex_id` (text) | `name`, `borough` (full name), `latitude`, `longitude`, `routes`, `mode` (subway or tram), `has_ridership` |
-| `subway_ridership` | `complex_id`, `date_key`, `hour` | `ridership`, `transfers`, `is_filled` (gap filled with zero) |
-| `station_hourly_share` | `complex_id` | `weekday_riders_per_day`, `hour_0` to `hour_23` |
+### `station_complexes` (447 rows, key `complex_id`, text)
+| Column | Meaning |
+|---|---|
+| `name` | Station name with its routes, such as `77 St (6)`. Unique |
+| `borough` | Full name |
+| `latitude`, `longitude` | Never empty |
+| `routes` | Such as `4, 5, 6`. `SIR` for the Staten Island Railway, `Tram` for the trams |
+| `mode` | `subway` (includes the Staten Island Railway) or `tram` |
+| `has_ridership` | False for 19 Staten Island stations |
+
+### `subway_ridership` (3,707,003 rows, key `complex_id`, `date_key`, `hour`)
+| Column | Meaning |
+|---|---|
+| `ridership`, `transfers` | Counts for the hour, all fare types |
+| `is_filled` | True if the source had no row and a gap of up to 6 hours was filled with zero |
+
+**41,849 station-hours have no row**, because the station may have been closed. For an average, divide by the rows that exist, not by the number of days.
+
+### `station_hourly_share` (428 rows, key `complex_id`)
+`weekday_riders_per_day`, then `hour_0` to `hour_23`: the share of weekday riders in each hour. Each row adds to 1. Averages use only the hours that have a row.

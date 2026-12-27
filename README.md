@@ -6,13 +6,13 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 
 ## Status
 
-**Phase 3 is in progress.** Bus ridership and speeds are cleaned, and the bus speed queries are written. Capacity, traffic counts and subway data are still to be cleaned by their owners.
+**Phase 3 is in progress.** Bus ridership, bus speeds and subway data are cleaned, and the bus speed queries are written. Capacity and traffic counts are still to be cleaned by their owner.
 
 | Phase | State |
 |---|---|
 | 1. Discovery and planning | Approved by Mohab |
 | 2. Data acquisition and exploration | Done |
-| 3. Python data engineering | Bus part done, other parts to do |
+| 3. Python data engineering | Bus and subway parts done, other parts to do |
 | 4. SQL database and analysis | Not started |
 | 5. Tableau dashboards | Not started |
 | 6. Integration and validation | Not started |
@@ -24,6 +24,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Phase 1 plan](documentation/phase1_plan.md): scope, dataset comparison, questions, database draft, workload and schedule
 - [Phase 2 exploration](documentation/phase2_exploration.md): what we downloaded, data problems and decisions
 - [Phase 3 bus cleaning](documentation/phase3_bus_cleaning.md): changes, checks and first findings
+- [Phase 3 subway cleaning](documentation/phase3_subway_cleaning.md): changes, checks and the test of the gap limit
 - [Phase 4 bus speed queries](documentation/phase4_bus_speed_queries.md): Q4 and Q5 results and limits
 - [Report guide](report/README.md): who writes which section, the template and how to build the Word file
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners

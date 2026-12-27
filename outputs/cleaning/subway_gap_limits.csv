@@ -1,0 +1,4 @@
+gap_limit_hours,station_hours_filled,filled_hours_usually_busy,usual_riders_in_filled_hours,weekday_riders_per_day,night_riders_per_weekday,median_station_change_pct,largest_station_change_pct,most_changed_station,largest_share_change_points,top_20_stations_replaced
+3,31882,2395,911394,3625633,56596,0.0,0.91,202,0.27,0
+6,44111,4184,1525100,3625168,56398,0.0,0.0,,0.0,0
+12,57290,6723,2405738,3624828,56323,0.0,-1.79,210,0.376,0
