@@ -1,0 +1,116 @@
+{
+  "routes": {
+    "places": 347,
+    "top_10_share": 0.12717108499905735,
+    "places_carrying_half_of_riders": 63,
+    "as_share_of_places": 0.18155619596541786,
+    "their_boroughs": {
+      "Brooklyn": 19,
+      "Queens": 18,
+      "Manhattan": 18,
+      "Bronx": 5,
+      "Other": 3
+    },
+    "share_of_the_quieter_half": 0.12427081573595743,
+    "weekday_top_10_missing_from_weekend_top_10": [
+      "Q10",
+      "Q25",
+      "Q46",
+      "Q65"
+    ],
+    "busiest_on_weekdays": "M15+",
+    "busiest_at_weekends": "Q58",
+    "by_borough": {
+      "Bronx": {
+        "places": 57,
+        "riders": 57574364,
+        "share": 0.1445088725060549
+      },
+      "Brooklyn": {
+        "places": 67,
+        "riders": 100732257,
+        "share": 0.2528330991908162
+      },
+      "Manhattan": {
+        "places": 43,
+        "riders": 78820890,
+        "share": 0.19783662645103256
+      },
+      "Other": {
+        "places": 22,
+        "riders": 17258332,
+        "share": 0.04331757965498616
+      },
+      "Queens": {
+        "places": 104,
+        "riders": 129174699,
+        "share": 0.32422225469653504
+      },
+      "Staten Island": {
+        "places": 53,
+        "riders": 14846858,
+        "share": 0.037264896401417495
+      },
+      "Unknown": {
+        "places": 1,
+        "riders": 6642,
+        "share": 1.667109915769485e-05
+      }
+    }
+  },
+  "stations": {
+    "places": 428,
+    "top_10_share": 0.1839380883108921,
+    "places_carrying_half_of_riders": 63,
+    "as_share_of_places": 0.14719626168224298,
+    "their_boroughs": {
+      "Manhattan": 46,
+      "Queens": 10,
+      "Brooklyn": 6,
+      "Bronx": 1
+    },
+    "share_of_the_quieter_half": 0.15892294444330007,
+    "weekday_top_10_missing_from_weekend_top_10": [],
+    "busiest_on_weekdays": "611",
+    "busiest_at_weekends": "611",
+    "by_borough": {
+      "Bronx": {
+        "places": 68,
+        "riders": 81446332,
+        "share": 0.07099900517589058
+      },
+      "Brooklyn": {
+        "places": 156,
+        "riders": 256433668,
+        "share": 0.22354027338646273
+      },
+      "Manhattan": {
+        "places": 123,
+        "riders": 636151182,
+        "share": 0.5545504623027948
+      },
+      "Queens": {
+        "places": 79,
+        "riders": 171126116,
+        "share": 0.1491753366574452
+      },
+      "Staten Island": {
+        "places": 2,
+        "riders": 1990212,
+        "share": 0.0017349224774065892
+      }
+    }
+  },
+  "routes_with_sbs_and_ordinary_combined": {
+    "M15": 10516963,
+    "Q58": 6641401,
+    "B6": 5692932,
+    "BX12": 5571308,
+    "B82": 5432776
+  },
+  "two_penn_stations_combined": 31809055,
+  "tram_ranks": {
+    "TRAM1": 212,
+    "TRAM2": 229
+  }
+}
