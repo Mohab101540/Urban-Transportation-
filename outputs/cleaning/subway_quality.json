@@ -25,6 +25,13 @@
     },
     {
       "table": "subway_ridership",
+      "rule": "Published transit_mode",
+      "action": "column dropped",
+      "rows": 3662892,
+      "reason": "It depends only on the station, so mode is kept in station_complexes"
+    },
+    {
+      "table": "subway_ridership",
       "rule": "Gap of up to 6 hours",
       "action": "filled with zero, is_filled",
       "rows": 44111,
@@ -57,6 +64,20 @@
       "action": "added",
       "rows": 2,
       "reason": "Names and coordinates come from the full-detail week"
+    },
+    {
+      "table": "station_complexes",
+      "rule": "Staten Island Railway stations",
+      "action": "mode = subway",
+      "rows": 21,
+      "reason": "Agreed modes are subway and tram. Routes says SIR"
+    },
+    {
+      "table": "station_complexes",
+      "rule": "Station columns the project does not use",
+      "action": "dropped",
+      "rows": 445,
+      "reason": "Such as accessibility notes and structure type"
     },
     {
       "table": "station_complexes",

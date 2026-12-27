@@ -24,6 +24,8 @@ A third table, `station_hourly_share`, has one row for each of the 428 stations 
 | Gaps of more than 6 hours | 41,849 | Left missing | The station may have been closed |
 | `TRAM1`, `TRAM2` missing from the stations file | 2 | Added, `mode` = tram | Otherwise their riders would be lost in a join |
 | Borough codes `M`, `Bx`, `Bk`, `Q`, `SI` | 445 | Written in full | Matches the bus tables |
+| Staten Island Railway stations | 21 | `mode` = subway | Agreed modes are subway and tram. `routes` says `SIR` |
+| Columns the project does not use | - | Dropped | `transit_mode` is replaced by `mode`. Others, such as accessibility notes, are not needed |
 | Stations without ridership | 19 | Kept, `has_ridership` = false | All are on Staten Island. The station list stays complete |
 
 ### Negative transfers
@@ -55,7 +57,7 @@ The source has no zero rows, so an hour without riders is simply absent. 85,960 
 - **Longer:** we add nothing. A zero would say "nobody came" when the station may have been closed.
 - A gap is filled completely or not at all. The first six hours of a longer gap are not filled.
 
-02:00 on 12 March did not exist, because clocks moved forward. It is not filled and does not count towards the length of a gap. 01:00 on 5 November happened twice but has one row per station, which we kept as published.
+02:00 on 12 March did not exist, because clocks moved forward. It is not filled and does not count towards the length of a gap. 01:00 on 5 November happened twice but has at most one row per station, which we kept as published.
 
 ### Stations
 
@@ -71,15 +73,17 @@ The limit is our judgement, so we repeated the calculation with 3 and 12 hours.
 | | 3 hours | **6 hours** | 12 hours |
 |---|---|---|---|
 | Station-hours filled | 31,882 | **44,111** | 57,290 |
-| Average weekday riders, all stations | 3,625,633 | **3,625,168** | 3,624,828 |
-| Average weekday riders, 00:00 to 04:59 | 56,596 | **56,398** | 56,323 |
+| Sum of station weekday averages | 3,625,633 | **3,625,168** | 3,624,828 |
+| The same, 00:00 to 04:59 only | 56,596 | **56,398** | 56,323 |
 | Largest change in one station's average | +0.91% | - | -1.79% |
 | Largest change in one hour's share, percentage points | 0.27 | - | 0.38 |
 | Stations replaced in the top 20 | 0 | - | 0 |
 
-**The results barely depend on the limit.** The total average moves by about 0.01%, the night average by less than 0.4%, and the 20 busiest stations stay the same.
+Weekdays leave out federal holidays. The sum of station averages is **not** the number of riders carried on an average weekday, because closed hours are left out of each station's average. Use it only to compare limits.
 
-**Weakness of the rule.** 4,184 of the filled hours (9%) usually have at least 100 riders at that station, weekday and hour. These may be short closures and not quiet hours. The filled hours would usually hold about 1.5 million riders, or 0.13% of the year, so the effect on totals is small. Anyone studying single stations or nights can leave these rows out with `is_filled`.
+**The results barely depend on the limit.** The sum moves by about 0.01%, the night average by less than 0.4%, and the 20 busiest stations stay the same.
+
+**Weakness of the rule.** 4,184 of the filled hours (9%) usually have at least 100 riders at that station, weekday and hour. These may be short closures and not quiet hours. As a rough upper estimate, the filled hours would usually hold about 1.5 million riders, or 0.13% of the year, so the effect on totals is small. Anyone studying single stations or nights can leave these rows out with `is_filled`.
 
 ## 4. Transformations
 

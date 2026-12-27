@@ -93,7 +93,10 @@ These live in `python/common.py`. Import them, do not copy them.
 | `ridership`, `transfers` | Counts for the hour, all fare types |
 | `is_filled` | True if the source had no row and a gap of up to 6 hours was filled with zero |
 
-**41,849 station-hours have no row**, because the station may have been closed. For an average, divide by the rows that exist, not by the number of days.
+**41,849 station-hours have no row**, because the station may have been closed. So choose the average with care:
+
+- **One station's typical hour:** average over the rows that exist.
+- **Citywide riders per hour or per day (Q1, Q2):** add up the riders, then divide by the number of calendar days of that type. `AVG(ridership)` would give riders per station, not for the city.
 
 ### `station_hourly_share` (428 rows, key `complex_id`)
 `weekday_riders_per_day`, then `hour_0` to `hour_23`: the share of weekday riders in each hour. Each row adds to 1. Averages use only the hours that have a row.

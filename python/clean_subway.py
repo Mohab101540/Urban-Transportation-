@@ -85,6 +85,10 @@ def clean_stations(log, ridership_ids):
     stations = pd.concat([stations, trams], ignore_index=True)
     stations["has_ridership"] = stations.complex_id.isin(ridership_ids)
     without = stations[~stations.has_ridership]
+    log.change("station_complexes", "Staten Island Railway stations", "mode = subway",
+               (stations.routes == "SIR").sum(), "Agreed modes are subway and tram. Routes says SIR")
+    log.change("station_complexes", "Station columns the project does not use", "dropped",
+               len(raw), "Such as accessibility notes and structure type")
     log.change("station_complexes", "Station without ridership", "flagged", len(without),
                "All on Staten Island. Kept so that the station list is complete")
     log.check("Stations without ridership outside Staten Island", 0,
@@ -161,6 +165,9 @@ def clean_ridership(log, calendar):
     frame["transfers"] = fix_negative_transfers(frame.transfers)
     log.change("subway_ridership", "Negative transfers", "set to zero", len(negative),
                "A count cannot be negative. All at station 204 on 21 December, 10:00 to 12:00")
+
+    log.change("subway_ridership", "Published transit_mode", "column dropped", rows_before,
+               "It depends only on the station, so mode is kept in station_complexes")
 
     hours = pd.date_range(calendar.date.iloc[0], periods=len(calendar) * 24, freq="h")
     hours = hours[hours != SKIPPED_HOUR]

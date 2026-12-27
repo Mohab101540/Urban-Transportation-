@@ -1,8 +1,11 @@
 table,rule,action,rows,reason
 subway_ridership,Negative transfers,set to zero,3,"A count cannot be negative. All at station 204 on 21 December, 10:00 to 12:00"
+subway_ridership,Published transit_mode,column dropped,3662892,"It depends only on the station, so mode is kept in station_complexes"
 subway_ridership,Gap of up to 6 hours,"filled with zero, is_filled",44111,The source leaves out hours with no riders
 subway_ridership,Filled hour that usually has 100+ riders,noted only,4184,"May be a short closure, not a quiet hour. Included in the row above"
 subway_ridership,Gap of more than 6 hours,left missing,41849,The station may have been closed
 station_complexes,"Borough codes M, Bx, Bk, Q, SI",written in full,445,Matches the borough names in the bus tables
 station_complexes,TRAM1 and TRAM2 missing from the stations file,added,2,Names and coordinates come from the full-detail week
+station_complexes,Staten Island Railway stations,mode = subway,21,Agreed modes are subway and tram. Routes says SIR
+station_complexes,Station columns the project does not use,dropped,445,Such as accessibility notes and structure type
 station_complexes,Station without ridership,flagged,19,All on Staten Island. Kept so that the station list is complete
