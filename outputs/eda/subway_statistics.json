@@ -1,4 +1,36 @@
 {
+  "daily_riders_without_trams": {
+    "Holiday": {
+      "days": 11,
+      "mean": 2167307.4545454546,
+      "median": 1941879.0,
+      "sd": 643179.1006816629,
+      "cv_percent": 29.676412515111092,
+      "min": 1269912,
+      "min_date": 20231225,
+      "max": 3597669
+    },
+    "Weekday": {
+      "days": 249,
+      "mean": 3616778.0361445784,
+      "median": 3629773.0,
+      "sd": 320903.69838040264,
+      "cv_percent": 8.872640100482371,
+      "min": 2449080,
+      "min_date": 20231124,
+      "max": 4157074
+    },
+    "Weekend": {
+      "days": 105,
+      "mean": 2093198.4,
+      "median": 2051238.0,
+      "sd": 302931.88935197575,
+      "cv_percent": 14.472201457443106,
+      "min": 1572738,
+      "min_date": 20230122,
+      "max": 2903491
+    }
+  },
   "riders_in_one_station_hour": {
     "median": 122.0,
     "highest": 20055,

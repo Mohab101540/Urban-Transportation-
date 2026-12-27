@@ -1,0 +1,192 @@
+{
+  "bus": {
+    "minimum_weekday_riders": 250,
+    "clusters": {
+      "All-day": {
+        "places": 256,
+        "share_of_weekday_riders": 0.9686994207161277,
+        "median_weekday_riders": 3984.3032128514055,
+        "busiest_hour": 7,
+        "busiest_hour_share": 0.09595706895030828,
+        "share_05_09": 0.3153794227154174,
+        "share_10_14": 0.25195778429215154,
+        "share_15_19": 0.34185870697955867,
+        "median_weekend_pct_of_weekday": 52.91488992355564,
+        "mean_silhouette": 0.6563086582198062,
+        "closer_to_another_cluster": 0
+      },
+      "Peak-only": {
+        "places": 57,
+        "share_of_weekday_riders": 0.03130057928387215,
+        "median_weekday_riders": 648.0682730923695,
+        "busiest_hour": 7,
+        "busiest_hour_share": 0.1927810387033225,
+        "share_05_09": 0.516594717246591,
+        "share_10_14": 0.03144929274604028,
+        "share_15_19": 0.4291276733533226,
+        "median_weekend_pct_of_weekday": 0.2742734959665662,
+        "mean_silhouette": 0.30398064622830323,
+        "closer_to_another_cluster": 5
+      }
+    },
+    "variation_explained_pct": 52.42840404878282,
+    "by_group": {
+      "Express": {
+        "All-day": 18,
+        "Peak-only": 45
+      },
+      "Limited": {
+        "All-day": 10,
+        "Peak-only": 8
+      },
+      "Local": {
+        "All-day": 208,
+        "Peak-only": 4
+      },
+      "SBS": {
+        "All-day": 20,
+        "Peak-only": 0
+      }
+    },
+    "stability": {
+      "lowest_agreement_with_10_other_seeds": 0.9846924114330539,
+      "places_in_both_halves": 313,
+      "same_cluster_in_both_halves": 0.9936102236421726
+    },
+    "other_minimums": {
+      "100": {
+        "places": 334,
+        "left_out": 13,
+        "riders_left_out_pct": 0.014385906801839266,
+        "best_k_by_elbow": 2,
+        "best_k_by_silhouette": 3,
+        "silhouette_at_chosen_k": 0.5994971661474776,
+        "places_that_change_cluster": 5
+      },
+      "250": {
+        "places": 313,
+        "left_out": 34,
+        "riders_left_out_pct": 0.2832114006316888,
+        "best_k_by_elbow": 2,
+        "best_k_by_silhouette": 2,
+        "silhouette_at_chosen_k": 0.5921466879849319,
+        "places_that_change_cluster": 0
+      },
+      "500": {
+        "places": 279,
+        "left_out": 68,
+        "riders_left_out_pct": 1.277928407793738,
+        "best_k_by_elbow": 2,
+        "best_k_by_silhouette": 2,
+        "silhouette_at_chosen_k": 0.5786705436569531,
+        "places_that_change_cluster": 3
+      }
+    }
+  },
+  "station": {
+    "minimum_weekday_riders": 250,
+    "clusters": {
+      "Morning": {
+        "places": 187,
+        "share_of_weekday_riders": 0.22654686857975043,
+        "median_weekday_riders": 3412.6615818111154,
+        "busiest_hour": 7,
+        "busiest_hour_share": 0.15283247290405358,
+        "share_05_09": 0.4888675750280846,
+        "share_10_14": 0.22432379103250205,
+        "share_15_19": 0.21910655895727843,
+        "median_weekend_pct_of_weekday": 48.51767490798621,
+        "mean_silhouette": 0.4038439443609013,
+        "closer_to_another_cluster": 0
+      },
+      "Evening": {
+        "places": 101,
+        "share_of_weekday_riders": 0.45039378212742903,
+        "median_weekday_riders": 11174.076305220882,
+        "busiest_hour": 17,
+        "busiest_hour_share": 0.13143971217620964,
+        "share_05_09": 0.15253659664086844,
+        "share_10_14": 0.21933223890746162,
+        "share_15_19": 0.48548448986807796,
+        "median_weekend_pct_of_weekday": 60.59418953251041,
+        "mean_silhouette": 0.3893554503734145,
+        "closer_to_another_cluster": 3
+      },
+      "Two-peak": {
+        "places": 138,
+        "share_of_weekday_riders": 0.3230593492928203,
+        "median_weekday_riders": 5103.108580200389,
+        "busiest_hour": 8,
+        "busiest_hour_share": 0.11953637653317051,
+        "share_05_09": 0.348333499246919,
+        "share_10_14": 0.23967268023974622,
+        "share_15_19": 0.32267657771242697,
+        "median_weekend_pct_of_weekday": 59.52447220007836,
+        "mean_silhouette": 0.2928066326951819,
+        "closer_to_another_cluster": 6
+      }
+    },
+    "variation_explained_pct": 71.03957662771877,
+    "by_group": {
+      "Bronx": {
+        "Evening": 1,
+        "Morning": 52,
+        "Two-peak": 15
+      },
+      "Brooklyn": {
+        "Evening": 13,
+        "Morning": 70,
+        "Two-peak": 73
+      },
+      "Manhattan": {
+        "Evening": 80,
+        "Morning": 12,
+        "Two-peak": 31
+      },
+      "Queens": {
+        "Evening": 7,
+        "Morning": 53,
+        "Two-peak": 17
+      },
+      "Staten Island": {
+        "Evening": 0,
+        "Morning": 0,
+        "Two-peak": 2
+      }
+    },
+    "stability": {
+      "lowest_agreement_with_10_other_seeds": 1.0,
+      "places_in_both_halves": 426,
+      "same_cluster_in_both_halves": 0.9647887323943662
+    },
+    "other_minimums": {
+      "100": {
+        "places": 428,
+        "left_out": 0,
+        "riders_left_out_pct": 0.0,
+        "best_k_by_elbow": 3,
+        "best_k_by_silhouette": 2,
+        "silhouette_at_chosen_k": 0.36240347531291445,
+        "places_that_change_cluster": 0
+      },
+      "250": {
+        "places": 426,
+        "left_out": 2,
+        "riders_left_out_pct": 0.009690675637130663,
+        "best_k_by_elbow": 3,
+        "best_k_by_silhouette": 2,
+        "silhouette_at_chosen_k": 0.36443904552849415,
+        "places_that_change_cluster": 0
+      },
+      "500": {
+        "places": 421,
+        "left_out": 7,
+        "riders_left_out_pct": 0.06741397053687814,
+        "best_k_by_elbow": 3,
+        "best_k_by_silhouette": 2,
+        "silhouette_at_chosen_k": 0.3647137725790352,
+        "places_that_change_cluster": 3
+      }
+    }
+  }
+}

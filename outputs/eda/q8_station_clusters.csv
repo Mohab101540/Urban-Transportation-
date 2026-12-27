@@ -1,0 +1,427 @@
+complex_id,cluster,weekday_riders_per_day,name,borough,latitude,longitude
+1,Morning,10399.3,"Astoria-Ditmars Blvd (N,W)",Queens,40.775036,-73.912034
+10,Evening,16283.5,"49 St (N,R,W)",Manhattan,40.759901,-73.984139
+100,Two-peak,1840.9,"Hewes St (M,J)",Brooklyn,40.70687,-73.953431
+101,Two-peak,8840.8,"Marcy Av (M,J,Z)",Brooklyn,40.708359,-73.957757
+103,Evening,2438.8,"Bowery (J,Z)",Manhattan,40.72028,-73.993915
+107,Evening,3997.3,"Broad St (J,Z)",Manhattan,40.706476,-74.011056
+108,Morning,2794.6,Middle Village-Metropolitan Av (M),Queens,40.711396,-73.889601
+109,Morning,4077.5,Fresh Pond Rd (M),Queens,40.706186,-73.895877
+110,Morning,3122.0,Forest Av (M),Queens,40.704423,-73.903077
+111,Morning,2033.6,Seneca Av (M),Queens,40.702762,-73.90774
+113,Two-peak,2802.0,Knickerbocker Av (M),Brooklyn,40.698664,-73.919711
+114,Two-peak,2718.9,Central Av (M),Brooklyn,40.697857,-73.927397
+118,Evening,4542.3,3 Av (L),Manhattan,40.732849,-73.986122
+119,Evening,17321.0,1 Av (L),Manhattan,40.730953,-73.981628
+120,Two-peak,23590.9,Bedford Av (L),Brooklyn,40.717304,-73.956872
+122,Two-peak,6732.8,Graham Av (L),Brooklyn,40.714565,-73.944053
+123,Two-peak,4735.8,Grand St (L),Brooklyn,40.711926,-73.94067
+124,Two-peak,4967.4,Montrose Av (L),Brooklyn,40.707739,-73.93985
+125,Two-peak,5205.3,Morgan Av (L),Brooklyn,40.706152,-73.933147
+126,Two-peak,5855.4,Jefferson St (L),Brooklyn,40.706607,-73.922913
+127,Two-peak,8538.2,DeKalb Av (L),Brooklyn,40.703811,-73.918425
+129,Morning,5419.7,Halsey St (L),Queens,40.695602,-73.904084
+13,Evening,7996.4,"28 St (R,W)",Manhattan,40.745494,-73.988691
+130,Morning,2999.5,Wilson Av (L),Brooklyn,40.688764,-73.904046
+131,Two-peak,1717.1,Bushwick Av-Aberdeen St (L),Brooklyn,40.682829,-73.905249
+133,Two-peak,1141.1,Atlantic Av (L),Brooklyn,40.675345,-73.903097
+134,Morning,1578.5,Sutter Av (L),Brooklyn,40.669367,-73.901975
+135,Morning,1914.6,Livonia Av (L),Brooklyn,40.664038,-73.900571
+136,Morning,2311.6,New Lots Av (L),Brooklyn,40.658733,-73.899232
+137,Morning,2008.9,East 105 St (L),Brooklyn,40.650573,-73.899485
+138,Morning,2179.8,Canarsie-Rockaway Pkwy (L),Brooklyn,40.646654,-73.90185
+14,Evening,12934.6,"23 St (R,W)",Manhattan,40.741303,-73.989344
+141,Two-peak,1087.9,Park Pl (S),Brooklyn,40.674772,-73.957624
+143,Morning,5171.9,Inwood-207 St (A),Manhattan,40.868072,-73.919899
+144,Morning,4127.9,Dyckman St (A),Manhattan,40.865491,-73.927271
+145,Morning,3081.1,190 St (A),Manhattan,40.859022,-73.93418
+146,Morning,5648.6,181 St (A),Manhattan,40.851695,-73.937969
+147,Two-peak,7260.8,175 St (A),Manhattan,40.847391,-73.939704
+149,Morning,2578.8,163 St-Amsterdam Av (C),Manhattan,40.836013,-73.939892
+150,Morning,1633.0,155 St (C),Manhattan,40.830518,-73.941514
+151,Two-peak,14538.3,"145 St (A,C,B,D)",Manhattan,40.824783,-73.944216
+152,Two-peak,3563.8,"135 St (C,B)",Manhattan,40.817894,-73.947649
+153,Two-peak,17178.8,"125 St (A,C,B,D)",Manhattan,40.811109,-73.952343
+154,Two-peak,4544.7,"116 St (C,B)",Manhattan,40.805085,-73.954882
+155,Two-peak,5212.6,"Cathedral Pkwy (110 St) (C,B)",Manhattan,40.800603,-73.958161
+156,Two-peak,3193.7,"103 St (C,B)",Manhattan,40.796092,-73.961454
+157,Evening,6994.1,"96 St (C,B)",Manhattan,40.791642,-73.964696
+158,Evening,7957.1,"86 St (C,B)",Manhattan,40.785868,-73.968916
+159,Evening,9987.2,"81 St-Museum of Natural History (C,B)",Manhattan,40.781433,-73.972143
+16,Evening,11068.7,"8 St-NYU (R,W)",Manhattan,40.730328,-73.992629
+160,Evening,6891.1,"72 St (C,B)",Manhattan,40.775594,-73.97641
+162,Evening,14379.2,"50 St (C,E)",Manhattan,40.762456,-73.985984
+164,Two-peak,52131.5,"34 St-Penn Station (A,C,E)",Manhattan,40.752287,-73.993391
+165,Evening,14088.1,"23 St (C,E)",Manhattan,40.745906,-73.998041
+167,Evening,28872.8,"W 4 St-Wash Sq (A,C,E,B,D,F,M)",Manhattan,40.732338,-74.000495
+168,Evening,9564.2,"Spring St (C,E)",Manhattan,40.726227,-74.003739
+169,Evening,12564.2,"Canal St (A,C,E)",Manhattan,40.720824,-74.005229
+17,Evening,8303.3,"Prince St (R,W)",Manhattan,40.724329,-73.997702
+173,Evening,6818.4,"High St (A,C)",Brooklyn,40.699337,-73.990531
+175,Evening,8371.4,"Hoyt-Schermerhorn Sts (A,C,G)",Brooklyn,40.688484,-73.985001
+176,Evening,3705.9,Lafayette Av (C),Brooklyn,40.686113,-73.973946
+177,Two-peak,5010.1,Clinton-Washington Avs (C),Brooklyn,40.683263,-73.965838
+179,Two-peak,11688.1,"Nostrand Av (A,C)",Brooklyn,40.680438,-73.950426
+180,Two-peak,4458.3,Kingston-Throop Avs (C),Brooklyn,40.679921,-73.940858
+181,Two-peak,9079.6,"Utica Av (A,C)",Brooklyn,40.679364,-73.930729
+182,Morning,3333.5,Ralph Av (C),Brooklyn,40.678822,-73.920786
+183,Morning,3416.7,Rockaway Av (C),Brooklyn,40.67834,-73.911946
+185,Two-peak,1643.7,Liberty Av (C),Brooklyn,40.674542,-73.896548
+186,Morning,1686.9,Van Siclen Av (C),Brooklyn,40.67271,-73.890358
+187,Morning,1827.5,Shepherd Av (C),Brooklyn,40.67413,-73.88075
+188,Morning,6721.7,"Euclid Av (A,C)",Brooklyn,40.675377,-73.872106
+189,Morning,3807.5,Grant Av (A),Brooklyn,40.677044,-73.86505
+190,Morning,2957.9,80 St (A),Queens,40.679371,-73.858992
+191,Morning,1930.7,88 St (A),Queens,40.679843,-73.85147
+192,Morning,4965.2,Rockaway Blvd (A),Queens,40.680429,-73.843853
+193,Morning,1232.9,104 St (A),Queens,40.681711,-73.837683
+194,Morning,1589.6,111 St (A),Queens,40.684331,-73.832163
+195,Morning,4332.3,Ozone Park-Lefferts Blvd (A),Queens,40.685951,-73.825798
+196,Evening,558.9,Aqueduct Racetrack (A),Queens,40.672097,-73.835919
+197,Morning,557.4,Aqueduct-N Conduit Av (A),Queens,40.668234,-73.834058
+198,Two-peak,1968.4,Howard Beach-JFK Airport (A),Queens,40.660476,-73.830301
+2,Morning,7506.5,"Astoria Blvd (N,W)",Queens,40.770258,-73.917843
+20,Evening,3833.2,"City Hall (R,W)",Manhattan,40.713282,-74.006978
+200,Morning,466.7,"Beach 90 St (A,S)",Queens,40.588034,-73.813641
+201,Morning,291.2,"Beach 98 St (A,S)",Queens,40.585307,-73.820558
+203,Morning,396.2,"Rockaway Park-Beach 116 St (A,S)",Queens,40.580903,-73.835592
+204,Morning,1473.7,Beach 67 St (A),Queens,40.590927,-73.796924
+205,Morning,1162.5,Beach 60 St (A),Queens,40.592374,-73.788522
+206,Morning,459.3,Beach 44 St (A),Queens,40.592943,-73.776013
+207,Morning,560.2,Beach 36 St (A),Queens,40.595398,-73.768175
+208,Morning,1061.8,Beach 25 St (A),Queens,40.600066,-73.761353
+209,Morning,2768.8,Far Rockaway-Mott Av (A),Queens,40.603995,-73.755405
+210,Morning,4442.8,Norwood-205 St (D),Bronx,40.874811,-73.878855
+211,Morning,4140.5,"Bedford Park Blvd (B,D)",Bronx,40.873244,-73.887138
+212,Morning,4026.6,"Kingsbridge Rd (B,D)",Bronx,40.866978,-73.893509
+213,Morning,6480.6,"Fordham Rd (B,D)",Bronx,40.861296,-73.897749
+214,Morning,2861.7,"182-183 Sts (B,D)",Bronx,40.856093,-73.900741
+215,Morning,4227.8,"Tremont Av (B,D)",Bronx,40.85041,-73.905227
+216,Two-peak,2739.5,"174-175 Sts (B,D)",Bronx,40.8459,-73.910136
+217,Morning,3516.8,"170 St (B,D)",Bronx,40.839306,-73.9134
+218,Morning,4900.3,"167 St (B,D)",Bronx,40.833771,-73.91844
+22,Evening,3717.1,"Rector St (R,W)",Manhattan,40.70722,-74.013342
+220,Morning,1902.4,"155 St (B,D)",Manhattan,40.830135,-73.938209
+221,Two-peak,5005.6,21 St-Queensbridge (M),Queens,40.754203,-73.942836
+222,Two-peak,5079.6,Roosevelt Island (M),Manhattan,40.759145,-73.95326
+223,Evening,11972.7,"Lexington Av/63 St (M,Q)",Manhattan,40.764629,-73.966113
+224,Evening,8447.9,57 St (M),Manhattan,40.763972,-73.97745
+225,Evening,38023.7,"47-50 Sts-Rockefeller Ctr (B,D,F,M)",Manhattan,40.758663,-73.981329
+228,Evening,17863.8,"23 St (F,M)",Manhattan,40.742878,-73.992821
+231,Evening,17549.4,"Grand St (B,D)",Manhattan,40.718267,-73.993753
+232,Evening,11595.1,2 Av (F),Manhattan,40.723402,-73.989938
+234,Evening,11001.3,East Broadway (F),Manhattan,40.713715,-73.990173
+235,Evening,9569.1,York St (F),Brooklyn,40.701397,-73.986751
+236,Two-peak,8350.2,"Bergen St (F,G)",Brooklyn,40.686145,-73.990862
+237,Two-peak,8420.1,"Carroll St (F,G)",Brooklyn,40.680303,-73.995048
+238,Evening,3066.8,"Smith-9 Sts (F,G)",Brooklyn,40.67358,-73.995959
+240,Two-peak,8517.3,"7 Av (F,G)",Brooklyn,40.666271,-73.980305
+241,Two-peak,4290.1,"15 St-Prospect Park (F,G)",Brooklyn,40.660365,-73.979493
+242,Morning,4268.0,"Fort Hamilton Pkwy (F,G)",Brooklyn,40.650782,-73.975776
+243,Morning,6311.7,"Church Av (F,G)",Brooklyn,40.644041,-73.979678
+244,Morning,2984.1,Ditmas Av (F),Brooklyn,40.636119,-73.978172
+245,Morning,2514.4,18 Av (F),Brooklyn,40.629755,-73.976971
+246,Two-peak,1357.3,Avenue I (F),Brooklyn,40.625322,-73.976127
+247,Morning,986.1,Bay Pkwy (F),Brooklyn,40.620769,-73.975264
+248,Morning,2112.9,Avenue N (F),Brooklyn,40.61514,-73.974197
+249,Morning,1878.7,Avenue P (F),Brooklyn,40.608944,-73.973022
+250,Morning,2413.3,Kings Hwy (F),Brooklyn,40.603217,-73.972361
+251,Morning,1380.2,Avenue U (F),Brooklyn,40.596063,-73.973357
+252,Morning,1739.8,Avenue X (F),Brooklyn,40.58962,-73.97425
+253,Two-peak,1174.8,Neptune Av (F),Brooklyn,40.581011,-73.974574
+254,Morning,13307.8,Jamaica-179 St (F),Queens,40.712646,-73.783817
+255,Morning,5297.0,169 St (F),Queens,40.71047,-73.793604
+256,Morning,4981.5,Parsons Blvd (F),Queens,40.707564,-73.803326
+257,Morning,2812.0,Sutphin Blvd (F),Queens,40.70546,-73.810708
+258,Morning,3445.6,"Briarwood (E,F)",Queens,40.709179,-73.820574
+259,Morning,16604.6,"Kew Gardens-Union Tpke (E,F)",Queens,40.714441,-73.831008
+26,Two-peak,13747.7,"DeKalb Av (B,Q,R)",Brooklyn,40.690635,-73.981824
+260,Morning,2224.4,"75 Av (E,F)",Queens,40.718331,-73.837324
+261,Two-peak,17847.7,"Forest Hills-71 Av (E,F,M,R)",Queens,40.721691,-73.844521
+262,Morning,5548.9,"67 Av (M,R)",Queens,40.726523,-73.852719
+263,Morning,9889.9,"63 Dr-Rego Park (M,R)",Queens,40.729846,-73.861604
+264,Morning,13559.2,"Woodhaven Blvd (M,R)",Queens,40.733106,-73.869229
+265,Morning,12684.6,"Grand Av-Newtown (M,R)",Queens,40.737015,-73.877223
+266,Morning,8556.6,"Elmhurst Av (M,R)",Queens,40.742454,-73.882017
+268,Morning,2342.9,"65 St (M,R)",Queens,40.749669,-73.898453
+269,Morning,4621.3,"Northern Blvd (M,R)",Queens,40.752885,-73.906006
+270,Morning,5344.2,"46 St (M,R)",Queens,40.756312,-73.913333
+271,Two-peak,8505.9,"Steinway St (M,R)",Queens,40.756879,-73.92074
+272,Evening,2617.7,"36 St (M,R)",Queens,40.752039,-73.928781
+273,Two-peak,11637.6,"Queens Plaza (E,F,R)",Queens,40.748973,-73.937243
+276,Evening,16239.1,"5 Av/53 St (E,F)",Manhattan,40.760167,-73.975224
+277,Evening,12352.5,"7 Av (E,B,D)",Manhattan,40.762862,-73.981637
+278,Morning,19526.1,"Jamaica Center-Parsons/Archer (E,J,Z)",Queens,40.702147,-73.801109
+279,Two-peak,18879.5,"Sutphin Blvd-Archer Av-JFK Airport (E,J,Z)",Queens,40.700486,-73.807969
+28,Two-peak,5126.6,Union St (R),Brooklyn,40.677316,-73.98311
+280,Morning,3239.0,Jamaica-Van Wyck (E),Queens,40.702566,-73.816859
+282,Evening,1351.2,21 St (G),Queens,40.744065,-73.949724
+283,Two-peak,7663.4,Greenpoint Av (G),Brooklyn,40.731352,-73.954449
+284,Two-peak,6882.4,Nassau Av (G),Brooklyn,40.724635,-73.951277
+286,Two-peak,3408.6,Broadway (G),Brooklyn,40.706092,-73.950308
+287,Evening,2403.1,Flushing Av (G),Brooklyn,40.700377,-73.950234
+288,Two-peak,3955.0,Myrtle-Willoughby Avs (G),Brooklyn,40.694568,-73.949046
+289,Two-peak,6023.1,Bedford-Nostrand Avs (G),Brooklyn,40.689627,-73.953522
+290,Two-peak,4134.4,Classon Av (G),Brooklyn,40.688873,-73.96007
+291,Two-peak,3976.2,Clinton-Washington Avs (G),Brooklyn,40.688089,-73.966839
+292,Evening,4650.7,Fulton St (G),Brooklyn,40.687119,-73.975375
+293,Morning,4679.4,Van Cortlandt Park-242 St (1),Bronx,40.889248,-73.898583
+294,Morning,3101.7,238 St (1),Bronx,40.884667,-73.90087
+295,Morning,6152.7,231 St (1),Bronx,40.878856,-73.904834
+296,Morning,3412.7,Marble Hill-225 St (1),Manhattan,40.874561,-73.909831
+297,Two-peak,1478.3,215 St (1),Manhattan,40.869444,-73.915279
+298,Two-peak,4240.7,207 St (1),Manhattan,40.864621,-73.918822
+299,Morning,4676.2,Dyckman St (1),Manhattan,40.860531,-73.925536
+3,Two-peak,9581.9,"30 Av (N,W)",Queens,40.766779,-73.921479
+30,Two-peak,4221.0,Prospect Av (R),Brooklyn,40.665414,-73.992872
+300,Morning,5327.1,191 St (1),Manhattan,40.855225,-73.929412
+301,Two-peak,7513.1,181 St (1),Manhattan,40.849505,-73.933596
+303,Two-peak,7105.8,157 St (1),Manhattan,40.834041,-73.94489
+304,Two-peak,6405.7,145 St (1),Manhattan,40.826551,-73.95036
+305,Two-peak,8406.4,137 St-City College (1),Manhattan,40.822008,-73.953676
+306,Evening,6155.5,125 St (1),Manhattan,40.815581,-73.958372
+307,Evening,10997.3,116 St-Columbia University (1),Manhattan,40.807722,-73.96411
+308,Evening,8703.6,Cathedral Pkwy (110 St) (1),Manhattan,40.803967,-73.966847
+309,Two-peak,8752.2,103 St (1),Manhattan,40.799446,-73.968379
+31,Two-peak,2595.7,25 St (R),Brooklyn,40.660397,-73.998091
+310,Two-peak,24179.6,"96 St (1,2,3)",Manhattan,40.793919,-73.972323
+311,Two-peak,12391.9,86 St (1),Manhattan,40.788644,-73.976218
+312,Evening,10613.1,79 St (1),Manhattan,40.783934,-73.979917
+313,Evening,26996.7,"72 St (1,2,3)",Manhattan,40.778453,-73.98197
+314,Evening,14898.3,66 St-Lincoln Center (1),Manhattan,40.77344,-73.982209
+316,Evening,18106.1,50 St (1),Manhattan,40.761728,-73.983849
+318,Two-peak,47002.3,"34 St-Penn Station (1,2,3)",Manhattan,40.750373,-73.991057
+319,Evening,9522.7,28 St (1),Manhattan,40.747215,-73.993365
+32,Evening,10647.9,"36 St (D,N,R)",Brooklyn,40.655144,-74.003549
+320,Evening,9445.2,23 St (1),Manhattan,40.744081,-73.995657
+321,Evening,5604.0,18 St (1),Manhattan,40.74104,-73.997871
+323,Evening,7920.3,Christopher St-Stonewall (1),Manhattan,40.733422,-74.002906
+324,Evening,8916.9,Houston St (1),Manhattan,40.728251,-74.005367
+325,Evening,3590.1,Canal St (1),Manhattan,40.722854,-74.006277
+326,Evening,4335.5,Franklin St (1),Manhattan,40.719318,-74.006886
+327,Evening,12820.7,"Chambers St (1,2,3)",Manhattan,40.715478,-74.009266
+328,Evening,10098.2,WTC Cortlandt (1),Manhattan,40.711835,-74.012188
+329,Evening,4877.3,Rector St (1),Manhattan,40.707513,-74.013783
+33,Morning,5795.0,45 St (R),Brooklyn,40.648939,-74.010006
+333,Evening,12411.4,"Wall St (2,3)",Manhattan,40.706821,-74.0091
+334,Two-peak,4468.1,"Clark St (2,3)",Brooklyn,40.697466,-73.993086
+336,Evening,5097.2,"Hoyt St (2,3)",Brooklyn,40.690545,-73.985065
+337,Evening,6660.2,"Nevins St (2,3,4,5)",Brooklyn,40.688246,-73.980492
+339,Two-peak,3012.8,"Bergen St (2,3)",Brooklyn,40.680829,-73.975098
+34,Morning,6306.8,53 St (R),Brooklyn,40.645069,-74.014034
+340,Two-peak,5059.9,"Grand Army Plaza (2,3)",Brooklyn,40.675235,-73.971046
+341,Two-peak,3170.1,"Eastern Pkwy-Brooklyn Museum (2,3)",Brooklyn,40.671987,-73.964375
+343,Two-peak,2508.5,Nostrand Av (3),Brooklyn,40.669847,-73.950466
+344,Two-peak,3204.6,Kingston Av (3),Brooklyn,40.669399,-73.942161
+345,Morning,16213.4,"Crown Hts-Utica Av (3,4)",Brooklyn,40.668897,-73.932942
+346,Morning,4139.4,Sutter Av-Rutland Rd (3),Brooklyn,40.664717,-73.92261
+347,Morning,3110.5,Saratoga Av (3),Brooklyn,40.661453,-73.916327
+348,Morning,2739.0,Rockaway Av (3),Brooklyn,40.662549,-73.908946
+349,Two-peak,1563.2,Junius St (3),Brooklyn,40.663515,-73.902447
+35,Two-peak,8973.6,"59 St (N,R)",Brooklyn,40.641362,-74.017881
+350,Morning,2782.9,Pennsylvania Av (3),Brooklyn,40.664635,-73.894895
+351,Morning,1603.6,Van Siclen Av (3),Brooklyn,40.665449,-73.889395
+352,Morning,3480.8,New Lots Av (3),Brooklyn,40.666235,-73.884079
+353,Two-peak,2455.1,"President St-Medgar Evers College (2,5)",Brooklyn,40.667883,-73.950683
+354,Two-peak,3912.0,"Sterling St (2,5)",Brooklyn,40.662742,-73.95085
+355,Two-peak,5378.5,"Winthrop St (2,5)",Brooklyn,40.656652,-73.9502
+356,Morning,6184.4,"Church Av (2,5)",Brooklyn,40.650843,-73.949575
+357,Morning,3030.7,"Beverly Rd (2,5)",Brooklyn,40.645098,-73.948959
+358,Morning,4639.1,"Newkirk Av-Little Haiti (2,5)",Brooklyn,40.639967,-73.948411
+359,Morning,11966.4,"Flatbush Av-Brooklyn College (2,5)",Brooklyn,40.632836,-73.947642
+36,Morning,5627.2,Bay Ridge Av (R),Brooklyn,40.634967,-74.023377
+360,Morning,3858.5,Pelham Bay Park (6),Bronx,40.852462,-73.828121
+361,Morning,2608.5,Buhre Av (6),Bronx,40.84681,-73.832569
+362,Morning,1412.6,Middletown Rd (6),Bronx,40.843863,-73.836322
+363,Two-peak,2682.9,Westchester Sq-E Tremont Av (6),Bronx,40.839892,-73.842952
+364,Morning,1750.3,Zerega Av (6),Bronx,40.836488,-73.847036
+365,Morning,3613.0,Castle Hill Av (6),Bronx,40.834255,-73.851222
+366,Morning,10448.4,Parkchester (6),Bronx,40.833226,-73.860816
+367,Morning,2571.0,St Lawrence Av (6),Bronx,40.831509,-73.867618
+368,Morning,3886.1,Morrison Av-Soundview (6),Bronx,40.829521,-73.874516
+369,Morning,3817.2,Elder Av (6),Bronx,40.828584,-73.879159
+37,Morning,3841.6,77 St (R),Brooklyn,40.629742,-74.02551
+370,Morning,1237.0,Whitlock Av (6),Bronx,40.826525,-73.886283
+371,Morning,6900.2,Hunts Point Av (6),Bronx,40.820948,-73.890549
+372,Two-peak,2237.4,Longwood Av (6),Bronx,40.816104,-73.896435
+373,Morning,3071.4,E 149 St (6),Bronx,40.812118,-73.904098
+374,Evening,886.1,E 143 St-St Mary's St (6),Bronx,40.808719,-73.907657
+375,Two-peak,1631.9,Cypress Av (6),Bronx,40.805368,-73.914042
+376,Two-peak,3493.3,Brook Av (6),Bronx,40.807566,-73.91924
+377,Two-peak,5647.4,3 Av-138 St (6),Bronx,40.810476,-73.926138
+378,Morning,4208.4,Woodlawn (4),Bronx,40.886037,-73.878751
+379,Morning,5367.1,Mosholu Pkwy (4),Bronx,40.87975,-73.884655
+38,Morning,8455.8,86 St (R),Brooklyn,40.622687,-74.028398
+380,Two-peak,3625.6,Bedford Park Blvd-Lehman College (4),Bronx,40.873412,-73.890064
+381,Morning,6007.9,Kingsbridge Rd (4),Bronx,40.86776,-73.897174
+382,Morning,6669.1,Fordham Rd (4),Bronx,40.862803,-73.901034
+383,Morning,3591.9,183 St (4),Bronx,40.858407,-73.903879
+384,Morning,5741.9,Burnside Av (4),Bronx,40.853453,-73.907684
+385,Morning,3205.5,176 St (4),Bronx,40.84848,-73.911794
+386,Morning,3080.9,Mt Eden Av (4),Bronx,40.844434,-73.914685
+387,Morning,4489.9,170 St (4),Bronx,40.840075,-73.917791
+388,Morning,5759.6,167 St (4),Bronx,40.835537,-73.9214
+39,Morning,3821.6,Bay Ridge-95 St (R),Brooklyn,40.616622,-74.030876
+391,Two-peak,2518.2,"138 St-Grand Concourse (4,5)",Bronx,40.813224,-73.929849
+392,Two-peak,15410.2,"125 St (4,5,6)",Manhattan,40.804138,-73.937594
+393,Two-peak,8719.6,116 St (6),Manhattan,40.798629,-73.941617
+394,Two-peak,6690.8,110 St (6),Manhattan,40.79502,-73.94425
+395,Two-peak,8486.2,103 St (6),Manhattan,40.7906,-73.947478
+396,Evening,12655.3,96 St (6),Manhattan,40.785672,-73.95107
+397,Evening,32618.5,"86 St (4,5,6)",Manhattan,40.779492,-73.955589
+398,Evening,20334.9,77 St (6),Manhattan,40.77362,-73.959874
+399,Evening,18006.7,68 St-Hunter College (6),Manhattan,40.768141,-73.96387
+4,Two-peak,8635.1,"Broadway (N,W)",Queens,40.76182,-73.925508
+403,Evening,18254.6,33 St (6),Manhattan,40.746081,-73.982076
+404,Evening,13988.5,28 St (6),Manhattan,40.74307,-73.984264
+405,Evening,18016.6,23 St-Baruch College (6),Manhattan,40.739864,-73.986599
+407,Evening,11122.9,Astor Pl (6),Manhattan,40.730054,-73.99107
+409,Evening,8200.1,Spring St (6),Manhattan,40.722301,-73.997141
+41,Two-peak,7112.9,"7 Av (B,Q)",Brooklyn,40.67705,-73.972367
+413,Evening,11174.1,"Wall St (4,5)",Manhattan,40.707557,-74.011862
+414,Evening,14910.8,"Bowling Green (4,5)",Manhattan,40.704817,-74.014065
+416,Morning,2516.4,Wakefield-241 St (2),Bronx,40.903125,-73.85062
+417,Morning,1938.1,"Nereid Av (2,5)",Bronx,40.898379,-73.854376
+418,Morning,2744.0,"233 St (2,5)",Bronx,40.893193,-73.857473
+419,Morning,1909.2,"225 St (2,5)",Bronx,40.888022,-73.860341
+42,Two-peak,6470.9,"Prospect Park (B,Q,S)",Brooklyn,40.661614,-73.962246
+420,Morning,1578.3,"219 St (2,5)",Bronx,40.883895,-73.862633
+421,Morning,3866.0,"Gun Hill Rd (2,5)",Bronx,40.87785,-73.866256
+422,Morning,1743.1,"Burke Av (2,5)",Bronx,40.871356,-73.867164
+423,Morning,2815.7,"Allerton Av (2,5)",Bronx,40.865462,-73.867352
+424,Morning,5476.5,"Pelham Pkwy (2,5)",Bronx,40.857192,-73.867615
+425,Morning,1500.7,"Bronx Park East (2,5)",Bronx,40.848828,-73.868457
+426,Morning,5428.1,"E 180 St (2,5)",Bronx,40.841894,-73.873488
+427,Two-peak,3184.2,"West Farms Sq-E Tremont Av (2,5)",Bronx,40.840295,-73.880049
+428,Morning,3655.7,"174 St (2,5)",Bronx,40.837288,-73.887734
+429,Morning,2668.0,"Freeman St (2,5)",Bronx,40.829993,-73.891865
+43,Two-peak,4087.5,Parkside Av (Q),Brooklyn,40.655292,-73.961495
+430,Two-peak,4362.6,"Simpson St (2,5)",Bronx,40.824073,-73.893064
+431,Two-peak,1896.5,"Intervale Av (2,5)",Bronx,40.822181,-73.896736
+432,Two-peak,4094.5,"Prospect Av (2,5)",Bronx,40.819585,-73.90177
+433,Morning,3041.4,"Jackson Av (2,5)",Bronx,40.81649,-73.907807
+434,Two-peak,10930.5,"3 Av-149 St (2,5)",Bronx,40.816109,-73.917757
+436,Morning,2157.5,Harlem-148 St (3),Manhattan,40.82388,-73.93647
+437,Morning,1885.3,145 St (3),Manhattan,40.820421,-73.936245
+438,Two-peak,6982.1,"135 St (2,3)",Manhattan,40.814229,-73.94077
+439,Two-peak,8168.1,"125 St (2,3)",Manhattan,40.807754,-73.945495
+44,Morning,10526.2,"Church Av (B,Q)",Brooklyn,40.650527,-73.962982
+440,Two-peak,6148.5,"116 St (2,3)",Manhattan,40.802098,-73.949625
+441,Two-peak,4901.9,"110 St-Malcolm X Plaza (2,3)",Manhattan,40.799075,-73.951822
+442,Morning,2571.2,Eastchester-Dyre Av (5),Bronx,40.8883,-73.830834
+443,Morning,1875.5,Baychester Av (5),Bronx,40.878663,-73.838591
+444,Morning,3189.1,Gun Hill Rd (5),Bronx,40.869526,-73.846384
+445,Morning,2015.3,Pelham Pkwy (5),Bronx,40.858985,-73.855359
+446,Morning,1816.3,Morris Park (5),Bronx,40.854364,-73.860495
+447,Two-peak,43001.0,Flushing-Main St (7),Queens,40.7596,-73.83003
+448,Evening,4499.2,Mets-Willets Point (7),Queens,40.754622,-73.845625
+449,Morning,6265.6,111 St (7),Queens,40.75173,-73.855334
+45,Morning,2525.6,Beverley Rd (Q),Brooklyn,40.644031,-73.964492
+450,Morning,20201.8,103 St-Corona Plaza (7),Queens,40.749865,-73.8627
+451,Morning,19923.1,Junction Blvd (7),Queens,40.749145,-73.869527
+452,Morning,13721.6,90 St-Elmhurst Av (7),Queens,40.748408,-73.876613
+453,Two-peak,8297.0,82 St-Jackson Hts (7),Queens,40.747659,-73.883697
+455,Morning,4284.0,69 St (7),Queens,40.746325,-73.896403
+456,Morning,13157.5,61 St-Woodside (7),Queens,40.74563,-73.902984
+457,Morning,4444.7,52 St (7),Queens,40.744149,-73.912549
+458,Two-peak,9124.3,46 St-Bliss St (7),Queens,40.743132,-73.918435
+459,Two-peak,7046.5,40 St-Lowery St (7),Queens,40.743781,-73.924016
+46,Morning,4086.7,Cortelyou Rd (Q),Brooklyn,40.640927,-73.963891
+460,Evening,6209.3,33 St-Rawson St (7),Queens,40.744587,-73.930997
+461,Two-peak,10644.4,"Queensboro Plaza (7,N,W)",Queens,40.750582,-73.940202
+463,Evening,3824.7,Hunters Point Av (7),Queens,40.742216,-73.948916
+464,Two-peak,11647.8,Vernon Blvd-Jackson Av (7),Queens,40.742626,-73.953581
+47,Morning,7110.9,"Newkirk Plaza (B,Q)",Brooklyn,40.635082,-73.962793
+471,Evening,17378.9,34 St-Hudson Yards (7),Manhattan,40.755882,-74.00191
+475,Two-peak,12103.6,96 St (Q),Manhattan,40.784318,-73.947152
+476,Two-peak,16655.9,86 St (Q),Manhattan,40.777891,-73.951787
+477,Evening,21217.6,72 St (Q),Manhattan,40.768799,-73.958424
+48,Two-peak,2149.1,Avenue H (Q),Brooklyn,40.62927,-73.961639
+49,Two-peak,3806.1,Avenue J (Q),Brooklyn,40.625039,-73.960803
+5,Two-peak,4644.0,"36 Av (N,W)",Queens,40.756804,-73.929575
+50,Two-peak,3982.7,Avenue M (Q),Brooklyn,40.617618,-73.959399
+501,Two-peak,6513.2,St George (SIR),Staten Island,40.643748,-74.073643
+502,Two-peak,479.1,Tompkinsville (SIR),Staten Island,40.636949,-74.074835
+51,Morning,14214.2,"Kings Hwy (B,Q)",Brooklyn,40.60867,-73.957734
+52,Morning,5035.4,Avenue U (Q),Brooklyn,40.5993,-73.955929
+53,Morning,3092.5,Neck Rd (Q),Brooklyn,40.595246,-73.955161
+54,Morning,9406.4,"Sheepshead Bay (B,Q)",Brooklyn,40.586896,-73.954155
+55,Two-peak,8250.8,"Brighton Beach (B,Q)",Brooklyn,40.577621,-73.961376
+56,Two-peak,2300.2,Ocean Pkwy (Q),Brooklyn,40.576312,-73.968501
+57,Two-peak,1874.2,"W 8 St-NY Aquarium (F,Q)",Brooklyn,40.576127,-73.975939
+58,Two-peak,9204.9,"Coney Island-Stillwell Av (D,F,N,Q)",Brooklyn,40.577422,-73.981233
+59,Morning,3952.1,9 Av (D),Brooklyn,40.646292,-73.994324
+6,Two-peak,2550.3,"39 Av-Dutch Kills (N,W)",Queens,40.752882,-73.932755
+60,Two-peak,2848.2,Fort Hamilton Pkwy (D),Brooklyn,40.640914,-73.994304
+601,Evening,34903.0,"14 St/6 Av (1,2,3,L,F,M)",Manhattan,40.73779633,-73.997732
+602,Evening,64938.9,"14 St-Union Sq (4,5,6,L,N,Q,R,W)",Manhattan,40.735066,-73.99041633
+603,Two-peak,6745.1,"149 St-Hostos (2,4,5)",Bronx,40.8183925,-73.9270345
+604,Two-peak,15972.8,"161 St-Yankee Stadium (4,B,D)",Bronx,40.8279495,-73.925741
+605,Evening,16466.0,"168 St-Washington Hts (1,A,C)",Manhattan,40.8406375,-73.939847
+606,Evening,17138.8,"Court Sq-23 St (7,E,F,G)",Queens,40.747141,-73.945032
+607,Evening,72407.5,"34 St-Herald Sq (B,D,F,M,N,Q,R,W)",Manhattan,40.749643,-73.9878865
+608,Two-peak,8762.2,"4 Av-9 St (F,G,R)",Brooklyn,40.6705595,-73.9890405
+609,Evening,35642.8,"42 St-Bryant Pk/5 Av (7,B,D,F,M)",Manhattan,40.7540215,-73.983266
+61,Two-peak,2467.9,50 St (D),Brooklyn,40.63626,-73.994791
+610,Evening,98939.9,"Grand Central-42 St (4,5,6,7,S)",Manhattan,40.751992,-73.97735933
+611,Two-peak,130385.8,"Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",Manhattan,40.755746,-73.9875808
+612,Evening,38076.7,"Lexington Av/51-53 Sts (6,E,F)",Manhattan,40.7573295,-73.9704875
+613,Evening,37522.0,"Lexington Av/59 St (4,5,6,N,R,W)",Manhattan,40.762593,-73.9676125
+614,Evening,48468.7,"59 St-Columbus Circle (1,A,C,B,D)",Manhattan,40.7682715,-73.9818325
+615,Morning,3721.9,"62 St/New Utrecht Av (D,N)",Brooklyn,40.625657,-73.996624
+616,Two-peak,43331.2,"Jackson Hts-Roosevelt Av/74 St-Broadway (7,E,F,M,R)",Queens,40.746746,-73.891366
+617,Two-peak,29073.7,"Atlantic Av-Barclays Ctr (2,3,4,5,B,D,N,Q,R)",Brooklyn,40.68416167,-73.97778867
+618,Evening,32456.8,"14 St/8 Av (A,C,E,L)",Manhattan,40.740335,-74.002134
+619,Evening,27211.8,"Broadway-Lafayette St/Bleecker St (6,B,D,F,M)",Manhattan,40.725606,-73.9954315
+62,Two-peak,1370.9,55 St (D),Brooklyn,40.631435,-73.995476
+620,Evening,20406.0,"Borough Hall/Court St (2,3,4,5,R)",Brooklyn,40.693241,-73.990642
+621,Morning,4842.4,"Broadway Junction (A,C,J,Z,L)",Brooklyn,40.678896,-73.904356
+622,Evening,19310.5,"Brooklyn Bridge-City Hall/Chambers St (4,5,6,J,Z)",Manhattan,40.713154,-74.003766
+623,Evening,30554.7,"Canal St (6,J,Z,N,Q,R,W)",Manhattan,40.71870125,-74.00058
+624,Evening,40609.7,"Chambers St/WTC/Park Place/Cortlandt St (2,3,A,C,E,R,W)",Manhattan,40.712603,-74.0095515
+625,Evening,20496.8,"Delancey St-Essex St (F,M,J,Z)",Manhattan,40.718463,-73.9877755
+626,Two-peak,10055.3,"Franklin Av-Medgar Evers College/Botanic Garden (2,3,4,5,S)",Brooklyn,40.6705125,-73.958688
+627,Two-peak,3643.0,"Franklin Av (C,S)",Brooklyn,40.680988,-73.9563375
+628,Evening,57441.5,"Fulton St (2,3,4,5,A,C,J,Z)",Manhattan,40.71008875,-74.00783825
+629,Two-peak,10928.0,"Metropolitan Av/Lorimer St (G,L)",Brooklyn,40.7134275,-73.9508465
+630,Morning,15174.0,"Myrtle-Wyckoff Avs (M,L)",Brooklyn,40.699622,-73.9119855
+635,Evening,18586.1,"Whitehall St-South Ferry (1,R,W)",Manhattan,40.7025775,-74.013329
+636,Evening,24285.2,"Jay St-MetroTech (A,C,F,R)",Brooklyn,40.692259,-73.986642
+64,Morning,3378.4,71 St (D),Brooklyn,40.619589,-73.998864
+65,Morning,4222.4,79 St (D),Brooklyn,40.613501,-74.00061
+66,Morning,4254.4,18 Av (D),Brooklyn,40.607954,-74.001736
+67,Morning,3537.6,20 Av (D),Brooklyn,40.604556,-73.998168
+68,Morning,5440.2,Bay Pkwy (D),Brooklyn,40.601875,-73.993728
+69,Morning,3031.4,25 Av (D),Brooklyn,40.597704,-73.986829
+70,Morning,1853.6,Bay 50 St (D),Brooklyn,40.588841,-73.983765
+71,Two-peak,7876.6,8 Av (N),Brooklyn,40.635064,-74.011719
+72,Morning,4882.8,Fort Hamilton Pkwy (N),Brooklyn,40.631386,-74.005351
+74,Morning,3651.3,18 Av (N),Brooklyn,40.620671,-73.990414
+75,Morning,3002.7,20 Av (N),Brooklyn,40.61741,-73.985026
+76,Morning,4964.0,Bay Pkwy (N),Brooklyn,40.611815,-73.981848
+77,Morning,3856.3,Kings Hwy (N),Brooklyn,40.603923,-73.980353
+78,Morning,2711.9,Avenue U (N),Brooklyn,40.597473,-73.979137
+79,Morning,1720.6,86 St (N),Brooklyn,40.592721,-73.97823
+8,Evening,10517.9,"5 Av/59 St (N,R,W)",Manhattan,40.764811,-73.973347
+80,Morning,1656.4,"121 St (J,Z)",Queens,40.700492,-73.828294
+81,Morning,1594.8,111 St (J),Queens,40.697418,-73.836345
+82,Morning,2084.3,"104 St (J,Z)",Queens,40.695178,-73.84433
+83,Morning,1936.5,"Woodhaven Blvd (J,Z)",Queens,40.693879,-73.851576
+84,Morning,2912.7,85 St-Forest Pkwy (J),Queens,40.692435,-73.86001
+85,Morning,1404.7,"75 St-Elderts Ln (J,Z)",Queens,40.691324,-73.867139
+86,Morning,1017.2,Cypress Hills (J),Brooklyn,40.689941,-73.87255
+87,Morning,2357.5,"Crescent St (J,Z)",Brooklyn,40.683194,-73.873785
+88,Morning,1517.8,"Norwood Av (J,Z)",Brooklyn,40.68141,-73.880039
+89,Morning,1415.1,Cleveland St (J),Brooklyn,40.679947,-73.884639
+9,Evening,23359.5,"57 St-7 Av (N,Q,R,W)",Manhattan,40.764664,-73.980658
+90,Morning,1661.5,"Van Siclen Av (J,Z)",Brooklyn,40.678024,-73.891688
+91,Two-peak,1203.7,"Alabama Av (J,Z)",Brooklyn,40.676992,-73.898654
+93,Two-peak,1879.8,"Chauncey St (J,Z)",Brooklyn,40.682893,-73.910456
+94,Two-peak,3828.8,Halsey St (J),Brooklyn,40.68637,-73.916559
+95,Two-peak,4488.3,"Gates Av (J,Z)",Brooklyn,40.68963,-73.92227
+96,Two-peak,3624.4,Kosciuszko St (J),Brooklyn,40.693342,-73.928814
+97,Two-peak,8149.9,"Myrtle Av (M,J,Z)",Brooklyn,40.697207,-73.935657
+98,Evening,5185.4,"Flushing Av (M,J)",Brooklyn,40.70026,-73.941126
+99,Two-peak,2789.8,"Lorimer St (M,J)",Brooklyn,40.703869,-73.947408
+TRAM1,Evening,4059.1,RI Tramway (Manhattan),Manhattan,40.761337,-73.96416
+TRAM2,Two-peak,3661.4,RI Tramway (Roosevelt),Manhattan,40.75734,-73.95412

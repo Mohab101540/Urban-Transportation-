@@ -8,6 +8,7 @@ import json
 import pandas as pd
 
 from common import OUTPUTS, PROCESSED
+from eda_subway_demand import load_subway
 
 OUTLIER_RATIO = 3   # flag hours 3x above or below the station's own median
 MIN_USUAL = 100     # riders: small counts triple by chance, so quiet hours are not judged
@@ -87,6 +88,16 @@ def averages(rides, calendar, share, names):
             "largest_17_share_in_top_50": describe(large.hour_17.idxmax())}
 
 
+def daily_demand():
+    """Riders per day in the whole city, without the trams, as in eda_subway_demand.py."""
+    hourly, _ = load_subway()
+    daily = hourly.groupby(["date_key", "day_type"], as_index=False).ridership.sum()
+    return {kind: {"days": len(x), "mean": x.mean(), "median": x.median(), "sd": x.std(),
+                   "cv_percent": 100 * x.std() / x.mean(), "min": int(x.min()),
+                   "min_date": int(daily.date_key[x.idxmin()]), "max": int(x.max())}
+            for kind, x in daily.groupby("day_type").ridership}
+
+
 def main():
     calendar = pd.read_parquet(PROCESSED / "calendar.parquet")
     rides = pd.read_parquet(PROCESSED / "subway_ridership.parquet").merge(
@@ -99,6 +110,7 @@ def main():
     same_slot = (rides[["complex_id", "day_number", "hour"]]
                  == peak[["complex_id", "day_number", "hour"]]).all(axis=1)
     results = {
+        "daily_riders_without_trams": daily_demand(),
         "riders_in_one_station_hour": {
             "median": float(rides.ridership[~rides.is_filled].median()),
             "highest": int(peak.ridership), "highest_at": names[peak.complex_id],
@@ -110,7 +122,7 @@ def main():
         "outliers": outliers(rides[~rides.is_filled].reset_index(drop=True), names),
         "closures": closures(rides, calendar),
         "averages": averages(rides, calendar, share, names)}
-    text = json.dumps(results, indent=2)
+    text = json.dumps(results, indent=2, default=float)
     (OUTPUTS / "eda" / "subway_statistics.json").write_text(text, "utf-8")
     print(text)
 

@@ -46,7 +46,7 @@ share = mean.div(per_day, axis=0).add_prefix("hour_")
 
 The first method would understate this station by 4.5%.
 
-This average describes a station's **typical** weekday. Citywide figures answer a different question: how many riders were really carried. For those, we add up all riders and divide by the number of days, which gives 3,624,492 riders per weekday.
+This average describes a station's **typical** weekday. Citywide figures answer a different question: how many riders were really carried. For those, we add up all riders and divide by the number of days, which gives 3,624,492 riders per weekday. This includes the two tram stations. Sections 16.1.5 and 17.3.1 leave them out to compare the subway with buses, which gives 3,616,778.
 
 ### 11.3.4 Normalisation
 

@@ -1,0 +1,314 @@
+route_id,cluster,weekday_riders_per_day,borough,primary_route_type
+B1,All-day,11470.3,Brooklyn,Local
+B100,All-day,3465.2,Brooklyn,Local
+B103,All-day,6868.5,Brooklyn,Limited
+B11,All-day,6698.4,Brooklyn,Local
+B12,All-day,5575.7,Brooklyn,Local
+B13,All-day,4192.5,Brooklyn,Local
+B14,All-day,2603.8,Brooklyn,Local
+B15,All-day,7790.8,Brooklyn,Local
+B16,All-day,3655.7,Brooklyn,Local
+B17,All-day,5069.5,Brooklyn,Local
+B2,All-day,1541.6,Brooklyn,Local
+B20,All-day,3327.3,Brooklyn,Local
+B24,All-day,1711.1,Brooklyn,Local
+B25,All-day,4207.9,Brooklyn,Local
+B26,All-day,5049.7,Brooklyn,Local
+B3,All-day,7726.4,Brooklyn,Local
+B31,All-day,1988.2,Brooklyn,Local
+B32,All-day,697.9,Brooklyn,Local
+B35,All-day,12910.6,Brooklyn,Local
+B36,All-day,7628.7,Brooklyn,Local
+B37,All-day,1538.9,Brooklyn,Local
+B38,All-day,10621.9,Brooklyn,Local
+B4,All-day,4322.0,Brooklyn,Local
+B41,All-day,13414.8,Brooklyn,Local
+B42,All-day,1250.0,Brooklyn,Local
+B43,All-day,5075.8,Brooklyn,Local
+B44,All-day,8119.8,Brooklyn,Local
+B44+,All-day,7927.6,Brooklyn,SBS
+B45,All-day,2687.3,Brooklyn,Local
+B46,All-day,8125.4,Brooklyn,Local
+B46+,All-day,8020.4,Brooklyn,SBS
+B47,All-day,4558.1,Brooklyn,Local
+B48,All-day,1940.6,Brooklyn,Local
+B49,All-day,6791.7,Brooklyn,Local
+B52,All-day,5882.5,Brooklyn,Local
+B54,All-day,4599.2,Brooklyn,Local
+B57,All-day,4833.6,Brooklyn,Local
+B6,All-day,18022.6,Brooklyn,Local
+B60,All-day,3080.6,Brooklyn,Local
+B61,All-day,5719.1,Brooklyn,Local
+B62,All-day,4605.6,Brooklyn,Local
+B63,All-day,7188.7,Brooklyn,Local
+B64,All-day,3351.6,Brooklyn,Local
+B65,All-day,1996.4,Brooklyn,Local
+B67,All-day,3070.7,Brooklyn,Local
+B68,All-day,8004.3,Brooklyn,Local
+B69,All-day,2741.3,Brooklyn,Local
+B7,All-day,2792.2,Brooklyn,Local
+B70,All-day,4487.8,Brooklyn,Local
+B74,All-day,1913.5,Brooklyn,Local
+B8,All-day,10607.2,Brooklyn,Local
+B82,All-day,8724.5,Brooklyn,Local
+B82+,All-day,8788.0,Brooklyn,SBS
+B83,All-day,3330.0,Brooklyn,Local
+B84,All-day,313.3,Brooklyn,Local
+B9,All-day,8524.3,Brooklyn,Local
+BM1,Peak-only,959.1,Brooklyn,Express
+BM2,Peak-only,791.2,Brooklyn,Express
+BM3,Peak-only,664.5,Brooklyn,Express
+BM4,Peak-only,487.4,Brooklyn,Express
+BM5,Peak-only,659.7,Brooklyn,Express
+BX1,All-day,5510.7,Bronx,Limited
+BX10,All-day,5869.2,Bronx,Local
+BX11,All-day,4863.3,Bronx,Local
+BX12,All-day,3780.8,Bronx,Local
+BX12+,All-day,13660.1,Bronx,SBS
+BX13,All-day,4435.7,Bronx,Local
+BX15,All-day,3574.4,Bronx,Local
+BX16,All-day,3404.9,Bronx,Local
+BX17,All-day,2751.7,Bronx,Local
+BX18A,All-day,415.6,Bronx,Local
+BX18B,All-day,517.9,Bronx,Local
+BX19,All-day,8656.8,Bronx,Local
+BX2,All-day,5900.7,Bronx,Local
+BX20,Peak-only,384.8,Bronx,Local
+BX21,All-day,4864.3,Bronx,Local
+BX22,All-day,4806.0,Bronx,Local
+BX23,All-day,2613.7,Bronx,Local
+BX24,All-day,459.1,Bronx,Local
+BX25,All-day,1548.5,Bronx,Local
+BX26,All-day,1665.0,Bronx,Local
+BX27,All-day,2257.7,Bronx,Local
+BX28,All-day,3682.1,Bronx,Local
+BX29,All-day,737.6,Bronx,Local
+BX3,All-day,5220.6,Bronx,Local
+BX30,All-day,2339.4,Bronx,Local
+BX31,All-day,3628.1,Bronx,Local
+BX32,All-day,2191.6,Bronx,Local
+BX33,All-day,984.5,Bronx,Local
+BX34,All-day,1678.5,Bronx,Local
+BX35,All-day,4869.9,Bronx,Local
+BX36,All-day,8326.7,Bronx,Local
+BX38,All-day,2728.4,Bronx,Local
+BX39,All-day,4824.0,Bronx,Local
+BX4,All-day,2096.6,Bronx,Local
+BX40,All-day,3583.5,Bronx,Local
+BX41,All-day,2188.6,Bronx,Local
+BX41+,All-day,4184.1,Bronx,SBS
+BX42,All-day,3356.0,Bronx,Local
+BX46,All-day,314.8,Bronx,Local
+BX4A,All-day,1735.0,Bronx,Local
+BX5,All-day,3272.3,Bronx,Local
+BX6,All-day,3398.7,Bronx,Local
+BX6+,All-day,4959.5,Bronx,SBS
+BX7,All-day,7888.7,Bronx,Local
+BX8,All-day,3043.0,Bronx,Local
+BX9,All-day,9875.7,Bronx,Local
+BXM1,All-day,1243.9,Bronx,Express
+BXM10,All-day,1377.8,Bronx,Express
+BXM11,All-day,999.7,Bronx,Express
+BXM2,All-day,607.7,Bronx,Express
+BXM3,Peak-only,703.5,Bronx,Express
+BXM4,All-day,423.8,Bronx,Express
+BXM6,All-day,598.1,Bronx,Express
+BXM7,All-day,2172.8,Bronx,Express
+BXM8,All-day,1454.6,Bronx,Express
+BXM9,All-day,1661.8,Bronx,Express
+M1,All-day,7178.2,Manhattan,Local
+M10,All-day,3155.4,Manhattan,Local
+M100,All-day,4924.2,Manhattan,Local
+M101,All-day,13125.6,Manhattan,Limited
+M102,All-day,8146.8,Manhattan,Local
+M103,All-day,6763.9,Manhattan,Local
+M104,All-day,4854.5,Manhattan,Local
+M106,All-day,1486.3,Manhattan,Local
+M11,All-day,8150.4,Manhattan,Local
+M116,All-day,3708.9,Manhattan,Local
+M12,All-day,940.4,Manhattan,Local
+M125,All-day,4409.9,Manhattan,Local
+M14A+,All-day,4051.4,Manhattan,SBS
+M14D+,All-day,9694.2,Manhattan,SBS
+M15,All-day,12006.3,Manhattan,Local
+M15+,All-day,20518.4,Manhattan,SBS
+M2,All-day,6331.8,Manhattan,Limited
+M20,All-day,1238.4,Manhattan,Local
+M21,All-day,1007.4,Manhattan,Local
+M22,All-day,1524.2,Manhattan,Local
+M23+,All-day,8291.0,Manhattan,SBS
+M3,All-day,8332.3,Manhattan,Local
+M31,All-day,7684.0,Manhattan,Local
+M34+,All-day,4934.3,Manhattan,SBS
+M34A+,All-day,4869.4,Manhattan,SBS
+M4,All-day,10718.5,Manhattan,Local
+M42,All-day,7992.0,Manhattan,Local
+M5,All-day,4800.2,Manhattan,Limited
+M50,All-day,1916.7,Manhattan,Local
+M55,All-day,1416.0,Manhattan,Local
+M57,All-day,5318.7,Manhattan,Local
+M60+,All-day,6932.9,Manhattan,SBS
+M66,All-day,5949.9,Manhattan,Local
+M7,All-day,6964.7,Manhattan,Local
+M72,All-day,3246.5,Manhattan,Local
+M79+,All-day,8168.5,Manhattan,SBS
+M8,All-day,939.4,Manhattan,Local
+M86+,All-day,13167.9,Manhattan,SBS
+M9,All-day,3777.1,Manhattan,Local
+M96,All-day,9315.1,Manhattan,Local
+M98,Peak-only,1095.3,Manhattan,Limited
+Q1,All-day,2571.0,Queens,Local
+Q10,All-day,13688.9,Queens,Local
+Q100,All-day,2583.1,Queens,Limited
+Q101,All-day,2503.1,Queens,Local
+Q102,All-day,1949.0,Queens,Local
+Q103,All-day,1079.0,Queens,Local
+Q104,All-day,1637.6,Queens,Local
+Q11,All-day,2681.1,Queens,Local
+Q110,All-day,3662.6,Queens,Local
+Q111,All-day,7148.1,Queens,Local
+Q112,All-day,2925.1,Queens,Local
+Q113,All-day,2141.6,Queens,Limited
+Q114,All-day,3452.0,Queens,Limited
+Q12,All-day,6381.0,Queens,Local
+Q13,All-day,5278.5,Queens,Local
+Q15,All-day,2018.7,Queens,Local
+Q15A,All-day,2274.0,Other,Local
+Q16,All-day,2993.5,Queens,Local
+Q17,All-day,10693.3,Queens,Local
+Q18,All-day,6641.6,Queens,Local
+Q19,All-day,2857.3,Queens,Local
+Q2,All-day,3541.1,Queens,Local
+Q20A,All-day,5097.3,Other,Local
+Q20B,All-day,4621.8,Other,Local
+Q21,All-day,1802.7,Queens,Local
+Q22,All-day,2849.7,Queens,Local
+Q23,All-day,12072.1,Queens,Local
+Q24,All-day,4110.0,Queens,Local
+Q25,All-day,14345.9,Queens,Local
+Q26,Peak-only,995.8,Queens,Local
+Q27,All-day,16153.4,Queens,Local
+Q28,All-day,6394.5,Queens,Local
+Q29,All-day,4039.0,Queens,Local
+Q3,All-day,5669.9,Queens,Local
+Q30,All-day,6171.2,Queens,Local
+Q31,All-day,3845.0,Queens,Local
+Q32,All-day,6573.8,Queens,Local
+Q33,All-day,5356.1,Queens,Local
+Q34,All-day,4552.6,Queens,Local
+Q35,All-day,2242.1,Queens,Local
+Q36,All-day,4301.7,Queens,Local
+Q37,All-day,5052.2,Queens,Local
+Q38,All-day,5723.6,Queens,Local
+Q39,All-day,3893.8,Queens,Local
+Q4,All-day,3929.6,Queens,Local
+Q40,All-day,2877.1,Queens,Local
+Q41,All-day,4278.9,Queens,Local
+Q42,Peak-only,759.9,Queens,Local
+Q43,All-day,8575.5,Queens,Local
+Q44+,All-day,14034.6,Other,SBS
+Q46,All-day,13464.0,Queens,Local
+Q47,All-day,6596.0,Queens,Local
+Q48,All-day,1999.1,Queens,Local
+Q49,All-day,6626.2,Queens,Local
+Q5,All-day,7042.7,Queens,Local
+Q50,All-day,2718.0,Queens,Limited
+Q52+,All-day,2465.2,Other,SBS
+Q53+,All-day,9735.0,Other,SBS
+Q54,All-day,7484.7,Queens,Local
+Q55,All-day,4955.3,Queens,Local
+Q56,All-day,4453.1,Queens,Local
+Q58,All-day,20405.2,Queens,Local
+Q59,All-day,5410.3,Queens,Local
+Q6,All-day,6238.2,Queens,Local
+Q60,All-day,9806.2,Queens,Local
+Q64,All-day,5781.2,Queens,Local
+Q65,All-day,15044.0,Queens,Local
+Q66,All-day,10652.0,Queens,Local
+Q67,Peak-only,1987.0,Queens,Local
+Q69,All-day,7068.8,Queens,Local
+Q7,All-day,2570.0,Queens,Local
+Q70+,All-day,364.3,Other,SBS
+Q72,All-day,4883.4,Queens,Local
+Q76,All-day,3630.9,Queens,Local
+Q77,All-day,3477.5,Queens,Local
+Q8,All-day,6292.9,Queens,Local
+Q83,All-day,5331.3,Queens,Local
+Q84,All-day,2784.6,Queens,Local
+Q85,All-day,6344.8,Queens,Local
+Q88,All-day,8242.8,Queens,Local
+Q9,All-day,2666.4,Queens,Local
+QM11,Peak-only,376.7,Queens,Express
+QM15,Peak-only,1447.4,Queens,Express
+QM16,Peak-only,388.3,Queens,Express
+QM17,Peak-only,394.3,Queens,Express
+QM2,All-day,867.4,Queens,Express
+QM20,Peak-only,736.6,Queens,Express
+QM24,Peak-only,400.6,Queens,Express
+QM25,Peak-only,294.6,Queens,Express
+QM34,Peak-only,366.6,Queens,Express
+QM35,Peak-only,292.7,Queens,Express
+QM4,All-day,409.5,Queens,Express
+QM5,All-day,1106.8,Queens,Express
+QM6,All-day,623.9,Queens,Express
+QM7,Peak-only,461.1,Queens,Express
+QM8,Peak-only,380.2,Queens,Express
+S40,All-day,1305.1,Staten Island,Local
+S42,All-day,280.1,Staten Island,Local
+S44,All-day,2392.1,Staten Island,Local
+S46,All-day,1611.7,Staten Island,Local
+S48,All-day,2042.8,Staten Island,Local
+S51,All-day,1523.5,Staten Island,Local
+S52,All-day,1264.0,Staten Island,Local
+S53,All-day,4437.3,Staten Island,Local
+S54,All-day,398.0,Staten Island,Local
+S57,All-day,589.2,Staten Island,Local
+S59,All-day,1454.2,Staten Island,Local
+S61,All-day,1575.9,Staten Island,Local
+S62,All-day,1589.5,Staten Island,Local
+S66,All-day,669.4,Staten Island,Local
+S74,All-day,2196.5,Staten Island,Local
+S76,All-day,1523.2,Staten Island,Local
+S78,All-day,2646.2,Staten Island,Local
+S79+,All-day,7095.8,Other,SBS
+S89,Peak-only,270.0,Staten Island,Limited
+S90,Peak-only,322.8,Staten Island,Limited
+S91,Peak-only,428.1,Staten Island,Limited
+S92,Peak-only,346.2,Staten Island,Limited
+S93,All-day,2577.4,Staten Island,Limited
+S94,Peak-only,391.0,Staten Island,Limited
+S96,Peak-only,284.4,Staten Island,Limited
+S98,Peak-only,548.2,Staten Island,Limited
+SIM1,Peak-only,1827.9,Staten Island,Express
+SIM10,Peak-only,1703.8,Staten Island,Express
+SIM11,Peak-only,706.7,Staten Island,Express
+SIM15,Peak-only,813.3,Staten Island,Express
+SIM1C,All-day,2964.5,Other,Express
+SIM2,Peak-only,923.5,Staten Island,Express
+SIM22,Peak-only,742.2,Staten Island,Express
+SIM23,Peak-only,318.8,Staten Island,Express
+SIM24,Peak-only,281.3,Staten Island,Express
+SIM25,Peak-only,743.1,Staten Island,Express
+SIM26,Peak-only,800.3,Staten Island,Express
+SIM3,Peak-only,683.8,Staten Island,Express
+SIM30,Peak-only,663.3,Staten Island,Express
+SIM31,Peak-only,545.6,Staten Island,Express
+SIM32,Peak-only,413.2,Staten Island,Express
+SIM33,Peak-only,438.1,Staten Island,Express
+SIM33C,All-day,1107.3,Other,Express
+SIM34,Peak-only,934.3,Staten Island,Express
+SIM35,Peak-only,455.5,Staten Island,Express
+SIM3C,All-day,824.1,Other,Express
+SIM4,Peak-only,967.4,Staten Island,Express
+SIM4C,All-day,1385.3,Other,Express
+SIM5,Peak-only,648.1,Staten Island,Express
+SIM6,Peak-only,1270.0,Staten Island,Express
+SIM7,Peak-only,569.2,Staten Island,Express
+SIM8,Peak-only,1416.5,Staten Island,Express
+SIM9,Peak-only,327.7,Staten Island,Express
+X27,All-day,1544.5,Brooklyn,Express
+X28,Peak-only,1641.8,Brooklyn,Express
+X37,Peak-only,845.6,Brooklyn,Express
+X38,Peak-only,751.9,Brooklyn,Express
+X63,Peak-only,473.5,Queens,Express
+X68,Peak-only,352.0,Queens,Express
