@@ -4,14 +4,11 @@ This project studies New York City in 2023. It uses six public datasets from two
 
 ## 6.1 Why these datasets
 
-The project needed ridership, speed and capacity data that could be joined, not only studied side by side. The MTA publishes all three for buses, and they share a **route code and an hour of the day**.
+Our questions compare how many people travel with how fast and how full the vehicles are. We therefore needed ridership, speed and capacity data that could be joined. The MTA publishes all three for buses, and all three record the route code and the hour of the day.
 
-Two decisions follow from this:
+This shaped the scope of the project. Buses are the main subject because only they have all three measures. Subway data adds station demand, and traffic counts add vehicle volumes on a sample of streets. We chose 2023 because the express bus capacity data covers only April to September of that year.
 
-- **Buses are the centre of the project.** Subway data adds station demand, and traffic counts add vehicle volumes on a sample of streets.
-- **The study year is 2023.** The express bus capacity data covers only April to September 2023, so no other year allows all the sources to overlap.
-
-Chicago was the strongest alternative. We rejected it because its ridership data is daily, so it cannot show at what hour demand peaks.
+We also considered London, New York taxi trips and Chicago. Chicago was the strongest alternative, but its bus ridership is published as daily totals for each route (Chicago Transit Authority, n.d.). Daily totals cannot show at what hour demand peaks, which is one of our main questions.
 
 ## 6.2 The six datasets
 
@@ -24,48 +21,44 @@ Chicago was the strongest alternative. We rejected it because its ridership data
 | S5 | Subway Stations and Complexes (MTA, n.d.-e) | MTA | 445 | One station complex |
 | S6 | Automated Traffic Volume Counts (NYC DOT, n.d.) | NYC DOT | 85,106 | One street site and direction, usually for 15 minutes |
 
-Together, S1 and S4 record 398,414,042 bus riders and 1,147,147,510 subway and tram riders in 2023.
+S1 holds the riders and transfers for 425 route codes in every hour of the year, 398,414,042 riders in total. It does not say which borough a route belongs to or what type of service it is.
 
-**S1, bus ridership.** Holds the riders and transfers for 425 route codes in every hour of the year. It does not give a borough or a route type.
+S2 covers 346 routes and 3,210 stops. It divides each route into segments between timepoints, which are the major stops where buses are timed. Each row gives a segment's length, the average travel time and the number of bus trips behind that average. The averages are for a month, day of the week and hour, so S2 cannot describe a single date.
 
-**S2, bus speeds.** Covers 346 routes and 3,210 stops. A segment is the stretch between two timepoints, which are the main stops where buses are timed. Each row gives the distance, the average travel time and the number of bus trips behind it. Rows are averages for a month, day of the week and hour, **not a record of single days**.
+S3 covers 79 express routes over 26 weeks. It reports load, the average percentage of 55 seats that were occupied, at the point on the route where the bus is fullest. This is the only capacity data in the project, so we draw no conclusions about how full local buses or trains are.
 
-**S3, express bus capacity.** Covers 79 express routes over 26 weeks. Load is the average percentage of 55 seats that were occupied. It is the only capacity data in the project, so we make no capacity claims about other buses or the subway.
+S4 records 1,147,147,510 riders at 426 subway station complexes and 2 tram stations. S5 supplies the name, borough and coordinates of each subway complex.
 
-**S4 and S5, subway.** S4 covers 426 station complexes and 2 tram stations. S5 supplies station names, boroughs and coordinates.
-
-**S6, traffic counts.** Covers 127 street segments, typically with five days of counts each. This is a sample, so it cannot describe traffic across the whole city.
+S6 covers 127 street segments, typically with five days of counts each. It is a sample of streets and cannot describe traffic across the whole city.
 
 ## 6.3 How the datasets connect
 
-We tested every join before choosing the data.
+We tested each join before committing to the datasets. The table shows the results.
 
-| Join | Shared field | Result over the full year |
+| Join | Shared field | Result |
 |---|---|---|
-| Bus ridership to bus speeds | Route code | 346 routes, 99.998% of riders, after four codes were corrected (section 10.1.3) |
+| Bus ridership to bus speeds | Route code | 346 routes and 99.998% of riders, after correcting four codes (section 10.1.3) |
 | Express capacity to both bus tables | Route code | 79 of 79 routes |
-| Subway ridership to stations | Complex number | 426 of 428. Only the two tram stations are missing |
+| Subway ridership to stations | Complex number | 426 of 428, with only the two tram stations missing |
 | Traffic counts to bus stops | Distance between them | 61 of 128 sites within 250 m, tested on one hour in May |
+
+The traffic counts are the weakest link. They share no code with the bus data, so they can only be matched by location, and fewer than half of the sites are close to a bus stop in our speed data.
 
 ## 6.4 Terms of use and privacy
 
-All six datasets are open data. The MTA datasets fall under the OPEN-NY Terms of Use, which allow lawful reuse. For the traffic counts, NYC's Open Data FAQ states that there are no restrictions on use. Neither publisher guarantees accuracy, which is one reason for the checks in section 10.
+All six datasets are open data. The five MTA datasets are published under the OPEN-NY Terms of Use, which allow any lawful reuse without prior approval (State of New York, 2013). New York City states that there are no restrictions on the use of its open data (New York City Open Data, n.d.).
 
-The data contains totals only. It has no names, card numbers or individual journeys.
+The data contains only totals. It has no names, card numbers or individual journeys, so the project does not process personal information.
 
 # 7. Data Collection Methodology
 
 ## 7.1 Method
 
-One script, `python/download_data.py`, collects all the data through the publishers' public interfaces (APIs). Nothing was downloaded or edited by hand, so any team member can repeat the process.
+We collected all six datasets with one script, `python/download_data.py`, which requests them from the publishers' public interfaces (APIs). No file was downloaded or edited by hand, so any team member can repeat the process and get the same data.
 
-1. **Split the requests.** Ridership is requested by week and speeds by month. A full year in one request was too large for the portal.
-2. **Reduce the size safely.** S1 and S4 list each fare type separately: one week of bus data has 1,713,600 rows. We asked the portal to add the fare types together, because no question in this project depends on them.
-3. **Retry failures.** A failed request is tried up to five times, with a longer wait each time.
-4. **Reject incomplete files.** An empty response, or one that reaches the row limit, counts as a failure.
-5. **Record the evidence.** For each file, a manifest stores the exact query, row count, download time and a checksum, which is a code that changes if the file changes.
+A full year of ridership in one request was too large for the portal. The script asks for ridership one week at a time and for speeds one month at a time.
 
-This request collects one week of bus ridership:
+The ridership datasets also list every fare type separately, which makes one week of bus data 1,713,600 rows long. None of our questions depends on fare type, so we asked the portal to add the fare types together before sending the data. This request collects one week of bus ridership:
 
 ```sql
 SELECT transit_timestamp, bus_route,
@@ -76,18 +69,21 @@ GROUP BY transit_timestamp, bus_route
 LIMIT 3000000
 ```
 
+Downloads can fail or stop early without an error. The script treats an empty file, or one that reaches the row limit, as a failure and tries again up to five times. For every file it also saves the exact query, the row count, the download time and a checksum. A checksum is a code calculated from the file's contents, so it changes if the file changes.
+
 ## 7.2 Checking the collection
 
 | Check | Result |
 |---|---|
 | Are the saved files intact? | All 135 files matched their checksums |
-| Did the portal add the fare types correctly? | Yes. We downloaded 8-14 May in full detail and added it ourselves. Every route-hour and station-hour matched |
+| Did the portal add the fare types correctly? | Yes. We downloaded 8 to 14 May with every fare type and added them ourselves. Every route-hour and station-hour matched |
 | Is the year complete? | Bus ridership covers every hour of 2023, and bus speeds cover all 12 months |
 
-The files were downloaded on 27 December 2026. They are never edited: cleaning reads them and writes its results elsewhere. They are too large for the Git repository, so the repository holds the script instead.
+The files were downloaded on 27 December 2026. The cleaning scripts read them and save their results in a separate folder, so the original data stays unchanged. The files are too large for the Git repository, which holds the download script instead.
 
 ## Sources cited in this section
 
+- Chicago Transit Authority. (n.d.). *CTA - ridership - bus routes - daily totals by route* [Data set]. City of Chicago Data Portal. Retrieved December 27, 2026, from https://data.cityofchicago.org/d/jyb9-n7fm
 - Metropolitan Transportation Authority. (n.d.-a). *MTA bus hourly ridership: 2020-2024* [Data set]. State of New York Open Data. Retrieved December 27, 2026, from https://data.ny.gov/d/kv7t-n8in
 - Metropolitan Transportation Authority. (n.d.-b). *MTA bus route segment speeds: 2023 - 2024* [Data set]. State of New York Open Data. Retrieved December 27, 2026, from https://data.ny.gov/d/58t6-89vi
 - Metropolitan Transportation Authority. (n.d.-c). *MTA express bus capacity: April 2023 - September 2023* [Data set]. State of New York Open Data. Retrieved December 27, 2026, from https://data.ny.gov/d/4tpr-3bvc

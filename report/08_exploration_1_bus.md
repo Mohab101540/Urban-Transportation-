@@ -2,7 +2,7 @@
 
 ## 8.1 Bus ridership and speeds
 
-Before cleaning anything, we explored the raw files with `python/explore_data.py`. The aim was to learn what one row means, whether rows are unique, and whether the two bus datasets can be joined.
+We explored the raw files with `python/explore_data.py` before writing any cleaning code. We wanted to know what one row represents, whether each row is unique, and whether the two bus datasets can be joined.
 
 ### 8.1.1 Size and structure
 
@@ -14,7 +14,9 @@ Before cleaning anything, we explored the raw files with `python/explore_data.py
 | Time detail | Every hour of the year | Month, day of the week and hour |
 | Place detail | Route only | Route, direction and pair of stops |
 
-The ridership row count has a simple explanation: 425 route codes × 365 days × 24 hours = 3,723,000. The table therefore has a row for **every** possible hour, including hours when a route does not run. This was the first sign that many zeros were not real (section 10.1.4).
+The size of the ridership table can be calculated exactly: 425 route codes × 365 days × 24 hours = 3,723,000. The table therefore has a row for every possible hour, including hours when a route does not run. This was our first sign that many of its zeros might not describe real demand.
+
+The table also shows that the two datasets do not have the same level of detail. Ridership has exact dates but no locations within a route. Speeds have locations but no dates.
 
 ### 8.1.2 Range of values
 
@@ -26,29 +28,21 @@ The ridership row count has a simple explanation: 425 route codes × 365 days ×
 | Average speed | 0.22 mph | 40.00 mph |
 | Bus trips behind one row | 1 | 110 |
 
-No value is negative or impossible, but the extremes needed attention. Speeds stop just below 40 mph, which looks like a cut-off set by the publisher, and a speed based on a single trip is weak evidence.
+None of these values is negative or physically impossible. However, no speed is higher than 40 mph, which suggests that the publisher limits the values. Some averages also rest on a single bus trip, so they are weaker evidence than averages based on many trips.
 
 ### 8.1.3 What identifies a row
 
-In ridership, a route and an hour identify each row, with no repeats.
+In the ridership data, the route and the hour identify each row, and no combination repeats.
 
-Speeds were less simple. We expected the route, direction, stops, month, day and hour to be enough, but 92,339 rows repeated that combination. The rows differed slightly in road distance, such as 1.351 and 1.353 miles for the same two stops. Section 10.1.5 explains how we tested whether they were duplicates.
+The speed data was less simple. We expected the route, direction, stops, month, day and hour to identify a row, but 92,339 rows repeated a combination that already existed. The repeated rows had slightly different road distances, such as 1.351 and 1.353 miles between the same two stops. We had to find out whether they were duplicates before deciding what to do with them (section 10.1.5).
 
 ### 8.1.4 Can the two datasets be joined?
+
+The route code is the only field that links ridership to speeds.
 
 | Route codes | Routes that match | Share of riders |
 |---|---|---|
 | As published | 342 | 98.6% |
 | After correcting four codes | 346 | 99.998% |
 
-### 8.1.5 What exploration changed
-
-Exploring the full year proved some of our early assumptions wrong:
-
-| We assumed | The data showed |
-|---|---|
-| Stops, month, day and hour identify a speed row | Road distance is also needed |
-| Missing coordinates could be filled in from other rows | Two stops have no coordinates anywhere |
-| A zero means that nobody travelled | Many zeros are filler for hours without service |
-
-We corrected the plan before writing the cleaning code.
+The published codes already match almost all riders. The four routes that failed to match were written differently in the two datasets, so the link could be repaired. This confirmed that demand and speed can be compared by route.

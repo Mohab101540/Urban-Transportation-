@@ -2,14 +2,13 @@
 
 ## 10.1 Bus ridership and speeds
 
-This section covers the two bus datasets, ridership (S1) and speeds (S2). The cleaning is done by `python/clean_bus.py`.
+The script `python/clean_bus.py` cleans the ridership (S1) and speed (S2) data. This section explains each decision and the evidence behind it.
 
-### 10.1.1 Principles
+### 10.1.1 Approach
 
-- **Flag before deleting.** A row is removed only if it carries no information or describes something that did not happen. Doubtful rows stay in the data with a label.
-- **Do not invent values.** No missing value was replaced with an average.
-- **Record every change.** The script logs each rule, the number of rows affected and the reason.
-- **Prove that nothing was lost.** Totals are compared before and after, and the script stops if they differ.
+We preferred labelling doubtful rows to deleting them. A row was removed only if it carried no information or described an hour that did not exist. We did not replace missing values with averages, because that would have added numbers nobody measured.
+
+The script records every rule, the number of rows it affected and the reason. It also compares totals before and after cleaning, and it stops if they differ.
 
 ### 10.1.2 Summary
 
@@ -18,21 +17,17 @@ This section covers the two bus datasets, ridership (S1) and speeds (S2). The cl
 | Bus ridership | 3,723,000 | 3,039,373 | 4 | 6 |
 | Bus speeds | 5,809,047 | 5,654,531 | 22 | 12 |
 
-Ridership has 18% fewer rows, but **the number of riders did not change**. Every removed row had zero riders. Speeds have fewer rows because split records were combined, and the number of bus trips did not change either.
+Ridership lost 18% of its rows but no riders, because every removed row was zero. The speed table is shorter because we combined split records, which kept every bus trip.
 
 ### 10.1.3 Inconsistent route codes
 
-Four routes are written `Q06` to `Q09` in the ridership data and `Q6` to `Q9` in the speed data. Without a correction, a join would silently drop them.
+If the codes `Q06` to `Q09` had stayed as published, a join to the speed data would have dropped these four routes without any warning. We removed the extra zero in 35,040 rows. The share of riders on routes that match the speed data rose from 98.6% to 99.998%. We also checked that no corrected code clashes with an existing route.
 
-We removed the extra zero, which affected 35,040 rows. The share of riders on routes that match the speed data rose from 98.6% to 99.998%. We also checked that no corrected code clashes with an existing route.
+Route `BX18` still has no match. It carried 6,642 riders, all in January. We kept them and recorded the route's borough and type as "Unknown".
 
-One route with riders, `BX18`, still has no match. It had 6,642 riders, all in January. Its borough and route type are recorded as "Unknown".
+### 10.1.4 Interpreting zeros
 
-### 10.1.4 Zeros that are not real
-
-The ridership data has a row for every route and every hour, even when no bus runs. As a result, 1,465,361 rows (39%) show zero riders. Treating them all as "nobody travelled" would make demand look lower than it was.
-
-We used the bus trips in the speed data to explain each zero:
+Counting every zero as an hour when nobody travelled would make demand look lower than it was. The speed data helped us separate the cases, because it shows whether any bus trips were recorded on a route in that month, day of the week and hour.
 
 | Case | Rows | Decision |
 |---|---|---|
@@ -41,31 +36,33 @@ We used the bus trips in the speed data to explain each zero:
 | Buses ran, but nobody boarded | 77,965 | Kept as `no_riders`, a true zero |
 | No bus trips recorded | 703,769 | Kept as `no_service_seen`, probably filler |
 
-Another 27,650 rows have riders but no recorded bus trips. The riders are real, so these rows were kept and labelled `riders_without_speed_data`.
+The opposite case also occurs: 27,650 rows have riders but no recorded bus trips. We kept these riders and labelled the rows `riders_without_speed_data`.
 
 ### 10.1.5 Records split into parts
 
-In the speed data, one segment and hour is sometimes spread over two or more rows. These look like duplicates, and deleting them would be the obvious step. We tested that first.
+The speed data sometimes spreads one segment and hour over two or more rows that differ only in road distance or stop order. The obvious step would be to delete the extra rows as duplicates, so we first tested whether they were.
 
-Of 91,992 groups that differ only in road distance, just 2 have identical travel times and trip counts. They are therefore **parts of the same hour, not copies**. Deleting them would have lost real bus trips.
+If they were copies, their travel times and trip counts would be the same. We examined 91,992 groups of rows that differ only in road distance, and just 2 had identical times and trips. Among 62,316 groups that differ only in stop order, 24 did. We concluded that the rows describe different buses in the same hour, and that deleting them would have lost real trips.
 
-Combining them removed 154,516 rows and kept every trip. Section 11.1.2 explains the calculation.
+We combined them instead, which reduced the table by 154,516 rows. Section 11.1.2 explains how the combined speed is calculated.
 
 ### 10.1.6 Missing values
 
-Two stops, `992049` and `992055`, have no name or coordinates. This affects 2,192 rows on routes `Q37` and `Q60`. The values are not missing at random: they are absent in every row for these stops, so nothing in the data could be used to estimate them.
+Stops `992049` and `992055`, on routes `Q37` and `Q60`, have no name or coordinates. These values are missing in every row for both stops, so nothing in the dataset could be used to estimate them. We flagged the stops and left them off maps.
 
-Both stops are flagged and left off maps. The two `Q60` segments that use stop `992055` also show the same speed in every row. Real speeds vary, so these are probably filler values, and both segments are left out of the speed queries.
+The two `Q60` segments with a constant speed (section 9.1.1) both use stop `992055`. We left these segments out of the speed queries, because their speeds are probably not measurements.
 
 ### 10.1.7 Unreliable and conflicting values
 
-- **Few bus trips.** 596,895 combined rows rest on fewer than 5 trips. They are 11% of the rows but only 2.5% of the trips, so weighting by trips limits their effect. They are flagged.
-- **Published speed.** In 1,206 combined rows, the published speed differs by more than 1% from distance divided by time. We recalculated the speed for every row, so that one definition applies throughout.
-- **Timestamp.** The published timestamp disagrees with the day of the week in 86% of rows. We dropped it and kept the month, day of the week and hour.
+After combining the split rows, 596,895 rows still rest on fewer than 5 trips. They make up 11% of the rows but only 2.5% of the trips. We flagged them and weighted every average by trips, which limits their influence.
+
+In 1,206 combined rows, the published speed differs from distance divided by time by more than 1%. We recalculated the speed in every row so that the whole table follows one definition.
+
+We dropped the published timestamp because it contradicts the stated day in most rows. The month, day of the week and hour are kept.
 
 ### 10.1.8 Outliers
 
-The course covers two standard rules for finding outliers: the z-score and the interquartile range (IQR). We tested both, along with a rule of our own that flags a speed more than 3 times above or below **the same segment's median**.
+The course covers two standard rules for finding outliers, the z-score and the interquartile range (IQR). We compared both with a rule of our own, which flags a speed more than 3 times above or below the median of the same segment.
 
 | Rule | Rows flagged | Of these, on segments that are normally fast | Unusually slow speeds found |
 |---|---|---|---|
@@ -74,13 +71,13 @@ The course covers two standard rules for finding outliers: the z-score and the i
 | IQR, 3 times | 48,562 | 94% | 0 |
 | **3 times from the segment's median (chosen)** | **4,021** | **13%** | **2,679** |
 
-The standard rules compare every segment with the whole city. They mostly flag fast roads, which are not errors, and they find no unusually slow buses. Our rule compares each segment with itself, so it finds unusual speeds in both directions.
+The standard rules compare every segment with the whole city, so they mainly flag roads where buses are always fast. They also miss unusually slow buses, which matter most in a study of delays. Our rule compares each segment with its own normal speed and finds unusual values in both directions.
 
-The 4,021 rows were **flagged and kept**, because a very slow bus may be real. Removing them would change the average speed in any hour by at most 0.07 mph, so the results do not depend on this choice.
+We flagged the 4,021 rows and kept them, because a very slow bus can be real. To test this decision, we removed them and recalculated the average speed for each hour. The largest change was 0.07 mph, too small to affect the results.
 
 ### 10.1.9 Validation
 
-All 13 automatic checks passed. The main ones are:
+All 13 automatic checks passed. The table shows the most important ones.
 
 | Check | Before | After |
 |---|---|---|
@@ -90,10 +87,8 @@ All 13 automatic checks passed. The main ones are:
 | Riders after joining to speeds | 398,414,042 | 398,414,042 |
 | Repeated keys in either table | - | 0 |
 
-Seven further tests check the cleaning rules on small examples with known answers. Running the full process twice produced identical files.
+Seven tests also check the cleaning rules on small examples with known answers. Running the full process twice produced identical files.
 
 ### 10.1.10 Remaining limitations
 
-- "No service" is inferred from the speed data. It is not based on a timetable.
-- Published speeds never exceed 40 mph, which suggests that the publisher limits them. Speeds on highways may be understated.
-- Clocks moved back on 5 November, so 01:00 happened twice. The data has one row for that hour, and we left it unchanged.
+We infer "no service" from missing bus trips, because we have no timetable to confirm it. Speeds on highways may be understated if the publisher does limit them at 40 mph. Finally, 01:00 on 5 November happened twice when the clocks moved back, but the data has only one row for that hour. We left it unchanged.

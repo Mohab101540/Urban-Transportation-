@@ -14,20 +14,20 @@
 | `eda_subway_demand.py` | Compares subway demand with bus demand by hour and month |
 | `run_q4_q5.py` | Runs the bus speed queries and checks them in Pandas |
 
-The scripts use Python 3.12. Pandas and NumPy process the data, Matplotlib draws the charts, Requests handles the downloads and Pytest runs the tests. Exact versions are listed in `requirements.txt`.
+The scripts use Python 3.12. Pandas and NumPy process the data, Matplotlib draws the charts, Requests handles the downloads and Pytest runs the tests. The file `requirements.txt` lists the exact versions.
 
 ### 12.1.2 Shared definitions
 
-If two scripts defined "peak hour" differently, their results could not be compared. Shared definitions are therefore written once, in `common.py`:
+If two scripts defined "peak hour" differently, their results could not be compared. Definitions used by more than one script are written once, in `common.py`. The time periods are an example:
 
 ```python
 PERIOD_HOURS = {"Night": range(0, 5), "Early": range(5, 7), "AM peak": range(7, 9),
                 "Midday": range(9, 14), "PM peak": range(14, 19), "Evening": range(19, 24)}
 ```
 
-### 12.1.3 A check that stops the program
+### 12.1.3 Checking totals automatically
 
-The most important tool is `QualityLog`. It records each cleaning rule and compares totals before and after. If they differ, the program stops, so a mistake cannot pass unnoticed into the database.
+The cleaning scripts use a class called `QualityLog` to record their rules and compare totals before and after. The method below stops the program if two totals differ by more than the allowed tolerance, which is zero unless we state otherwise. A cleaning mistake that changes a total is therefore caught before the data reaches the database.
 
 ```python
 def check(self, description, before, after, tolerance=0.0):
@@ -38,9 +38,9 @@ def check(self, description, before, after, tolerance=0.0):
         raise SystemExit(f"FAILED: {description}: {before} became {after}")
 ```
 
-### 12.1.4 Separating kinds of zero
+### 12.1.4 Labelling zeros
 
-This function labels each hour by combining the two datasets. `bus_seen` is true when the speed data recorded a bus on that route, in that month, day of the week and hour.
+This function applies the rules from section 10.1.4. The input `bus_seen` is true when the speed data recorded a bus on that route, in that month, day of the week and hour.
 
 ```python
 def service_status(ridership, bus_seen):
@@ -49,15 +49,15 @@ def service_status(ridership, bus_seen):
         ["served", "no_riders", "riders_without_speed_data"], default="no_service_seen")
 ```
 
-It works on whole columns at once, so labelling three million rows needs no loop.
+`np.select` checks the conditions in order and uses the first one that is true. It works on whole columns at once, so labelling three million rows needs no loop.
 
 ### 12.1.5 Working within limited memory
 
-The computer used had about 2 GB of free memory. The speed data is therefore read and combined **one month at a time**, and small number types are used where possible. The full cleaning takes about a minute.
+The computer we used had about 2 GB of free memory, too little to hold a full year of speed data comfortably. The script reads and combines this data one month at a time and uses small number types where possible. The full cleaning takes about a minute.
 
 ### 12.1.6 Testing
 
-Seven automatic tests check the rules on small examples with known answers. In this one, three trips run at 10 mph and one at 5 mph over the same mile:
+Seven tests check the bus cleaning rules on small examples with known answers. In this one, three trips run at 10 mph and one at 5 mph over the same mile:
 
 ```python
 def test_split_rows_use_total_distance_over_total_time():
@@ -66,7 +66,7 @@ def test_split_rows_use_total_distance_over_total_time():
     assert out.speed_mph[0] == pytest.approx(4 / (30 / 60))  # 8 mph, not the 8.75 average
 ```
 
-Running the tests also proves that a failed total really does stop the program.
+Another test gives `QualityLog` two totals that do not match and confirms that the program stops.
 
 ### 12.1.7 Repeating the work
 

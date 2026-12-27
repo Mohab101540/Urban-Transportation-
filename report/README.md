@@ -53,7 +53,12 @@ Text, tables and charts.
 
 ## Style
 
-- Use plain English and short sentences, and write "we".
+- Use plain, precise English and write "we". Write "do not", not "don't".
+- Write paragraphs with one main idea each. Use a list or table only when it is easier to read than a paragraph, and use bold rarely.
+- Explain each point once. Section 8 describes the raw data, 9 measures the problems, 10 explains the decisions, 11 the reshaping, 16 the patterns, and 17 how large and reliable they are. Refer back to a section and do not repeat it.
+- Say what a result means for this project. Leave out general statements that would fit any report.
+- Separate what we measured from what we think explains it.
+- Open every source before citing it, and check that it supports the sentence.
 - For every decision, say what the problem was, what you did and why.
 - Every number must come from a script's or query's output.
 - Do not claim that slow buses prove traffic, or that the data shows causes.
