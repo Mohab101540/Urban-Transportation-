@@ -27,6 +27,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Phase 3 subway cleaning](documentation/phase3_subway_cleaning.md): changes, checks and the test of the gap limit
 - [Phase 3 capacity and traffic cleaning](documentation/phase3_capacity_traffic.md): changes, checks and the four segments with two recorders
 - [Phase 4 bus speed queries](documentation/phase4_bus_speed_queries.md): Q4 and Q5 results and limits
+- [Dashboard 3 layout](documentation/dashboard3_layout.md): proposed charts, KPIs and export columns
 - [Report guide](report/README.md): who writes which section, the template and how to build the Word file
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners
 - [Bus data slides](presentation/1_bus_data_mohab.pptx) and [questions and answers](presentation/qa_1_bus_data_mohab.md)
