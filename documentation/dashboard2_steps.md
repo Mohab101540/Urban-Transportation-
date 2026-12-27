@@ -6,7 +6,7 @@ Owner: Vincent. It answers Q4 and Q5, and shows Youssef's result for Q9. Written
 
 ![What the dashboard should look like](dashboard2_preview.png)
 
-This preview was drawn with Python from the same files, at the same positions. These steps have not been tried in Tableau yet, but what we learned while building dashboard 1 is already included.
+This preview was drawn with Python from the same files, at the same positions. These steps have not been tried in Tableau yet, but what we learned while building dashboard 1 is already included. The texts under the four numbers are now shorter than in the picture, because long ones do not fit in Tableau.
 
 **Build dashboard 1 first.** Its [guide](dashboard1_steps.md) explains the basic clicks once, such as Duplicate, Entire View and Hide Title. Here we only name them.
 
@@ -247,7 +247,7 @@ This chart always shows both peaks, so `Choose peak` does not change it.
 
     ```text
     <Segment label>
-    <Route Type>, <Borough>, direction <Direction>
+    <ATTR(Route Type)>, <ATTR(Borough)>, direction <ATTR(Direction)>
     <AGG(Chosen hours lost)> bus-hours lost in 2023
     <AGG(Chosen percent lost)> of speed lost
     ```
@@ -268,7 +268,7 @@ This chart always shows both peaks, so `Choose peak` does not change it.
 9. Drag **Segment label**, **Borough** and **Chosen percent lost** to **Tooltip**, and write:
 
     ```text
-    <Segment label>, <Borough>
+    <ATTR(Segment label)>, <ATTR(Borough)>
     <AGG(Chosen percent lost)> of speed lost
     ```
 

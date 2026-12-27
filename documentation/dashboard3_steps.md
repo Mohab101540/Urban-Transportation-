@@ -6,7 +6,7 @@ Owners: Vincent and Youssef. It answers Q6, Q7 and Q8. Written for **Tableau Pub
 
 ![What the dashboard should look like](dashboard3_preview.png)
 
-This preview was drawn with Python from the same files, at the same positions. These steps have not been tried in Tableau yet, but what we learned while building dashboard 1 is already included.
+This preview was drawn with Python from the same files, at the same positions. These steps have not been tried in Tableau yet, but what we learned while building dashboard 1 is already included. The texts under the four numbers are now shorter than in the picture, because long ones do not fit in Tableau.
 
 **Build dashboard 1 first.** Its [guide](dashboard1_steps.md) explains the basic clicks once. This file replaces the earlier layout proposal.
 
@@ -52,7 +52,7 @@ Open `tableau\transportation_dashboard.twbx`. For each file, use **Data > New Da
 | `v_d3_group_hours.csv` | `Patterns` | Share | 5.00, one for each group |
 | `v_d3_places.csv` | `Places` | The count of the file | 739 |
 
-If these files are missing, run `python\run_q1_q3.py` first. Use one empty worksheet for the checks and delete it afterwards.
+If these files are missing, run `python\run_q1_q3.py` first. If a number field is listed above the line in the Data pane, right-click it and choose **Convert to Measure** first. Use one empty worksheet for the checks and delete it afterwards.
 
 ## Step 2. Two new parameters
 
@@ -194,7 +194,7 @@ Build them like the KPI sheets of dashboard 1 (its step 5), without a Mode filte
 10. Drag **Borough** and **Primary Route Type** to **Tooltip**. Set the riders to 0 decimals and the speed to 1 decimal:
 
     ```text
-    <Route Id>, <Primary Route Type>, <Borough>: <Quadrant>
+    <Route Id>, <ATTR(Primary Route Type)>, <ATTR(Borough)>: <Quadrant>
     <AVG(Route riders)> riders per day, Monday to Friday
     <AVG(Route speed)> mph on average
     ```
@@ -216,7 +216,7 @@ Build them like the KPI sheets of dashboard 1 (its step 5), without a Mode filte
 10. Drag **Home borough** and **Trips Measured** to **Tooltip**:
 
     ```text
-    <Route direction>, <Home borough>, <Hour>:00
+    <Route direction>, <ATTR(Home borough)>, <Hour>:00
     <AGG(Seats taken)> of seats taken, at the fullest point of the route
     <SUM(Trips Measured)> measured trips
     ```
@@ -259,11 +259,11 @@ This sheet has no `Show row`. It always shows the whole city.
 1. New worksheet, name `Group map`, source `Places`.
 2. Build it like the station map of dashboard 1 (its step 10): **Longitude** and **Latitude** as **AVG**, mark type **Circle**, light background.
 3. Drag **Show row** to **Filters** and tick **True**. Drag **Place Id** to **Detail**. You must see **426 marks**.
-4. Drag **Cluster** to **Color**, with the colours from step 7, opacity 75% and no border. On dashboard 1, a white border hid the small circles. Drag **Weekday Riders Per Day** to **Size**.
+4. Drag **Cluster** to **Color**, with the colours from step 7, opacity 75% and no border. On dashboard 1, a white border hid the small circles. Drag **Weekday Riders Per Day** to **Size**. If it is a dimension, choose **Convert to Measure** first.
 5. Drag **Name** and **Borough** to **Tooltip**:
 
     ```text
-    <Name>, <Borough>
+    <ATTR(Name)>, <ATTR(Borough)>
     Group: <Cluster>
     <SUM(Weekday Riders Per Day)> riders on a typical weekday
     ```
