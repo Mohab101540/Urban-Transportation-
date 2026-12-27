@@ -105,5 +105,15 @@ These live in `python/common.py`. Import them, do not copy them.
 ### `station_hourly_share` (428 rows, key `complex_id`)
 `weekday_riders_per_day`, then `hour_0` to `hour_23`: the share of weekday riders in each hour. Each row adds to 1. Averages use only the hours that have a row.
 
-### `bus_clusters` (313 rows, key `route_id`) and `station_clusters` (426 rows, key `complex_id`, text)
-**Proposed, Youssef to confirm.** Two views in `sql/export_views.sql` need them. Load `outputs/eda/q8_bus_clusters.csv` and `outputs/eda/q8_station_clusters.csv`. Needed columns: the key, `cluster` and `weekday_riders_per_day`. Read `complex_id` as text, although most values look like numbers.
+## Database only: the Q8 groups
+
+Vincent makes the groups with `python/cluster_patterns.py`, and Youssef loads them from `outputs/eda/`.
+
+| Table | Rows | Key | Other column |
+|---|---|---|---|
+| `bus_clusters` | 313 | `route_id` | `cluster`: `All-day` or `Peak-only` |
+| `station_clusters` | 426 | `complex_id` | `cluster`: `Morning`, `Two-peak` or `Evening` |
+
+Small routes and stations have no group, so use `LEFT JOIN` to keep them. Names, boroughs and locations are in `bus_routes` and `station_complexes`, and `weekday_riders_per_day` is in `bus_hourly_share` and `station_hourly_share`.
+
+The [database guide](phase4_database.md) explains how to build the database.

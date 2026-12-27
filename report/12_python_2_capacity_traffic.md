@@ -8,6 +8,8 @@
 |---|---|
 | `clean_capacity_traffic.py` | Cleans both datasets and writes four tables |
 | `eda_capacity_traffic.py` | Draws the map and chart that check the cleaning |
+| `load_database.py` | Builds the MySQL database, loads it and checks every table |
+| `draw_er_diagram.py` | Draws the diagram in section 14 from the live database |
 
 The cleaning script uses the shared `QualityLog` from section 12.1.3, so it also stops if a total changes. The pyproj library converts the locations.
 
@@ -47,11 +49,26 @@ assert complete.all()  # a dead counter still looks complete, so it needs its ow
 assert all_zero[counts.site_id == "1-N"].all()
 ```
 
-### 12.2.5 Repeating the work
+### 12.2.5 Loading the database
+
+`load_database.py` works in groups. Tables in the first group depend on nothing. Later groups refer to them, so they must wait. Tables inside one group can be loaded at the same time:
+
+```python
+for group in GROUPS:
+    list(pool.map(load, group))
+```
+
+Rows are sent 20,000 at a time, so a table with millions of rows never has to fit into one command. The connector library fills in the values, and the password comes from a local `.env` file that Git ignores.
+
+After loading, the script adds up every number column in MySQL and in the Parquet file. If one total differs, it stops with an error. The results are in section 13.6.
+
+### 12.2.6 Repeating the work
 
 ```powershell
-.venv\Scripts\python.exe python\download_data.py --only S1 S2 S3 S6
+.venv\Scripts\python.exe python\download_data.py
 .venv\Scripts\python.exe python\clean_bus.py
 .venv\Scripts\python.exe python\clean_capacity_traffic.py
 .venv\Scripts\python.exe python\eda_capacity_traffic.py
+.venv\Scripts\python.exe python\clean_subway.py
+.venv\Scripts\python.exe python\load_database.py
 ```

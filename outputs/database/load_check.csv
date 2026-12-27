@@ -1,0 +1,284 @@
+table,column,measure,file,mysql,matches
+calendar,*,rows,365.0,365.0,True
+calendar,date,filled values,365.0,365.0,True
+calendar,date_key,filled values,365.0,365.0,True
+calendar,date_key,total,7384193938.0,7384193938.0,True
+calendar,month,filled values,365.0,365.0,True
+calendar,month,total,2382.0,2382.0,True
+calendar,day_of_week,filled values,365.0,365.0,True
+calendar,day_number,filled values,365.0,365.0,True
+calendar,day_number,total,1463.0,1463.0,True
+calendar,is_weekend,filled values,365.0,365.0,True
+calendar,is_weekend,total,105.0,105.0,True
+calendar,is_federal_holiday,filled values,365.0,365.0,True
+calendar,is_federal_holiday,total,11.0,11.0,True
+calendar,day_type,filled values,365.0,365.0,True
+bus_routes,*,rows,347.0,347.0,True
+bus_routes,route_id,filled values,347.0,347.0,True
+bus_routes,primary_route_type,filled values,347.0,347.0,True
+bus_routes,primary_type_share,filled values,346.0,346.0,True
+bus_routes,primary_type_share,total,338.71240878354786,338.712408783548,True
+bus_routes,route_types,filled values,346.0,346.0,True
+bus_routes,borough,filled values,347.0,347.0,True
+bus_routes,riders_2023,filled values,347.0,347.0,True
+bus_routes,riders_2023,total,398414042.0,398414042.0,True
+bus_stops,*,rows,3210.0,3210.0,True
+bus_stops,stop_id,filled values,3210.0,3210.0,True
+bus_stops,stop_id,total,1428339697.0,1428339697.0,True
+bus_stops,stop_name,filled values,3208.0,3208.0,True
+bus_stops,latitude,filled values,3208.0,3208.0,True
+bus_stops,latitude,total,130626.95928400001,130626.959284,True
+bus_stops,longitude,filled values,3208.0,3208.0,True
+bus_stops,longitude,total,-237159.28619800002,-237159.286198,True
+bus_stops,has_location,filled values,3210.0,3210.0,True
+bus_stops,has_location,total,3208.0,3208.0,True
+station_complexes,*,rows,447.0,447.0,True
+station_complexes,complex_id,filled values,447.0,447.0,True
+station_complexes,name,filled values,447.0,447.0,True
+station_complexes,borough,filled values,447.0,447.0,True
+station_complexes,latitude,filled values,447.0,447.0,True
+station_complexes,latitude,total,18203.038071000003,18203.038076,True
+station_complexes,longitude,filled values,447.0,447.0,True
+station_complexes,longitude,total,-33052.32504738,-33052.325053,True
+station_complexes,routes,filled values,447.0,447.0,True
+station_complexes,mode,filled values,447.0,447.0,True
+station_complexes,has_ridership,filled values,447.0,447.0,True
+station_complexes,has_ridership,total,428.0,428.0,True
+count_sites,*,rows,150.0,150.0,True
+count_sites,site_id,filled values,150.0,150.0,True
+count_sites,segment_id_dot,filled values,150.0,150.0,True
+count_sites,segment_id_dot,total,42041978.0,42041978.0,True
+count_sites,direction,filled values,150.0,150.0,True
+count_sites,street,filled values,150.0,150.0,True
+count_sites,from_street,filled values,150.0,150.0,True
+count_sites,to_street,filled values,150.0,150.0,True
+count_sites,borough,filled values,150.0,150.0,True
+count_sites,latitude,filled values,150.0,150.0,True
+count_sites,latitude,total,6107.378687492766,6107.378695,True
+count_sites,longitude,filled values,150.0,150.0,True
+count_sites,longitude,total,-11089.490252529446,-11089.490253,True
+bus_segments,*,rows,5165.0,5165.0,True
+bus_segments,segment_id,filled values,5165.0,5165.0,True
+bus_segments,segment_id,total,13341195.0,13341195.0,True
+bus_segments,route_id,filled values,5165.0,5165.0,True
+bus_segments,direction,filled values,5165.0,5165.0,True
+bus_segments,route_type,filled values,5165.0,5165.0,True
+bus_segments,from_stop_id,filled values,5165.0,5165.0,True
+bus_segments,from_stop_id,total,2044963763.0,2044963763.0,True
+bus_segments,to_stop_id,filled values,5165.0,5165.0,True
+bus_segments,to_stop_id,total,2282285934.0,2282285934.0,True
+bus_segments,miles,filled values,5165.0,5165.0,True
+bus_segments,miles,total,8621.128310598197,8621.128310598167,True
+bus_segment_speeds,*,rows,5654531.0,5654531.0,True
+bus_segment_speeds,month,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,month,total,36764104.0,36764104.0,True
+bus_segment_speeds,day_number,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,day_number,total,22010126.0,22010126.0,True
+bus_segment_speeds,hour,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,hour,total,70489461.0,70489461.0,True
+bus_segment_speeds,trips,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,trips,total,84995552.0,84995552.0,True
+bus_segment_speeds,total_miles,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,total_miles,total,110781194.555,110781194.5551154,True
+bus_segment_speeds,total_minutes,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,total_minutes,total,803408031.0260041,803408031.0260297,True
+bus_segment_speeds,source_rows,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,source_rows,total,5809047.0,5809047.0,True
+bus_segment_speeds,is_speed_mismatch,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,is_speed_mismatch,total,1206.0,1206.0,True
+bus_segment_speeds,speed_mph,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,speed_mph,total,51165102.57434003,51165102.57434546,True
+bus_segment_speeds,segment_id,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,segment_id,total,12479986490.0,12479986490.0,True
+bus_segment_speeds,is_low_sample,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,is_low_sample,total,596895.0,596895.0,True
+bus_segment_speeds,is_outlier,filled values,5654531.0,5654531.0,True
+bus_segment_speeds,is_outlier,total,4021.0,4021.0,True
+subway_ridership,*,rows,3707003.0,3707003.0,True
+subway_ridership,complex_id,filled values,3707003.0,3707003.0,True
+subway_ridership,date_key,filled values,3707003.0,3707003.0,True
+subway_ridership,date_key,total,74995146900348.0,74995146900348.0,True
+subway_ridership,hour,filled values,3707003.0,3707003.0,True
+subway_ridership,hour,total,42665368.0,42665368.0,True
+subway_ridership,ridership,filled values,3707003.0,3707003.0,True
+subway_ridership,ridership,total,1147147510.0,1147147510.0,True
+subway_ridership,transfers,filled values,3707003.0,3707003.0,True
+subway_ridership,transfers,total,49756873.0,49756873.0,True
+subway_ridership,is_filled,filled values,3707003.0,3707003.0,True
+subway_ridership,is_filled,total,44111.0,44111.0,True
+bus_ridership,*,rows,3039373.0,3039373.0,True
+bus_ridership,route_id,filled values,3039373.0,3039373.0,True
+bus_ridership,date_key,filled values,3039373.0,3039373.0,True
+bus_ridership,date_key,total,61488547197400.0,61488547197400.0,True
+bus_ridership,hour,filled values,3039373.0,3039373.0,True
+bus_ridership,hour,total,34956086.0,34956086.0,True
+bus_ridership,ridership,filled values,3039373.0,3039373.0,True
+bus_ridership,ridership,total,398414042.0,398414042.0,True
+bus_ridership,transfers,filled values,3039373.0,3039373.0,True
+bus_ridership,transfers,total,73495567.0,73495567.0,True
+bus_ridership,service_status,filled values,3039373.0,3039373.0,True
+bus_route_profile,*,rows,699552.0,699552.0,True
+bus_route_profile,route_id,filled values,699552.0,699552.0,True
+bus_route_profile,month,filled values,699552.0,699552.0,True
+bus_route_profile,month,total,4547088.0,4547088.0,True
+bus_route_profile,day_number,filled values,699552.0,699552.0,True
+bus_route_profile,day_number,total,2798208.0,2798208.0,True
+bus_route_profile,hour,filled values,699552.0,699552.0,True
+bus_route_profile,hour,total,8044848.0,8044848.0,True
+bus_route_profile,days,filled values,699552.0,699552.0,True
+bus_route_profile,days,total,3039373.0,3039373.0,True
+bus_route_profile,riders,filled values,699552.0,699552.0,True
+bus_route_profile,riders,total,398414042.0,398414042.0,True
+bus_route_profile,riders_per_day,filled values,699552.0,699552.0,True
+bus_route_profile,riders_per_day,total,91834410.01666668,91834410.01666994,True
+bus_route_profile,speed_mph,filled values,531349.0,531349.0,True
+bus_route_profile,speed_mph,total,5023608.867689127,5023608.86768927,True
+bus_route_profile,time_period,filled values,699552.0,699552.0,True
+bus_hourly_share,*,rows,347.0,347.0,True
+bus_hourly_share,route_id,filled values,347.0,347.0,True
+bus_hourly_share,weekday_riders_per_day,filled values,347.0,347.0,True
+bus_hourly_share,weekday_riders_per_day,total,1277605.8072289156,1277605.8072289154,True
+bus_hourly_share,hour_0,filled values,347.0,347.0,True
+bus_hourly_share,hour_0,total,3.113424058840344,3.1134240588403426,True
+bus_hourly_share,hour_1,filled values,347.0,347.0,True
+bus_hourly_share,hour_1,total,1.0193021701917744,1.0193021701917748,True
+bus_hourly_share,hour_2,filled values,347.0,347.0,True
+bus_hourly_share,hour_2,total,0.35590056661475766,0.35590056661475744,True
+bus_hourly_share,hour_3,filled values,347.0,347.0,True
+bus_hourly_share,hour_3,total,0.70207300112296,0.70207300112296,True
+bus_hourly_share,hour_4,filled values,347.0,347.0,True
+bus_hourly_share,hour_4,total,2.610125560137873,2.610125560137872,True
+bus_hourly_share,hour_5,filled values,347.0,347.0,True
+bus_hourly_share,hour_5,total,9.492539612860531,9.492539612860515,True
+bus_hourly_share,hour_6,filled values,347.0,347.0,True
+bus_hourly_share,hour_6,total,25.43724650764603,25.437246507646034,True
+bus_hourly_share,hour_7,filled values,347.0,347.0,True
+bus_hourly_share,hour_7,total,40.50434420734084,40.50434420734086,True
+bus_hourly_share,hour_8,filled values,347.0,347.0,True
+bus_hourly_share,hour_8,total,31.33949393633582,31.339493936335817,True
+bus_hourly_share,hour_9,filled values,347.0,347.0,True
+bus_hourly_share,hour_9,total,16.048121769623005,16.048121769623005,True
+bus_hourly_share,hour_10,filled values,347.0,347.0,True
+bus_hourly_share,hour_10,total,12.208804947500507,12.208804947500509,True
+bus_hourly_share,hour_11,filled values,347.0,347.0,True
+bus_hourly_share,hour_11,total,11.551514474541172,11.551514474541174,True
+bus_hourly_share,hour_12,filled values,347.0,347.0,True
+bus_hourly_share,hour_12,total,12.809464571232102,12.809464571232098,True
+bus_hourly_share,hour_13,filled values,347.0,347.0,True
+bus_hourly_share,hour_13,total,14.845793628743337,14.845793628743328,True
+bus_hourly_share,hour_14,filled values,347.0,347.0,True
+bus_hourly_share,hour_14,total,17.994143604013285,17.994143604013274,True
+bus_hourly_share,hour_15,filled values,347.0,347.0,True
+bus_hourly_share,hour_15,total,22.053841205714352,22.05384120571435,True
+bus_hourly_share,hour_16,filled values,347.0,347.0,True
+bus_hourly_share,hour_16,total,29.88846818254241,29.888468182542407,True
+bus_hourly_share,hour_17,filled values,347.0,347.0,True
+bus_hourly_share,hour_17,total,34.16816202015943,34.1681620201594,True
+bus_hourly_share,hour_18,filled values,347.0,347.0,True
+bus_hourly_share,hour_18,total,24.451833847577873,24.451833847577852,True
+bus_hourly_share,hour_19,filled values,347.0,347.0,True
+bus_hourly_share,hour_19,total,13.835072367913206,13.835072367913202,True
+bus_hourly_share,hour_20,filled values,347.0,347.0,True
+bus_hourly_share,hour_20,total,8.433955140450418,8.433955140450422,True
+bus_hourly_share,hour_21,filled values,347.0,347.0,True
+bus_hourly_share,hour_21,total,5.832977277246241,5.832977277246237,True
+bus_hourly_share,hour_22,filled values,347.0,347.0,True
+bus_hourly_share,hour_22,total,4.267311872322335,4.2673118723223356,True
+bus_hourly_share,hour_23,filled values,347.0,347.0,True
+bus_hourly_share,hour_23,total,4.036085469329396,4.036085469329395,True
+station_hourly_share,*,rows,428.0,428.0,True
+station_hourly_share,complex_id,filled values,428.0,428.0,True
+station_hourly_share,weekday_riders_per_day,filled values,428.0,428.0,True
+station_hourly_share,weekday_riders_per_day,total,3625168.1987854764,3625168.198785475,True
+station_hourly_share,hour_0,filled values,428.0,428.0,True
+station_hourly_share,hour_0,total,1.8467292755005642,1.8467292755005627,True
+station_hourly_share,hour_1,filled values,428.0,428.0,True
+station_hourly_share,hour_1,total,0.7957217943567647,0.7957217943567642,True
+station_hourly_share,hour_2,filled values,428.0,428.0,True
+station_hourly_share,hour_2,total,0.6161626869187129,0.6161626869187138,True
+station_hourly_share,hour_3,filled values,428.0,428.0,True
+station_hourly_share,hour_3,total,0.9682995078357667,0.9682995078357668,True
+station_hourly_share,hour_4,filled values,428.0,428.0,True
+station_hourly_share,hour_4,total,3.360778524395638,3.360778524395638,True
+station_hourly_share,hour_5,filled values,428.0,428.0,True
+station_hourly_share,hour_5,total,11.499690763345127,11.499690763345136,True
+station_hourly_share,hour_6,filled values,428.0,428.0,True
+station_hourly_share,hour_6,total,24.448643334008366,24.448643334008395,True
+station_hourly_share,hour_7,filled values,428.0,428.0,True
+station_hourly_share,hour_7,total,45.270406737550346,45.270406737550374,True
+station_hourly_share,hour_8,filled values,428.0,428.0,True
+station_hourly_share,hour_8,total,46.83998166705258,46.83998166705254,True
+station_hourly_share,hour_9,filled values,428.0,428.0,True
+station_hourly_share,hour_9,total,27.781039133616975,27.781039133616975,True
+station_hourly_share,hour_10,filled values,428.0,428.0,True
+station_hourly_share,hour_10,total,19.11614104512166,19.116141045121683,True
+station_hourly_share,hour_11,filled values,428.0,428.0,True
+station_hourly_share,hour_11,total,16.88825386718454,16.888253867184545,True
+station_hourly_share,hour_12,filled values,428.0,428.0,True
+station_hourly_share,hour_12,total,17.606021409770065,17.606021409770054,True
+station_hourly_share,hour_13,filled values,428.0,428.0,True
+station_hourly_share,hour_13,total,19.88511473008746,19.88511473008744,True
+station_hourly_share,hour_14,filled values,428.0,428.0,True
+station_hourly_share,hour_14,total,24.03988856976374,24.039888569763736,True
+station_hourly_share,hour_15,filled values,428.0,428.0,True
+station_hourly_share,hour_15,total,28.722672352257312,28.722672352257305,True
+station_hourly_share,hour_16,filled values,428.0,428.0,True
+station_hourly_share,hour_16,total,31.21409376503454,31.21409376503457,True
+station_hourly_share,hour_17,filled values,428.0,428.0,True
+station_hourly_share,hour_17,total,33.78139231917426,33.78139231917425,True
+station_hourly_share,hour_18,filled values,428.0,428.0,True
+station_hourly_share,hour_18,total,25.116250161530647,25.116250161530644,True
+station_hourly_share,hour_19,filled values,428.0,428.0,True
+station_hourly_share,hour_19,total,16.190719463286257,16.19071946328627,True
+station_hourly_share,hour_20,filled values,428.0,428.0,True
+station_hourly_share,hour_20,total,11.621753397301338,11.621753397301342,True
+station_hourly_share,hour_21,filled values,428.0,428.0,True
+station_hourly_share,hour_21,total,8.972952584512512,8.972952584512514,True
+station_hourly_share,hour_22,filled values,428.0,428.0,True
+station_hourly_share,hour_22,total,7.052848094053966,7.052848094053955,True
+station_hourly_share,hour_23,filled values,428.0,428.0,True
+station_hourly_share,hour_23,total,4.364444816340855,4.364444816340851,True
+express_load,*,rows,49336.0,49336.0,True
+express_load,route_id,filled values,49336.0,49336.0,True
+express_load,direction,filled values,49336.0,49336.0,True
+express_load,week_start_key,filled values,49336.0,49336.0,True
+express_load,week_start_key,total,998099977849.0,998099977849.0,True
+express_load,day_type,filled values,49336.0,49336.0,True
+express_load,hour,filled values,49336.0,49336.0,True
+express_load,hour,total,654541.0,654541.0,True
+express_load,load_percentage,filled values,49336.0,49336.0,True
+express_load,load_percentage,total,14423.55,14423.55,True
+express_load,trips_measured,filled values,49336.0,49336.0,True
+express_load,trips_measured,total,290645.0,290645.0,True
+express_load,is_low_sample,filled values,49336.0,49336.0,True
+express_load,is_low_sample,total,18956.0,18956.0,True
+traffic_counts,*,rows,85106.0,85106.0,True
+traffic_counts,site_id,filled values,85106.0,85106.0,True
+traffic_counts,series,filled values,85106.0,85106.0,True
+traffic_counts,series,total,90085.0,90085.0,True
+traffic_counts,date_key,filled values,85106.0,85106.0,True
+traffic_counts,date_key,total,1721750910689.0,1721750910689.0,True
+traffic_counts,hour,filled values,85106.0,85106.0,True
+traffic_counts,hour,total,979036.0,979036.0,True
+traffic_counts,minute,filled values,85106.0,85106.0,True
+traffic_counts,minute,total,1914855.0,1914855.0,True
+traffic_counts,volume,filled values,85106.0,85106.0,True
+traffic_counts,volume,total,13366856.0,13366856.0,True
+traffic_counts,is_paired_series,filled values,85106.0,85106.0,True
+traffic_counts,is_paired_series,total,10143.0,10143.0,True
+traffic_counts,is_complete_day,filled values,85106.0,85106.0,True
+traffic_counts,is_complete_day,total,82272.0,82272.0,True
+traffic_counts,is_all_zero_day,filled values,85106.0,85106.0,True
+traffic_counts,is_all_zero_day,total,1374.0,1374.0,True
+site_stop_links,*,rows,279.0,279.0,True
+site_stop_links,site_id,filled values,279.0,279.0,True
+site_stop_links,stop_id,filled values,279.0,279.0,True
+site_stop_links,stop_id,total,114547862.0,114547862.0,True
+site_stop_links,distance_m,filled values,279.0,279.0,True
+site_stop_links,distance_m,total,38483.2,38483.2,True
+bus_clusters,*,rows,313.0,313.0,True
+bus_clusters,route_id,filled values,313.0,313.0,True
+bus_clusters,cluster,filled values,313.0,313.0,True
+station_clusters,*,rows,426.0,426.0,True
+station_clusters,complex_id,filled values,426.0,426.0,True
+station_clusters,cluster,filled values,426.0,426.0,True
