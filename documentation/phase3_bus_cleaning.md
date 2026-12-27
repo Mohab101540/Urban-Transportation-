@@ -57,7 +57,7 @@ Published speeds never exceed 40 mph, which suggests that the publisher caps or 
 
 ## 4. What the data shows
 
-Bus side only. Subway results come from Vincent's cleaning.
+Bus side only. The subway side uses Vincent's cleaned data and is in [section 16 of the report](../report/16_eda_1_bus.md).
 
 ### Q1: when does demand peak?
 

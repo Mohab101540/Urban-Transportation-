@@ -14,7 +14,7 @@ Each member writes separate files. A script joins them into one Word document, s
 | 12 Python | Shared tools, bus | Capacity, traffic counts, database loader | Subway, clustering |
 | 13, 14 Database, ER diagram | - | All | - |
 | 15 SQL queries | Q4, Q5 | Q6, Q7 | Q1, Q2, Q3 |
-| 16 Exploratory analysis | Bus side of Q1, Q2 | Q7, Q9 | Q3, Q8 |
+| 16 Exploratory analysis | Q1, Q2 | Q7, Q9 | Q3, Q8 |
 | 17 Statistical findings | Bus | Capacity, traffic counts | Subway, clusters |
 | 18, 19 Dashboards, visual results | - | Dashboard 3, with Vincent | All |
 

@@ -1,0 +1,228 @@
+{
+  "tram_riders_left_out": 2943565,
+  "Bus": {
+    "riders": 398414042,
+    "average_riders_per_day": {
+      "Holiday": 752431.0,
+      "Weekday": 1277606.0,
+      "Weekend": 685842.0
+    },
+    "weekend_percent_of_weekday": 53.68185337839421,
+    "busiest_slot": {
+      "day": "Wednesday",
+      "hour": 7,
+      "riders": 129175.23076923077
+    },
+    "busiest_weekend_hour": {
+      "Saturday": 15,
+      "Sunday": 14
+    },
+    "peak_hours": [
+      7,
+      8,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "share_07_08": 0.18417379186343674,
+    "share_14_18": 0.36430734274474974,
+    "share_00_04": 0.014061558277526923,
+    "weekday_mean_by_day": {
+      "Monday": 1252739.0,
+      "Tuesday": 1303412.0,
+      "Wednesday": 1314998.0,
+      "Thursday": 1301520.0,
+      "Friday": 1211214.0
+    },
+    "highest_and_lowest_weekday_month": [
+      "May",
+      "Dec"
+    ],
+    "variation_between_months": 0.42628643669639293,
+    "variation_between_days_of_week": 0.12806299971983076,
+    "unusual_days": [
+      {
+        "date": "2023-01-01",
+        "day_type": "Weekend",
+        "ratio": 0.705
+      },
+      {
+        "date": "2023-01-02",
+        "day_type": "Holiday",
+        "ratio": 0.56
+      },
+      {
+        "date": "2023-01-16",
+        "day_type": "Holiday",
+        "ratio": 0.669
+      },
+      {
+        "date": "2023-02-04",
+        "day_type": "Weekend",
+        "ratio": 0.703
+      },
+      {
+        "date": "2023-02-20",
+        "day_type": "Holiday",
+        "ratio": 0.704
+      },
+      {
+        "date": "2023-05-29",
+        "day_type": "Holiday",
+        "ratio": 0.576
+      },
+      {
+        "date": "2023-07-04",
+        "day_type": "Holiday",
+        "ratio": 0.453
+      },
+      {
+        "date": "2023-09-04",
+        "day_type": "Holiday",
+        "ratio": 0.52
+      },
+      {
+        "date": "2023-11-23",
+        "day_type": "Holiday",
+        "ratio": 0.34
+      },
+      {
+        "date": "2023-11-24",
+        "day_type": "Weekday",
+        "ratio": 0.62
+      },
+      {
+        "date": "2023-12-25",
+        "day_type": "Holiday",
+        "ratio": 0.29
+      },
+      {
+        "date": "2023-12-26",
+        "day_type": "Weekday",
+        "ratio": 0.651
+      },
+      {
+        "date": "2023-12-27",
+        "day_type": "Weekday",
+        "ratio": 0.672
+      },
+      {
+        "date": "2023-12-28",
+        "day_type": "Weekday",
+        "ratio": 0.699
+      }
+    ]
+  },
+  "Subway": {
+    "riders": 1144203945,
+    "average_riders_per_day": {
+      "Holiday": 2167307.0,
+      "Weekday": 3616778.0,
+      "Weekend": 2093198.0
+    },
+    "weekend_percent_of_weekday": 57.87467129808476,
+    "busiest_slot": {
+      "day": "Tuesday",
+      "hour": 17,
+      "riders": 389150.3333333333
+    },
+    "busiest_weekend_hour": {
+      "Saturday": 16,
+      "Sunday": 16
+    },
+    "peak_hours": [
+      7,
+      8,
+      15,
+      16,
+      17,
+      18
+    ],
+    "share_07_08": 0.16935740330892102,
+    "share_14_18": 0.3862971590622198,
+    "share_00_04": 0.015546759061489609,
+    "weekday_mean_by_day": {
+      "Monday": 3374796.0,
+      "Tuesday": 3718061.0,
+      "Wednesday": 3772372.0,
+      "Thursday": 3758899.0,
+      "Friday": 3423498.0
+    },
+    "highest_and_lowest_weekday_month": [
+      "Oct",
+      "Aug"
+    ],
+    "variation_between_months": 0.28779465065212395,
+    "variation_between_days_of_week": 0.2855979605873567,
+    "unusual_days": [
+      {
+        "date": "2023-01-02",
+        "day_type": "Holiday",
+        "ratio": 0.578
+      },
+      {
+        "date": "2023-01-16",
+        "day_type": "Holiday",
+        "ratio": 0.648
+      },
+      {
+        "date": "2023-02-04",
+        "day_type": "Weekend",
+        "ratio": 0.743
+      },
+      {
+        "date": "2023-02-20",
+        "day_type": "Holiday",
+        "ratio": 0.668
+      },
+      {
+        "date": "2023-05-29",
+        "day_type": "Holiday",
+        "ratio": 0.583
+      },
+      {
+        "date": "2023-07-04",
+        "day_type": "Holiday",
+        "ratio": 0.474
+      },
+      {
+        "date": "2023-09-04",
+        "day_type": "Holiday",
+        "ratio": 0.561
+      },
+      {
+        "date": "2023-09-29",
+        "day_type": "Weekday",
+        "ratio": 0.711
+      },
+      {
+        "date": "2023-11-23",
+        "day_type": "Holiday",
+        "ratio": 0.432
+      },
+      {
+        "date": "2023-11-24",
+        "day_type": "Weekday",
+        "ratio": 0.708
+      },
+      {
+        "date": "2023-12-09",
+        "day_type": "Weekend",
+        "ratio": 1.251
+      },
+      {
+        "date": "2023-12-25",
+        "day_type": "Holiday",
+        "ratio": 0.381
+      },
+      {
+        "date": "2023-12-26",
+        "day_type": "Weekday",
+        "ratio": 0.707
+      }
+    ]
+  },
+  "month_correlation": 0.38208219258235565
+}

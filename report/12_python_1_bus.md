@@ -11,6 +11,7 @@
 | `common.py` | Holds the definitions and tools that every cleaning script shares |
 | `clean_bus.py` | Cleans the bus data and writes eight tables |
 | `eda_bus.py`, `bus_statistics.py` | Produce the bus charts and statistics |
+| `eda_subway_demand.py` | Compares subway demand with bus demand by hour and month |
 | `run_q4_q5.py` | Runs the bus speed queries and checks them in Pandas |
 
 The scripts use Python 3.12. Pandas and NumPy process the data, Matplotlib draws the charts, Requests handles the downloads and Pytest runs the tests. Exact versions are listed in `requirements.txt`.
@@ -76,4 +77,12 @@ These commands rebuild the bus results from the published data:
 .venv\Scripts\python.exe python\clean_bus.py
 .venv\Scripts\python.exe python\eda_bus.py
 .venv\Scripts\python.exe python\bus_statistics.py
+```
+
+The comparison with the subway also needs the cleaned subway data:
+
+```powershell
+.venv\Scripts\python.exe python\download_data.py --only S4 S5
+.venv\Scripts\python.exe python\clean_subway.py
+.venv\Scripts\python.exe python\eda_subway_demand.py
 ```

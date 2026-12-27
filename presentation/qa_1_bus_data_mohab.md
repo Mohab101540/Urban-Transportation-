@@ -77,6 +77,12 @@ We calculated every result again in Pandas. All 13 comparisons matched.
 **What is your most important finding?**
 Buses are slowest in the afternoon, not in the morning. Demand is highest at 07:00, but local buses are slowest at 15:00, and 77% of segments lose more speed in the afternoon peak than in the morning.
 
+**Do buses and the subway peak at the same time?**
+No. Buses are busiest at 07:00 and the subway at 17:00. In the morning, the subway peaks an hour later, at 08:00. We compared shares of riders, because the subway carries 2.8 times as many people.
+
+**Do the seasons affect both?**
+Both fall in summer. In December, bus demand is 12% below its average month, while the subway is 1% above. With one year of data, we cannot say whether that repeats.
+
 **Does this prove that traffic slows the buses?**
 No. The travel times include stops, so boarding passengers also slow buses down. We say "bus speed" and not "traffic".
 
@@ -99,4 +105,4 @@ Start with measures that speed up buses, such as bus lanes, in the **afternoon**
 3. `sql/q4_q5.sql`: query `q4_2`.
 4. `python python/run_q4_q5.py`: runs the queries and prints the checks in about 10 seconds.
 
-If a question is about the database design, let Youssef answer. If it is about the subway or the dashboards, let Vincent answer.
+If a question is about the database design, let Youssef answer. If it is about cleaning the subway data, stations or the dashboards, let Vincent answer.
