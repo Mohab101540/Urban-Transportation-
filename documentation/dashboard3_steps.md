@@ -327,6 +327,8 @@ Then test the filters. These values were calculated from the same files with Pan
 
 **These are correct, not errors:**
 - The list is empty for Manhattan, which has no express route in the data, and for Other, because those six routes are shown in Staten Island.
+- The top left chart is empty for Manhattan with Express, Queens or Staten Island with SBS, and Other with Limited. There are no such routes.
+- The map is empty for Other, because every station has a borough.
 - Staten Island with Local has 19 dots and none is blue.
 - Staten Island has only 2 stations on the map. The other 19 have no ridership data.
 - The list Emptiest leaves out hours in which none of its buses has 30 measured trips.
