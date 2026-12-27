@@ -250,7 +250,7 @@ def clean_traffic(log, stops):
     links = link_stops(sites, located)
     unlinked = ~sites.site_id.isin(links.site_id)
     log.change("site_stop_links", f"Site without a bus stop within {LINK_METRES} m",
-               "kept, no link", unlinked.sum(), "Cannot be compared with bus speeds")
+               "kept, no link", unlinked.sum(), "No timepoint stop is near")
     log.check("Repeated site and stop links", 0, links.duplicated(["site_id", "stop_id"]).sum())
 
     key = ["site_id", "series", "date_key", "hour", "minute"]

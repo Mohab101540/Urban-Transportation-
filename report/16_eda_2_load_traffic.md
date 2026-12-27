@@ -38,7 +38,7 @@ Only 29 of the 79 routes have weekend data. For the 55 route directions with bot
 
 ### 16.2.5 How we compared traffic with bus speed (Q9)
 
-Q9 asks whether traffic volume and bus speed move together through the day on the counted streets. The difficulty is to find the buses that really pass a counter. A bus stop nearby is not enough, because the stop may be on a crossing street. We accepted a bus segment only if:
+Q9 asks whether traffic volume and bus speed move together through the day on the counted streets. The difficulty is to find the buses that really pass a counter. A bus stop nearby (section 11.2.4) is not enough, because the stop may be on a crossing street. We accepted a bus segment only if:
 
 1. both of its stops are named after the counted street;
 2. the counter lies between the two stops, within 100 metres of the line between them;
@@ -47,7 +47,7 @@ Q9 asks whether traffic volume and bus speed move together through the day on th
 
 If two counters on one block fitted the same buses, we kept the one whose direction fits best. We fixed these rules before calculating any result, so that they could not be chosen to give a better answer.
 
-Of 133 sites with usable weekday counts, **20 have a matching bus segment**. The others do not meet all four conditions. They include highways and bridges, where no local bus stops. The 20 sites have 66 counted days: 12 sites are in Brooklyn, 5 in Manhattan and 3 in the Bronx.
+Of 133 sites with usable weekday counts, **20 have a matching bus segment**. Two of them have no bus stop within 250 metres, because they lie between two stops that are further away. The others do not meet all four conditions. They include highways and bridges, where no local bus stops. The 20 sites have 66 counted days: 12 sites are in Brooklyn, 5 in Manhattan and 3 in the Bronx.
 
 For each site and hour, we compared the average number of vehicles on weekdays with the bus speed in the same month.
 

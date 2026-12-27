@@ -13,4 +13,4 @@ traffic_counts,02:00 on 12 March,"kept, noted only",16,Real vehicles. The record
 traffic_counts,"Days after a clock change, same recording","kept, leave out of Q9",2112,The recorder's clock may be an hour off
 traffic_counts,Complete day over 3x from the site's median day,noted only,0,Checked for unusual days
 count_sites,New York State Plane feet (EPSG:2263),converted to latitude and longitude,150,Needed for maps and distances
-site_stop_links,Site without a bus stop within 250 m,"kept, no link",74,Cannot be compared with bus speeds
+site_stop_links,Site without a bus stop within 250 m,"kept, no link",74,No timepoint stop is near

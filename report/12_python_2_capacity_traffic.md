@@ -1,6 +1,6 @@
 # 12. Python Implementation
 
-## 12.2 Capacity, traffic counts and the database loader
+## 12.2 Capacity, traffic counts and the database
 
 ### 12.2.1 Scripts
 
@@ -10,6 +10,8 @@
 | `eda_capacity_traffic.py` | Draws the map and chart that check the cleaning |
 | `load_database.py` | Builds the MySQL database, loads it and checks every table |
 | `draw_er_diagram.py` | Draws the diagram in section 14 from the live database |
+| `run_q6_q7.py` | Runs and checks the queries in section 15.2 |
+| `traffic_and_speed.py` | Compares traffic with bus speed for question Q9 |
 
 The cleaning script uses the shared `QualityLog` from section 12.1.3, so it also stops if a total changes. The pyproj library converts the locations.
 
@@ -60,7 +62,7 @@ for group in GROUPS:
 
 Rows are sent 20,000 at a time, so a table with millions of rows never has to fit into one command. The connector library fills in the values, and the password comes from a local `.env` file that Git ignores.
 
-After loading, the script adds up every number column in MySQL and in the Parquet file. If one total differs, it stops with an error. The results are in section 13.6.
+After loading, the script adds up every number column in MySQL and in the source file. If one total differs, it stops with an error. The results are in section 13.6.
 
 ### 12.2.6 Queries for Q6 and Q7, and the analysis for Q9
 

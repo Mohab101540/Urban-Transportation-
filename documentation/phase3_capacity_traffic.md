@@ -31,7 +31,7 @@ Two more tables come from the traffic data: `count_sites` (150 sites) and `site_
 | Counts at 02:00 on 12 March | 16 | Kept and noted | See section 5 |
 | Days after a clock change, same recording | 2,112 | Kept, left out of Q9 | See section 5 |
 | Locations in feet (EPSG:2263) | 150 sites | Converted to latitude and longitude | Needed for maps and distances |
-| Sites without a stop within 250 m | 74 sites | Kept, no link | Cannot be compared with bus speeds |
+| Sites without a stop within 250 m | 74 sites | Kept, no link | No timepoint stop is near |
 
 ## 3. Express load
 
@@ -102,7 +102,7 @@ The second column is higher because two recorders on one day count as two. We ju
 
 The grey dots are bus stops, which use a different source and already have latitude and longitude. All 150 sites land on the city, and the boroughs form the groups we expect.
 
-76 of 150 sites have at least one bus stop within 250 m. The bus data lists only timepoint stops, where buses are timed, so ordinary stops nearby are not counted. A link only means **near**: the stop may be on another street, or serve the other direction. Q9 must check that as well.
+76 of 150 sites have at least one bus stop within 250 m. The bus data lists only timepoint stops, where buses are timed, so ordinary stops nearby are not counted. A link only means **near**: the stop may be on another street, or serve the other direction. Q9 therefore uses a stricter match of its own, in `python/traffic_and_speed.py`: same street, same direction, and the counter between two stops.
 
 ## 7. Limits
 

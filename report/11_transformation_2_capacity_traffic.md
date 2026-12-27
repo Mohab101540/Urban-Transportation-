@@ -42,7 +42,7 @@ All 150 sites land on the city, and the sites of each borough are grouped where 
 
 The two datasets share no code, so we joined them by distance. Each site is linked to every bus stop within 250 metres. This gave 279 links for 76 of the 150 sites.
 
-The bus data lists only timepoint stops, where buses are timed, so many ordinary stops are not included. A link means only that a stop is **near**. It may be on another street or serve the other direction, so question Q9 also has to check the street and direction.
+The bus data lists only timepoint stops, where buses are timed, so many ordinary stops are not included. A link means only that a stop is **near**. It may be on another street or serve the other direction. The links describe what is around a counter, but they are not enough for question Q9. There we match counters with bus segments by street, direction and position (section 16.2.5).
 
 ### 11.2.5 Encoding and new features
 
