@@ -1,0 +1,21 @@
+{
+  "q4_1 speed": true,
+  "q4_1 trips": true,
+  "q4_2 segments": true,
+  "q4_3 same stop pairs": true,
+  "q4_3 speed": true,
+  "q5_1 AM peak percent": true,
+  "q5_1 AM peak hours": true,
+  "q5_1 PM peak percent": true,
+  "q5_1 PM peak hours": true,
+  "q5_2 same segments": true,
+  "q5_2 hours": true,
+  "q5_3 segments": true,
+  "q5_3 hours": true,
+  "q4_1_speed_by_borough_and_period matches DuckDB": true,
+  "q4_2_slowest_hour matches DuckDB": true,
+  "q4_3_slowest_stop_pairs matches DuckDB": true,
+  "q5_1_loss_by_borough matches DuckDB": true,
+  "q5_2_worst_segments matches DuckDB": true,
+  "q5_3_how_common matches DuckDB": true
+}

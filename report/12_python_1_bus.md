@@ -12,7 +12,7 @@
 | `clean_bus.py` | Cleans the bus data and writes eight tables |
 | `eda_bus.py`, `bus_statistics.py` | Produce the bus charts and statistics |
 | `eda_subway_demand.py` | Compares subway demand with bus demand by hour and month |
-| `run_q4_q5.py` | Runs the bus speed queries and checks them in Pandas |
+| `run_q4_q5.py` | Runs the bus speed queries in DuckDB or MySQL and checks them in Pandas |
 
 The scripts use Python 3.12. Pandas and NumPy process the data, Matplotlib draws the charts, Requests handles the downloads and Pytest runs the tests. The file `requirements.txt` lists the exact versions.
 

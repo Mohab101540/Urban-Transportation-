@@ -4,10 +4,14 @@ The queries are written for the project's MySQL database. DuckDB can run the sam
 file directly on the Parquet tables, so the logic can be tested without a database.
 Results go to outputs/sql/ and the charts to outputs/eda/.
 
-Usage: python python/run_q4_q5.py
+Usage: python python/run_q4_q5.py            # DuckDB
+       python python/run_q4_q5.py --mysql    # the project database, compared with both
 """
+import argparse
 import json
 import re
+import time
+from decimal import Decimal
 
 import duckdb
 import matplotlib.pyplot as plt
@@ -39,6 +43,44 @@ def run_queries():
         results[name].to_csv(OUT / f"{name}.csv", index=False)
         print(f"{name}: {len(results[name])} rows", flush=True)
     return results
+
+
+def run_in_mysql():
+    """Run the same queries in the project database (load it first)."""
+    from load_database import connect
+
+    connection = connect()
+    cursor = connection.cursor()
+    results = {}
+    for name, query in read_queries().items():
+        started = time.time()
+        cursor.execute(query)
+        frame = pd.DataFrame(cursor.fetchall(), columns=cursor.column_names)
+        for column in frame.columns:  # MySQL returns exact decimals, Pandas needs numbers
+            if frame[column].map(lambda value: isinstance(value, Decimal)).any():
+                frame[column] = frame[column].astype(float)
+        results[name] = frame
+        print(f"{name}: {len(frame)} rows in {time.time() - started:.1f}s", flush=True)
+    connection.close()
+    return results
+
+
+def same_as_saved(results):
+    """Compare MySQL results with the saved DuckDB results, allowing one unit of rounding."""
+    checks = {}
+    for name, frame in results.items():
+        saved = pd.read_csv(OUT / f"{name}.csv")
+        same = list(saved.columns) == list(frame.columns) and len(saved) == len(frame)
+        for column in saved.columns if same else []:
+            if pd.api.types.is_numeric_dtype(saved[column]):
+                step = 10.0 ** -max(len(str(v).partition(".")[2]) for v in saved[column])
+                step = 0 if column.endswith("_id") else step
+                same &= np.allclose(saved[column].astype(float), frame[column].astype(float),
+                                    atol=step * 1.001, rtol=0)
+            else:
+                same &= saved[column].astype(str).tolist() == frame[column].astype(str).tolist()
+        checks[f"{name} matches DuckDB"] = bool(same)
+    return checks
 
 
 def mph(frame):
@@ -182,7 +224,17 @@ def draw(results):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mysql", action="store_true", help="run in the project database")
     OUT.mkdir(parents=True, exist_ok=True)
+    if parser.parse_args().mysql:
+        results = run_in_mysql()
+        checks = check(results)[0] | same_as_saved(results)
+        (OUT / "q4_q5_mysql_checks.json").write_text(json.dumps(checks, indent=2), "utf-8")
+        print(json.dumps(checks, indent=2))
+        if not all(checks.values()):
+            raise SystemExit("MySQL disagrees with Pandas or DuckDB")
+        return
     results = run_queries()
     checks, summary = check(results)
     (OUT / "q4_q5_checks.json").write_text(

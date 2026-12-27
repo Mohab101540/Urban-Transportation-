@@ -70,7 +70,7 @@ Inner joins, because every speed row has a segment, every segment has a route, a
 We calculated every result again in Pandas. All 13 comparisons matched.
 
 **Did you run them in MySQL?**
-*Update this answer after running them in the project database.* So far they have been run with DuckDB on the same cleaned tables.
+Yes. All six queries ran in the project's MySQL database, and the results matched Pandas and DuckDB. We used DuckDB first because it reads the cleaned files directly, so the queries could be tested before the database was ready.
 
 ## Findings
 
@@ -103,6 +103,6 @@ Start with measures that speed up buses, such as bus lanes, in the **afternoon**
 1. `python/clean_bus.py`: the rule for zeros, `service_status`.
 2. `outputs/cleaning/bus_quality.json`: the totals before and after.
 3. `sql/q4_q5.sql`: query `q4_2`.
-4. `python python/run_q4_q5.py`: runs the queries and prints the checks in about 10 seconds.
+4. `python python/run_q4_q5.py`: runs the queries in DuckDB and prints the checks in about 10 seconds. Add `--mysql` to run them in the project database, which takes about a minute and needs MySQL to be running.
 
 If a question is about the database design, let Youssef answer. If it is about cleaning the subway data, stations or the dashboards, let Vincent answer.

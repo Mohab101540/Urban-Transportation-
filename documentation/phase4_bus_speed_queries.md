@@ -6,13 +6,12 @@ Each query has a comment with its question, method and limits.
 
 ## 1. How it was tested
 
-The queries are written for MySQL 8.0, but **they have not been run in MySQL yet**. That needs the project database. Until then:
+The queries ran in the project's MySQL 8.0 database on 27 December 2026. `python/run_q4_q5.py` checks the results in two ways:
 
-- DuckDB runs the same SQL file directly on the cleaned Parquet tables.
-- `python/run_q4_q5.py` recalculates every query in Pandas and compares the results. All 13 comparisons match.
-- A parser (`sqlglot`) accepts all six queries as MySQL syntax.
+- It recalculates every query in Pandas. All 13 comparisons match.
+- It compares MySQL with DuckDB, which runs the same SQL file directly on the cleaned Parquet tables. All six results match.
 
-Once the database is loaded, the MySQL results must match the files in `outputs/sql/`.
+The outcome is saved in [q4_q5_mysql_checks.json](../outputs/sql/q4_q5_mysql_checks.json).
 
 ## 2. Q4: where and when are buses slowest?
 
@@ -64,4 +63,5 @@ The conclusion holds, but the exact figure depends on the baseline. Report it as
 
 ```powershell
 .venv\Scripts\python.exe python\run_q4_q5.py
+.venv\Scripts\python.exe python\run_q4_q5.py --mysql
 ```
