@@ -88,7 +88,7 @@ def hourly_pairs(counts, matches, speeds, min_trips=MIN_TRIPS):
              .merge(speeds[speeds.day_number <= 5], on=["segment_id", "month"])
              .groupby(["site_id", "hour"], as_index=False)[["trips", "total_miles", "total_minutes"]].sum())
     buses["mph"] = 60 * buses.total_miles / buses.total_minutes
-    pairs = volume.merge(buses[["site_id", "hour", "trips", "mph"]], on=["site_id", "hour"])
+    pairs = volume.merge(buses[["site_id", "hour", "trips", "total_miles", "total_minutes", "mph"]], on=["site_id", "hour"])
     return pairs[pairs.trips >= min_trips]
 
 
@@ -174,7 +174,8 @@ def main():
     curve, whole_sites = draw_day(pairs, table.index)
     draw_sites(table)
     table.round(2).to_csv(OUT / "q9_sites.csv", index_label="site_id")
-    pairs[pairs.site_id.isin(table.index)].round(3).to_csv(OUT / "q9_hours.csv", index=False)
+    # Dashboard 2 reads this file. Distance and time let Tableau combine hours correctly.
+    names[["street", "borough"]].merge(pairs[pairs.site_id.isin(table.index)], on="site_id").round(3).to_csv(OUT / "q9_hours.csv", index=False)
     curve.to_csv(OUT / "q9_day_index.csv")
     tests = {f"daytime, at least {n} trips": link_by_site(hourly_pairs(counts, matches, speeds, n), DAY, len(DAY))
              for n in (10, 50)}
