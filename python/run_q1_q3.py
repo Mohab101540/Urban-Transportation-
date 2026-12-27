@@ -6,10 +6,16 @@ compared with the Pandas results in outputs/eda/, and the views with the source 
 Results go to outputs/sql/, and the files for Tableau to
 data/processed/tableau/.
 
-Usage: python python/run_q1_q3.py
+With --mysql, the same SQL also runs in the project database. If both engines agree, the files
+for Tableau are written from MySQL.
+
+Usage: python python/run_q1_q3.py            # DuckDB
+       python python/run_q1_q3.py --mysql    # also in the project database (load it first)
 """
+import argparse
 import json
 import re
+import time
 
 import duckdb
 import numpy as np
@@ -72,6 +78,49 @@ def run(connection):
         size = (TABLEAU / f"{name}.csv").stat().st_size / 1024
         print(f"{name}: {len(views[name]):,} rows, {size:,.0f} KB", flush=True)
     return queries, views
+
+
+def run_in_mysql(duck):
+    """Run the same SQL in the project database. `duck` has the DuckDB result of every name."""
+    from load_database import connect as connect_mysql
+
+    connection = connect_mysql()
+    cursor = connection.cursor()
+    results = {}
+    for name, query in {**read_sql("q1_q3.sql"), **read_sql("export_views.sql")}.items():
+        started = time.time()
+        cursor.execute(query)
+        if name in VIEW_KEYS:  # the statement above only created the view
+            cursor.execute(f"SELECT * FROM {name} ORDER BY {', '.join(VIEW_KEYS[name])}")
+        frame = pd.DataFrame(cursor.fetchall(), columns=cursor.column_names)
+        for column, kind in duck[name].dtypes.items():
+            if pd.api.types.is_numeric_dtype(kind):  # MySQL returns exact decimals
+                frame[column] = frame[column].astype(float).astype(kind)
+        results[name] = frame
+        print(f"MySQL {name}: {len(frame):,} rows in {time.time() - started:.1f}s", flush=True)
+    connection.close()
+    return results
+
+
+def same_result(expected, found, keys=None):
+    """Compare two results value by value, allowing one unit of the last rounded decimal."""
+    if list(expected.columns) != list(found.columns) or len(expected) != len(found):
+        return False
+    if keys:  # the engines sort text in different ways
+        expected, found = (f.sort_values(keys, ignore_index=True) for f in (expected, found))
+    for column in expected:
+        if pd.api.types.is_numeric_dtype(expected[column]):
+            values = expected[column].dropna().astype(float).round(6)
+            decimals = max((len(np.format_float_positional(v, trim="-").partition(".")[2])
+                            for v in values.unique()), default=0)
+            if not close(expected[column], found[column], 1.001 * 10.0 ** -decimals if decimals else 0):
+                return False
+        elif column == "date":
+            if (pd.to_datetime(expected.date) != pd.to_datetime(found.date)).any():
+                return False
+        elif expected[column].tolist() != found[column].tolist():
+            return False
+    return True
 
 
 def close(expected, actual, tolerance):
@@ -238,19 +287,37 @@ def check_views(connection, q, v):
     return checks
 
 
+def report(checks, name, **extra):
+    checks = {check: bool(passed) for check, passed in checks.items()}
+    (OUT / name).write_text(json.dumps({"checks": checks, **extra}, indent=2), "utf-8")
+    failed = [check for check, passed in checks.items() if not passed]
+    print(f"{len(checks) - len(failed)} of {len(checks)} checks passed")
+    if failed:
+        raise SystemExit(f"Failed: {failed}")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mysql", action="store_true", help="also run in the project database")
+    use_mysql = parser.parse_args().mysql
     OUT.mkdir(parents=True, exist_ok=True)
     TABLEAU.mkdir(parents=True, exist_ok=True)
     connection = connect()
     queries, views = run(connection)
-    checks = {**check_queries(queries), **check_views(connection, queries, views)}
-    checks = {name: bool(passed) for name, passed in checks.items()}
-    summary = {"checks": checks, "view_rows": {name: len(frame) for name, frame in views.items()}}
-    (OUT / "q1_q3_checks.json").write_text(json.dumps(summary, indent=2), "utf-8")
-    failed = [name for name, passed in checks.items() if not passed]
-    print(f"{len(checks) - len(failed)} of {len(checks)} checks passed")
-    if failed:
-        raise SystemExit(f"Failed: {failed}")
+    report({**check_queries(queries), **check_views(connection, queries, views)},
+           "q1_q3_checks.json", view_rows={name: len(frame) for name, frame in views.items()})
+    if not use_mysql:
+        return
+    duck = {**queries, **views}
+    results = run_in_mysql(duck)
+    queries, views = ({name: results[name] for name in part} for part in (queries, views))
+    matches = {f"{name} matches DuckDB": same_result(duck[name], results[name], VIEW_KEYS.get(name))
+               for name in duck}
+    report({**check_queries(queries), **check_views(connection, queries, views), **matches},
+           "q1_q3_mysql_checks.json")
+    for name, frame in views.items():
+        save(frame, TABLEAU / f"{name}.csv")
+    print("The files for Tableau now come from MySQL")
 
 
 if __name__ == "__main__":

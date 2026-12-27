@@ -3,11 +3,12 @@ import sys
 from pathlib import Path
 
 import duckdb
+import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 
-from run_q1_q3 import VIEW_KEYS, read_sql  # noqa: E402
+from run_q1_q3 import VIEW_KEYS, read_sql, same_result  # noqa: E402
 
 
 @pytest.fixture
@@ -42,3 +43,14 @@ def test_places_carrying_exactly_half_are_not_counted_twice(city):
 
 def test_every_export_view_has_a_key_to_check():
     assert set(read_sql("export_views.sql")) == set(VIEW_KEYS)
+
+
+def test_comparison_accepts_rounding_and_order_but_no_real_difference():
+    first = pd.DataFrame({"route_id": ["M15", "M15+"], "riders": [10, 20], "speed": [5.25, None]})
+    other_order = first.iloc[::-1].reset_index(drop=True)
+    assert same_result(first, other_order, ["route_id"]) and not same_result(first, other_order)
+    assert same_result(first, first.assign(speed=[5.26, None]))
+    assert not same_result(first, first.assign(speed=[5.28, None]))
+    assert not same_result(first, first.assign(speed=[5.25, 0]))
+    assert not same_result(first, first.assign(riders=[10, 21]))
+    assert not same_result(first, first.head(1))

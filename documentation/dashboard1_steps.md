@@ -22,13 +22,15 @@ These steps have not been tried in Tableau yet. Do steps 1 to 5 first. If someth
 
 ## Step 1. Prepare the files
 
+If you have built the [MySQL database](phase4_database.md), add `--mysql` to the command below. The files then come from MySQL. Without it they come from DuckDB, and a full comparison showed the same values, apart from rounding.
+
 1. In PowerShell, inside the project folder, run:
 
    ```powershell
    .venv\Scripts\python.exe python\run_q1_q3.py
    ```
 
-   The last line must say that all checks passed.
+   All checks must pass. With `--mysql`, the script takes several minutes, and its last line says that the files come from MySQL.
 2. The files are now in `data\processed\tableau\`.
 
 ## Step 2. Connect the four files
@@ -387,7 +389,7 @@ The file cannot be merged by Git, so only one of us edits it at a time. Tableau 
 
 ## If the data changes later
 
-The `.twbx` holds copies of the four files, so running the script again does not change the dashboard. After the MySQL database is loaded, open each data source, choose **Edit Connection**, and select the new file in `data\processed\tableau\`. Then repeat step 12.
+The `.twbx` holds copies of the four files, so running the script again does not change the dashboard. If you create new files, open each data source, choose **Edit Connection**, and select the new file in `data\processed\tableau\`. Then repeat step 12.
 
 ## If something is wrong
 
