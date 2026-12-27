@@ -36,6 +36,8 @@
 --           because boarding many passengers also takes time.
 -- Read it:  One row per route. "Busy and slow" routes have the most riders to gain from a
 --           faster service.
+-- Result:   102 of 346 routes are busy and slow: 74 Local, 16 Express, 7 Limited and 5 SBS.
+--           The one with the most riders is M15+, with 20,145 riders a day at 7.69 mph.
 WITH riders AS (
     SELECT route_id,
            SUM(riders) / (SELECT COUNT(*) FROM calendar WHERE day_number <= 5) AS riders_per_day
@@ -91,6 +93,8 @@ ORDER BY t.route_type, t.riders_per_day DESC, t.route_id;
 --           speed of each half adds up distance and time over all its routes.
 -- Limits:   Limited and SBS have only about 20 routes each, so one route can move the result.
 -- Read it:  One row per route type. A negative difference means the busier half is slower.
+-- Result:   The busier half is slower for Limited (-34.8%), Local (-16.6%) and SBS (-15.5%), but
+--           not for Express (+7.8%).
 WITH riders AS (
     SELECT route_id, SUM(riders) AS riders
     FROM bus_route_profile
@@ -134,6 +138,8 @@ ORDER BY route_type;
 --           their mix of routes changes from hour to hour.
 -- Read it:  One row per route type and hour. Hours with many riders and a low speed are the
 --           ones where a delay affects the most people.
+-- Result:   The busiest hour is not the slowest. Local routes carry most riders at 07:00
+--           (7.31 mph) and are slowest at 15:00 (6.35 mph), their fifth busiest hour.
 WITH riders AS (
     SELECT r.primary_route_type AS route_type, p.hour,
            SUM(p.riders) / (SELECT COUNT(*) FROM calendar WHERE day_number <= 5) AS riders_per_day
@@ -168,6 +174,8 @@ ORDER BY d.route_type, d.hour;
 -- Limits:   This is an average over the day. A route with a low average can still be full in
 --           one hour, which q7_2 shows.
 -- Read it:  One row per route and direction. fullest_place 1 is the fullest.
+-- Result:   SIM24 northbound is fullest (55.7%) and BXM4 southbound is emptiest (13.9%). Eight
+--           of the ten emptiest are eastbound routes from Queens.
 WITH loads AS (
     SELECT route_id, direction,
            SUM(load_percentage * trips_measured) / SUM(trips_measured) AS avg_load,
@@ -195,6 +203,8 @@ ORDER BY fullest_place, e.route_id, e.direction;
 --           hours tie, the earlier one is used.
 -- Limits:   The load is an average of many buses, so single buses can be fuller than this.
 -- Read it:  One row per route and direction, the fullest hour first. Hour 7 is 07:00 to 07:59.
+-- Result:   SIM8 southbound at 13:00 is fullest (82.4%, but only 99 trips). Only 5 of 158 route
+--           directions reach 70% in their fullest hour.
 WITH hourly AS (
     SELECT route_id, direction, hour,
            SUM(load_percentage * trips_measured) / SUM(trips_measured) AS avg_load,
@@ -229,6 +239,8 @@ ORDER BY fullest_percent DESC, route_id, direction;
 -- Limits:   Only 29 of the 79 routes have weekend data, so the two day types do not describe
 --           the same routes. Both directions are mixed, which hides that one is fuller (q7_4).
 -- Read it:  One row per day type and hour.
+-- Result:   Weekday buses are fullest at 05:00 (46.4%) and again at 15:00 (40.9%). Between
+--           05:00 and 15:00 the load is lowest at 10:00 (26.1%).
 SELECT day_type, hour,
        ROUND(100 * SUM(load_percentage * trips_measured) / SUM(trips_measured), 1) AS load_percent,
        SUM(trips_measured) AS trips_measured,
@@ -246,6 +258,8 @@ ORDER BY day_type, hour;
 -- Limits:   Direction is the label of the source. It does not say where passengers get off.
 -- Read it:  One row per borough, direction and peak. A missing row means that almost no
 --           measured bus ran that way in that peak.
+-- Result:   In the Bronx, Queens and Brooklyn the direction towards Manhattan is fuller in the
+--           morning and the opposite one in the afternoon. In Staten Island both are used.
 WITH peaks AS (
     SELECT CASE WHEN r.borough = 'Other' THEN 'Staten Island' ELSE r.borough END AS home_borough,
            e.direction, e.route_id,

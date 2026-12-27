@@ -12,14 +12,18 @@
     "q7_2 loads": true,
     "q7_2 hours": true,
     "q7_3 load": true,
-    "q7_4 load": true
+    "q7_4 load": true,
+    "dashboard 3 busy and slow": true,
+    "dashboard 3 fullest hour": true,
+    "dashboard 3 average load": true
   },
   "q6": {
     "busy_and_slow": {
       "all": 102,
       "routes": 346,
       "percent_of_riders": 47.6,
-      "changed_without_school_trips": 0
+      "changed_without_school_trips": 0,
+      "changed_without_unnamed_stops": 0
     },
     "rank_correlation_riders_speed": {
       "Express": 0.18,

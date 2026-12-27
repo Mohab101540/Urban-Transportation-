@@ -141,7 +141,7 @@ def draw_day(pairs, sites):
     axis.set_ylim(0)
     axis.set_ylabel("Daytime average of the site = 100", color=SOFT)
     finish(figure, axis, "Buses are fastest at night, when the fewest vehicles are counted",
-           f"Median of the {rows.site_id.nunique()} matched sites with buses in all 24 hours, weekdays 2023",
+           f"Median of the {rows.site_id.nunique()} matched sites with at least {MIN_TRIPS} bus trips in every hour, weekdays 2023",
            "q9_day")
     return line.round(1), int(rows.site_id.nunique())
 
@@ -177,8 +177,8 @@ def main():
     # Dashboard 2 reads this file. Distance and time let Tableau combine hours correctly.
     names[["street", "borough"]].merge(pairs[pairs.site_id.isin(table.index)], on="site_id").round(3).to_csv(OUT / "q9_hours.csv", index=False)
     curve.to_csv(OUT / "q9_day_index.csv")
-    tests = {f"daytime, at least {n} trips": link_by_site(hourly_pairs(counts, matches, speeds, n), DAY, len(DAY))
-             for n in (10, 50)}
+    tests = {f"{hours[0]:02d}:00 to {hours[-1]}:59": link_by_site(pairs, hours, len(hours))
+             for hours in (range(6, 22), range(9, 19))}
     tests["daytime, at least 2 counted days"] = table.daytime[table.days >= 2]
     tests["daytime, counter within 30 m of the line"] = table.daytime[
         table.index.isin(matches.site_id[matches.metres_from_line <= 30])]
@@ -193,6 +193,7 @@ def main():
         "speed_in_busiest_3_daytime_hours_against_quietest_3": {
             "median_percent": round(table.percent_speed_in_busiest_3_hours.median(), 1),
             "sites_slower": int((table.percent_speed_in_busiest_3_hours < 0).sum())},
+        "fewest_bus_trips_in_a_daytime_hour": int(day.trips.min()),
         "sites_with_24_hours": whole_sites,
         "tests": {name: summary(link) for name, link in tests.items()}}
     (OUT / "q9_results.json").write_text(json.dumps(results, indent=2), "utf-8")

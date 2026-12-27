@@ -61,9 +61,9 @@ The rank correlation runs from -1 to 1. A negative value means that routes with 
 - **SBS:** the two measures disagree, so 20 routes are too few for a conclusion.
 - **Express:** busier routes are not slower.
 
-Busy local routes that are also slow include `B41`, `B35`, `Q23` and `M15`. The busiest one of all types is `M15+` in Manhattan, with 20,145 riders a day at 7.7 mph.
+Busy local routes that are also slow include `B41`, `B35`, `Q23` and `M15`. The busiest one of all types is `M15+` in Manhattan, with 20,145 riders a day at 7.7 mph. This average covers every Monday to Friday, including holidays, so it is lower than the one in section 16.3.1.
 
-Query `q6_3` shows that the busiest hour is not the slowest. Local routes carry most riders at 07:00, at 7.3 mph, but are slowest at 15:00, at 6.4 mph.
+Query `q6_3` shows that the busiest hour is not the slowest. Local routes carry most riders at 07:00, at 7.3 mph, but are slowest at 15:00, at 6.3 mph.
 
 ### 15.2.5 Results for Q7
 
@@ -81,9 +81,9 @@ Over the whole weekday, `SIM24` northbound is fullest, at 55.7%, and `BXM4` sout
 
 ### 15.2.6 Validation
 
-The script `python/run_q6_q7.py` runs all seven queries in the project's MySQL 8.0 database with the complete data. It then calculates the same results in Pandas, without using the SQL. All 13 comparisons match. Leaving out the trips of school routes does not move any route into or out of the busy and slow group.
+The script `python/run_q6_q7.py` runs all seven queries in the project's MySQL 8.0 database with the complete data. It then calculates the same results in Pandas, without using the SQL. The script also applies the Tableau formulas to the views `v_d3_route_speed` and `v_d3_express_load`, so that dashboard 3 will show the same values. All 16 comparisons match.
 
-The queries use the same formulas as the views `v_d3_route_speed` and `v_d3_express_load`, so that dashboard 3 can show the same values.
+Unlike section 15.1, these queries keep school trips and the two `Q60` segments with doubtful speeds, because the riders of a route include all of its trips. Leaving out either of them does not move any route into or out of the busy and slow group.
 
 ### 15.2.7 Limits
 

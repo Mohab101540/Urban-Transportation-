@@ -41,7 +41,7 @@ We calculated a rank correlation inside each site. A value of -1 means that ever
 | Stronger than -0.5 | 17 | 6 |
 | Above 0.5 | 0 | 2 |
 
-One site has buses in only 15 hours, so it appears in the daytime column only.
+One site has only 15 hours with at least 20 bus trips, so it appears in the daytime column only.
 
 The first column mostly shows the difference between night and day. At night there are fewer vehicles, but also fewer passengers, and both can make buses faster. The second column removes the night and is therefore the fairer test. There, the link is weak and differs between streets.
 
@@ -51,12 +51,13 @@ The size of the effect is also small. In the three daytime hours with the most v
 
 | Daytime test | Sites | Median | Negative |
 |---|---|---|---|
-| **Used: at least 20 bus trips per hour** | **20** | **-0.26** | **15** |
-| At least 10, or at least 50 | 20 | -0.26 | 15 |
+| **Used: 07:00 to 19:59** | **20** | **-0.26** | **15** |
+| 06:00 to 21:59 | 19 | -0.48 | 14 |
+| 09:00 to 18:59 | 20 | -0.29 | 14 |
 | Only sites with two or more counted days | 16 | -0.26 | 12 |
 | Only counters within 30 metres of the line | 16 | -0.29 | 13 |
 
-The result hardly changes.
+The choice of hours matters most. A longer day includes the quieter early morning and late evening, and the link becomes stronger, as it does over 24 hours. In every version, the sign still differs between streets. The minimum of 20 bus trips per hour has no effect here, because every daytime hour has at least 55.
 
 ### 17.2.5 Limits
 

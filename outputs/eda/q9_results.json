@@ -33,25 +33,26 @@
     "median_percent": -5.5,
     "sites_slower": 14
   },
+  "fewest_bus_trips_in_a_daytime_hour": 55,
   "sites_with_24_hours": 14,
   "tests": {
-    "daytime, at least 10 trips": {
-      "sites": 20,
-      "median": -0.26,
-      "lowest": -0.77,
-      "highest": 0.62,
-      "negative": 15,
-      "below_-0.5": 6,
-      "above_0.5": 2
+    "06:00 to 21:59": {
+      "sites": 19,
+      "median": -0.48,
+      "lowest": -0.86,
+      "highest": 0.31,
+      "negative": 14,
+      "below_-0.5": 8,
+      "above_0.5": 0
     },
-    "daytime, at least 50 trips": {
+    "09:00 to 18:59": {
       "sites": 20,
-      "median": -0.26,
-      "lowest": -0.77,
-      "highest": 0.62,
-      "negative": 15,
-      "below_-0.5": 6,
-      "above_0.5": 2
+      "median": -0.29,
+      "lowest": -0.88,
+      "highest": 0.68,
+      "negative": 14,
+      "below_-0.5": 4,
+      "above_0.5": 4
     },
     "daytime, at least 2 counted days": {
       "sites": 16,

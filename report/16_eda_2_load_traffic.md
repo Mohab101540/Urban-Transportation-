@@ -42,11 +42,12 @@ Q9 asks whether traffic volume and bus speed move together through the day on th
 
 1. both of its stops are named after the counted street;
 2. the counter lies between the two stops, within 100 metres of the line between them;
-3. the bus travels in the counted direction.
+3. the bus travels in the counted direction;
+4. it is a local, limited or SBS bus. School buses run only around school hours, and express buses stop rarely, so both would change the speed for reasons other than traffic.
 
 If two counters on one block fitted the same buses, we kept the one whose direction fits best. We fixed these rules before calculating any result, so that they could not be chosen to give a better answer.
 
-Of 133 sites with usable weekday counts, **20 have a matching bus segment**. The others do not meet all three conditions. They include highways and bridges, where no local bus stops. The 20 sites have 66 counted days: 12 sites are in Brooklyn, 5 in Manhattan and 3 in the Bronx.
+Of 133 sites with usable weekday counts, **20 have a matching bus segment**. The others do not meet all four conditions. They include highways and bridges, where no local bus stops. The 20 sites have 66 counted days: 12 sites are in Brooklyn, 5 in Manhattan and 3 in the Bronx.
 
 For each site and hour, we compared the average number of vehicles on weekdays with the bus speed in the same month.
 
@@ -54,11 +55,11 @@ For each site and hour, we compared the average number of vehicles on weekdays w
 
 ![Vehicles and bus speed through the day](../outputs/eda/q9_day.png)
 
-Over 24 hours, the two lines are almost mirror images. At 02:00, the number of vehicles is at 16% of its daytime average and bus speed is at 171%. During the day, they no longer mirror each other. Vehicles are almost as many at 08:00 as at 16:00, but buses are clearly slower at 16:00.
+Over 24 hours, the two lines are almost mirror images. At 02:00, the number of vehicles is at 16% of its daytime average and bus speed is at 171%. During the day, they no longer mirror each other. The number of vehicles is about the same at 08:00 and at 16:00, but buses are clearly slower at 16:00.
 
 ![Link between vehicles and speed at each site](../outputs/eda/q9_sites.png)
 
-Each row is one site. Over all hours, the link is negative at every site. Between 07:00 and 19:59, it is less negative at every site that has both values, and even positive at 5 of the 20 sites.
+Each row is one site. Over all hours, the link is negative at all 19 sites with enough hours. Between 07:00 and 19:59, it is less negative at every site that has both values, and even positive at 5 of the 20 sites.
 
 Three of these five are on Flatbush Avenue northbound. There, most vehicles pass at 07:00 or 08:00, while buses are slowest at 13:00 or 14:00. The busiest and the slowest hour are the same at only 1 of the 20 sites. At 16 sites, the slowest hour is between 14:00 and 17:59.
 

@@ -13,7 +13,7 @@ import pandas as pd
 from common import OUTPUTS, PROCESSED
 from eda_bus import BLUES, INK, SOFT, finish
 from load_database import connect
-from run_q1_q3 import close, read_sql, save
+from run_q1_q3 import close, connect as connect_files, read_sql, save
 
 OUT, EDA = OUTPUTS / "sql", OUTPUTS / "eda"
 MIN_TRIPS = 30
@@ -50,12 +50,17 @@ def route_table():
     profile = pd.read_parquet(PROCESSED / "bus_route_profile.parquet")
     speeds = pd.read_parquet(PROCESSED / "bus_segment_speeds.parquet", columns=[
         "segment_id", "day_number", "hour", "total_miles", "total_minutes"])
-    segments = pd.read_parquet(PROCESSED / "bus_segments.parquet")[["segment_id", "route_id", "route_type"]]
+    segments = pd.read_parquet(PROCESSED / "bus_segments.parquet")[
+        ["segment_id", "route_id", "route_type", "from_stop_id", "to_stop_id"]]
     routes = pd.read_parquet(PROCESSED / "bus_routes.parquet").set_index("route_id")
     speeds = speeds[speeds.day_number <= 5].merge(segments, on="segment_id")
     speeds["type"] = speeds.route_id.map(routes.primary_route_type)
     profile = profile[profile.day_number <= 5]
     days = pd.date_range("2023-01-01", "2023-12-31").day_of_week.isin(range(5)).sum()
+
+    stops = pd.read_parquet(PROCESSED / "bus_stops.parquet")
+    unnamed = stops.stop_id[~stops.has_location]  # two Q60 segments that Q4 and Q5 leave out
+    named = ~speeds.from_stop_id.isin(unnamed) & ~speeds.to_stop_id.isin(unnamed)
 
     def mph(frame, keys):
         sums = frame.groupby(keys)[["total_miles", "total_minutes"]].sum()
@@ -67,7 +72,8 @@ def route_table():
                           "miles": speeds.groupby("route_id").total_miles.sum(),
                           "minutes": speeds.groupby("route_id").total_minutes.sum(),
                           "mph_without_school": mph(speeds[~speeds.route_type.str.startswith("School")],
-                                                    "route_id")}).dropna(subset=["mph"])
+                                                    "route_id"),
+                          "mph_named_stops": mph(speeds[named], "route_id")}).dropna(subset=["mph"])
     hours = pd.DataFrame({
         "riders": profile.groupby([profile.route_id.map(routes.primary_route_type).rename("type"),
                                    "hour"]).riders.sum() / days,
@@ -120,6 +126,28 @@ def check(q, table, hours, load):
     return {name: bool(passed) for name, passed in checks.items()}
 
 
+def check_dashboard(q, load):
+    """Dashboard 3 reads Vincent's views. Its formulas must give the same KPIs as the queries."""
+    files, views = connect_files(), read_sql("export_views.sql")
+    for name in ("v_d3_route_speed", "v_d3_express_load"):
+        files.execute(views[name])
+    routes = files.execute("SELECT * FROM v_d3_route_speed").df().groupby("route_id").agg(
+        type=("primary_route_type", "first"), riders=("riders_per_day", "sum"),
+        miles=("total_miles", "sum"), minutes=("total_minutes", "sum")).query("minutes > 0")
+    routes["mph"] = 60 * routes.miles / routes.minutes
+    ours = q["q6_1_busy_and_slow_routes"]
+    cells = files.execute("SELECT * FROM v_d3_express_load").df()
+    hours = cells[(cells.day_type == "Weekday") & (cells.trips_measured >= MIN_TRIPS)]
+    average = (load.load_percentage * load.trips_measured).sum() / load.trips_measured.sum()
+    return {
+        "dashboard 3 busy and slow": set(routes.index[busy_and_slow(routes)])
+        == set(ours.route_id[ours.quadrant == "Busy and slow"]),
+        "dashboard 3 fullest hour": close(100 * (hours.load_times_trips / hours.trips_measured).max(),
+                                          q["q7_2_fullest_and_emptiest_hour"].fullest_percent.max(), 0.051),
+        "dashboard 3 average load": close(cells.load_times_trips.sum() / cells.trips_measured.sum(),
+                                          average, 1e-4)}
+
+
 def describe(q, table, load):
     weekday = load[load.day_type == "Weekday"]
     routes = load_of(weekday, ["route_id", "direction"]).load
@@ -139,12 +167,12 @@ def describe(q, table, load):
     both = load_of(load, ["day_type", "route_id", "direction"]).load.unstack("day_type").dropna()
     local = table[table.type == "Local"]
     slow = busy_and_slow(table)
-    other = busy_and_slow(table, "mph_without_school")
     return {
         "q6": {
             "busy_and_slow": {"all": int(slow.sum()), "routes": len(table),
                               "percent_of_riders": round(100 * table.riders[slow].sum() / table.riders.sum(), 1),
-                              "changed_without_school_trips": int((slow != other).sum())},
+                              "changed_without_school_trips": int((slow != busy_and_slow(table, "mph_without_school")).sum()),
+                              "changed_without_unnamed_stops": int((slow != busy_and_slow(table, "mph_named_stops")).sum())},
             "rank_correlation_riders_speed": {
                 name: round(part.riders.corr(part.mph, method="spearman"), 2)
                 for name, part in table.groupby("type")},
@@ -202,7 +230,7 @@ def main():
     load["home"] = load.route_id.map(borough).replace("Other", "Staten Island")
     results = run_queries()
     table, hours = route_table()
-    checks = check(results, table, hours, load)
+    checks = {**check(results, table, hours, load), **check_dashboard(results, load)}
     summary = {"checks": checks, **describe(results, table, load)}
     (EDA / "q6_q7_results.json").write_text(json.dumps(summary, indent=2), "utf-8")
     draw_heatmap(load)
