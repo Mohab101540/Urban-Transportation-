@@ -1,8 +1,10 @@
 # 11. Data Transformation
 
+## 11.1 Bus ridership and speeds
+
 After cleaning, the bus data was reshaped so that it could be compared, joined and loaded into a database. This section explains each step and why it was needed.
 
-## 11.1 From two files to related tables
+### 11.1.1 From two files to related tables
 
 The speed data repeats each stop's name and coordinates in every row where it appears. We split the two sources into tables that store each fact once.
 
@@ -15,11 +17,11 @@ The speed data repeats each stop's name and coordinates in every row where it ap
 | `bus_segment_speeds` | 5,654,531 | One segment, month, day of the week and hour |
 | `bus_ridership` | 3,039,373 | One route, date and hour |
 
-Two more tables are prepared for analysis: `bus_route_profile` (section 11.3) and `bus_hourly_share` (section 11.4).
+Two more tables are prepared for analysis: `bus_route_profile` (section 11.1.3) and `bus_hourly_share` (section 11.1.4).
 
 The ridership data has no borough or route type, so both were taken from the speed data. Every route has one borough value. However, 114 routes run more than one type of service, such as Local and Limited, so each route is labelled with the type that has the most bus trips.
 
-## 11.2 Calculating speed correctly
+### 11.1.2 Calculating speed correctly
 
 Speeds cannot simply be averaged. A row based on 2 trips would count as much as one based on 50, and slow journeys would be under-represented. We used total distance divided by total time:
 
@@ -47,7 +49,7 @@ out["speed_mph"] = out.total_miles / (out.total_minutes / 60)
 
 The tables keep `total_miles` and `total_minutes`, so SQL and Tableau can repeat the same calculation at any level.
 
-## 11.3 Joining ridership and speed
+### 11.1.3 Joining ridership and speed
 
 The two datasets have different levels of detail. Ridership is recorded by date, while a speed is an average for a month, day of the week and hour. A route also has many segments. Joining them directly would **count the same riders many times**.
 
@@ -59,7 +61,7 @@ We therefore brought both to the same level first:
 
 The result, `bus_route_profile`, has 699,552 rows. Its total is still 398,414,042 riders, which confirms that nobody was counted twice.
 
-## 11.4 Normalisation
+### 11.1.4 Normalisation
 
 Routes differ greatly in size: `M15+` carries about 20,500 riders on an average weekday and `M1` about 7,200. Comparing raw numbers would only show which route is bigger.
 
@@ -74,7 +76,7 @@ We divided each hour's weekday riders by the route's weekday total, so the 24 va
 
 We chose shares over min-max or z-score scaling because a share has a direct meaning: the percentage of a route's riders who travel in that hour. The table is the input for the clustering in question Q8.
 
-## 11.5 Encoding and new features
+### 11.1.5 Encoding and new features
 
 | Feature | Created from | Why |
 |---|---|---|
@@ -82,12 +84,12 @@ We chose shares over min-max or z-score scaling because a share has a direct mea
 | `date_key`, such as 20230508 | Date | A short key that links tables |
 | `day_type` | Date and federal holidays | Holidays do not behave like normal weekdays |
 | `time_period`, six periods | Hour | Groups hours for comparison |
-| `service_status` | Riders and bus trips | Explains zeros (section 10.4) |
+| `service_status` | Riders and bus trips | Explains zeros (section 10.1.4) |
 
 Days are encoded as ordered numbers because they have a natural order. Boroughs and route types have no order, so they keep their names and were not given numbers that would imply one.
 
 **The peak periods come from the data.** An hour counts as peak if it carries at least 1.5 times an even share of weekday riders, where an even share is 1/24 of the day. This gives a morning peak of 07:00-08:59 and an afternoon peak of 14:00-18:59. Together, these seven hours carry 55% of weekday riders.
 
-## 11.6 Output
+### 11.1.6 Output
 
 The tables are saved as Parquet files, which are compact and keep each column's data type. The [data dictionary](../documentation/data_dictionary.md) describes every column. These files are the input for the SQL database.

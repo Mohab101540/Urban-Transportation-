@@ -23,3 +23,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Built from report/*.md by python/build_report.py
+report/build/

@@ -42,7 +42,7 @@ We tested every join before choosing the data.
 
 | Join | Shared field | Result over the full year |
 |---|---|---|
-| Bus ridership to bus speeds | Route code | 346 routes, 99.998% of riders, after four codes were corrected (section 10.3) |
+| Bus ridership to bus speeds | Route code | 346 routes, 99.998% of riders, after four codes were corrected (section 10.1.3) |
 | Express capacity to both bus tables | Route code | 79 of 79 routes |
 | Subway ridership to stations | Complex number | 426 of 428. Only the two tram stations are missing |
 | Traffic counts to bus stops | Distance between them | 61 of 128 sites within 250 m, tested on one hour in May |

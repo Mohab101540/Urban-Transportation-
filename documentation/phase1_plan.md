@@ -187,9 +187,9 @@ Lead roles stay as assigned. As first written, though, Mohab alone would hold mo
 | **Python** | Shared download and checking tools, EDA for Q1-Q2 | MySQL loader, EDA for Q7 and Q9 | Clustering for Q8, EDA for Q3 |
 | **SQL** | Queries for Q4-Q5 | Schema, constraints, queries for Q6-Q7 | Queries for Q1-Q3, export views |
 | **Tableau** | Checks dashboard 2 | Builds dashboard 3 with Vincent | Dashboards 1 and 2, overall design |
-| **Report** | Sources, cleaning, transformation | Database, ER diagram, queries | Dashboards, visual results |
+| **Report** | Sources and collection, plus everything about the bus data and Q4-Q5 | Database and ER diagram, plus everything about capacity, traffic counts and Q6-Q7 | Dashboards and visual results, plus everything about the subway data and Q1-Q3 |
 
-All three share the introduction, insights, recommendations, limitations and rehearsal. We will compare workload at the end of each milestone and move tasks if it is uneven.
+The full split of all 25 report sections is in the [report guide](../report/README.md). All three share the introduction, insights, recommendations, limitations and rehearsal. We will compare workload at the end of each milestone and move tasks if it is uneven.
 
 **Git rule:** everyone commits their own work from their own account. Nobody commits on another member's behalf.
 
