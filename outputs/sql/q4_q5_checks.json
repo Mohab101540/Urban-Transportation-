@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "q4_1 speed": true,
+    "q4_1 trips": true,
+    "q4_2 segments": true,
+    "q4_3 same stop pairs": true,
+    "q4_3 speed": true,
+    "q5_1 AM peak percent": true,
+    "q5_1 AM peak hours": true,
+    "q5_1 PM peak percent": true,
+    "q5_1 PM peak hours": true,
+    "q5_2 same segments": true,
+    "q5_2 hours": true,
+    "q5_3 segments": true,
+    "q5_3 hours": true
+  },
+  "summary": {
+    "segments_measured": 2991,
+    "share_of_peak_trips_measured": 0.861955476747128,
+    "bus_hours_lost": 1086794.6151803315,
+    "percent_speed_lost": 25.23783966659523,
+    "segments_measured_by_type": {
+      "Local": 2487,
+      "Express": 254,
+      "Limited": 133,
+      "SBS": 117
+    },
+    "share_of_loss_in_worst_10_percent_of_segments": 0.30743820638172914,
+    "baseline 20:00-23:59": {
+      "segments": 3165,
+      "percent_speed_lost": 22.479531654884415,
+      "worst_20_shared_with_ours": 18
+    },
+    "baseline 22:00-23:59": {
+      "segments": 2793,
+      "percent_speed_lost": 27.638075302766786,
+      "worst_20_shared_with_ours": 16
+    },
+    "baseline 05:00-05:59": {
+      "segments": 2203,
+      "percent_speed_lost": 31.90667916807288,
+      "worst_20_shared_with_ours": 11
+    }
+  }
+}

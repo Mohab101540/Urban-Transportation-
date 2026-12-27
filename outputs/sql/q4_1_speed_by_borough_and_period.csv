@@ -1,0 +1,37 @@
+borough,time_period,segment_trips,speed_mph
+Bronx,1 Night,527086.0,9.95
+Bronx,2 Early,907491.0,8.58
+Bronx,3 AM peak,1629279.0,6.84
+Bronx,4 Midday,2854212.0,6.84
+Bronx,5 PM peak,3379065.0,6.2
+Bronx,6 Evening,2108970.0,8.0
+Brooklyn,1 Night,984860.0,10.32
+Brooklyn,2 Early,1253684.0,8.68
+Brooklyn,3 AM peak,2126752.0,6.68
+Brooklyn,4 Midday,4024177.0,6.62
+Brooklyn,5 PM peak,4575427.0,6.12
+Brooklyn,6 Evening,2939523.0,7.92
+Manhattan,1 Night,532156.0,10.01
+Manhattan,2 Early,687295.0,8.37
+Manhattan,3 AM peak,1302578.0,6.07
+Manhattan,4 Midday,2722251.0,5.48
+Manhattan,5 PM peak,3053795.0,5.33
+Manhattan,6 Evening,1905121.0,7.0
+Other,1 Night,85301.0,13.26
+Other,2 Early,131836.0,12.71
+Other,3 AM peak,181377.0,10.75
+Other,4 Midday,331095.0,10.52
+Other,5 PM peak,387355.0,9.8
+Other,6 Evening,267818.0,11.69
+Queens,1 Night,1106295.0,11.58
+Queens,2 Early,1590878.0,9.6
+Queens,3 AM peak,2644707.0,8.02
+Queens,4 Midday,4480818.0,8.24
+Queens,5 PM peak,5512655.0,7.51
+Queens,6 Evening,3435298.0,9.36
+Staten Island,1 Night,304071.0,16.38
+Staten Island,2 Early,378051.0,13.64
+Staten Island,3 AM peak,557397.0,11.53
+Staten Island,4 Midday,1009646.0,11.9
+Staten Island,5 PM peak,1130407.0,11.16
+Staten Island,6 Evening,721131.0,13.41

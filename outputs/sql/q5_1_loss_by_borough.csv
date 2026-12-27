@@ -1,0 +1,13 @@
+borough,peak,segments,baseline_mph,peak_mph,percent_speed_lost,bus_hours_lost
+Bronx,AM peak,583,9.42,7.42,21.3,56973.0
+Bronx,PM peak,592,9.37,6.75,28.0,173856.0
+Brooklyn,AM peak,701,8.6,6.66,22.6,78979.0
+Brooklyn,PM peak,745,8.7,6.23,28.4,240208.0
+Manhattan,AM peak,436,7.52,5.98,20.5,38402.0
+Manhattan,PM peak,426,7.47,5.26,29.6,146574.0
+Other,AM peak,92,12.92,10.93,15.4,7879.0
+Other,PM peak,127,12.9,10.02,22.3,30089.0
+Queens,AM peak,761,9.91,7.92,20.1,67867.0
+Queens,PM peak,805,10.02,7.52,25.0,204421.0
+Staten Island,AM peak,235,13.92,11.19,19.6,11561.0
+Staten Island,PM peak,271,13.81,10.81,21.7,29845.0

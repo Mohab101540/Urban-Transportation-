@@ -28,10 +28,11 @@ Numbers come from [bus_quality.json](../outputs/cleaning/bus_quality.json) and [
 | Speed from fewer than 5 trips | 596,895 | Flagged | Weak evidence |
 | Speed outliers | 4,021 | Flagged and kept | Unusual but possible |
 | Stops with no name or location | 2 | Flagged | Not available in the source |
+| The same speed in every row, on the two `Q60` segments that touch those stops | 2,072 | Kept, left out of the Q4 and Q5 queries | Real speeds vary, so these are probably filler |
 
 ### Missing values
 
-We did not fill anything with an average. The two stops without coordinates are missing in every row, so there is nothing to estimate them from. They stay in the speed analysis and are left off maps.
+We did not fill anything with an average. The two stops without coordinates are missing in every row, so there is nothing to estimate them from. They are left off maps and out of the Q4 and Q5 queries.
 
 ### Outliers
 

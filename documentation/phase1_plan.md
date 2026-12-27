@@ -188,7 +188,6 @@ Lead roles stay as assigned. As first written, though, Mohab alone would hold mo
 | **SQL** | Queries for Q4-Q5 | Schema, constraints, queries for Q6-Q7 | Queries for Q1-Q3, export views |
 | **Tableau** | Checks dashboard 2 | Builds dashboard 3 with Vincent | Dashboards 1 and 2, overall design |
 | **Report** | Sources, cleaning, transformation | Database, ER diagram, queries | Dashboards, visual results |
-| **Reviews** | Vincent's pull requests | Mohab's pull requests | Youssef's pull requests |
 
 All three share the introduction, insights, recommendations, limitations and rehearsal. We will compare workload at the end of each milestone and move tasks if it is uneven.
 

@@ -6,13 +6,13 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 
 ## Status
 
-**Phase 3 is in progress.** Bus ridership and speeds are cleaned and ready for review. Capacity, traffic counts and subway data are still to be cleaned by their owners.
+**Phase 3 is in progress.** Bus ridership and speeds are cleaned, and the bus speed queries are written. Capacity, traffic counts and subway data are still to be cleaned by their owners.
 
 | Phase | State |
 |---|---|
 | 1. Discovery and planning | Approved by Mohab |
-| 2. Data acquisition and exploration | In review |
-| 3. Python data engineering | Bus part in review, other parts to do |
+| 2. Data acquisition and exploration | Done |
+| 3. Python data engineering | Bus part done, other parts to do |
 | 4. SQL database and analysis | Not started |
 | 5. Tableau dashboards | Not started |
 | 6. Integration and validation | Not started |
@@ -24,6 +24,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Phase 1 plan](documentation/phase1_plan.md): scope, dataset comparison, questions, database draft, workload and schedule
 - [Phase 2 exploration](documentation/phase2_exploration.md): what we downloaded, data problems and decisions
 - [Phase 3 bus cleaning](documentation/phase3_bus_cleaning.md): changes, checks and first findings
+- [Phase 4 bus speed queries](documentation/phase4_bus_speed_queries.md): Q4 and Q5 results and limits
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners
 - [Data folder guide](data/README.md): how to download the data yourself
 - [Data sources](references/data_sources.md): citations, terms of use and the checks run on each source
@@ -34,6 +35,6 @@ Python 3.12 (Pandas, NumPy, Scikit-learn), MySQL 8.0, Tableau Public.
 
 ## How we work
 
-- `main` always holds reviewed work. Each task gets a branch and a pull request, reviewed by one other member.
+- Finished a task? Pull `main`, run the tests, then push straight to `main`. Nobody has to approve it.
 - Everyone commits from their own GitHub account.
 - Raw data, passwords and `.env` files are never committed. Scripts will download the data again.
