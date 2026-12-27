@@ -32,7 +32,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Demand queries](sql/q1_q3.sql) and [export views](sql/export_views.sql): Q1 to Q3 and the data for Tableau, run with `python/run_q1_q3.py`
 - [Dashboard 1 steps](documentation/dashboard1_steps.md): preview, formulas and click-by-click Tableau steps
 - [Dashboard 2 steps](documentation/dashboard2_steps.md): the same for Q4, Q5 and Q9
-- [Dashboard 3 layout](documentation/dashboard3_layout.md): proposed charts, KPIs and export columns
+- [Dashboard 3 steps](documentation/dashboard3_steps.md): the same for Q6, Q7 and Q8, and who builds which chart
 - [Report guide](report/README.md): who writes which section, the template and how to build the Word file
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners
 - [Bus data slides](presentation/1_bus_data_mohab.pptx) and [questions and answers](presentation/qa_1_bus_data_mohab.md)

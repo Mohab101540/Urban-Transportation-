@@ -252,7 +252,7 @@ LEFT JOIN speeds      AS v ON v.route_id = t.route_id AND v.time_period = t.time
 --           load from 50 buses counts more than a load from one.
 -- Tableau:  Express load = SUM([load_times_trips]) / SUM([trips_measured])
 -- Limits:   Hide cells with fewer than 30 measured trips. The six routes with borough 'Other'
---           are Staten Island routes in the capacity data; Youssef decides how to show them.
+--           are Staten Island routes in the capacity data, so the dashboard shows them there.
 CREATE OR REPLACE VIEW v_d3_express_load AS
 SELECT e.route_id, b.borough, e.direction, e.day_type, e.hour,
        ROUND(SUM(e.load_percentage * e.trips_measured), 4) AS load_times_trips,
@@ -300,8 +300,7 @@ GROUP BY s.kind, s.cluster, t.hour;
 
 
 -- name: v_d3_places
--- For:      Dashboard 3, chart D: where are the station groups? (Q8) It also gives the group
---           of a route in the tooltip of chart A.
+-- For:      Dashboard 3, chart D: where are the station groups? (Q8)
 -- One row:  Bus route or station that has a cluster.
 -- Tableau:  Filter kind to Stations for the map. Bus routes have no location.
 -- Limits:   For stations, weekday_riders_per_day is a typical weekday: it averages only the
