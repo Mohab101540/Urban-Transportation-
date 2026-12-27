@@ -63,6 +63,7 @@
     "v_d3_group_hours Morning": true,
     "v_d3_group_hours Evening": true,
     "v_d3_group_hours Two-peak": true,
+    "KPI riders at Evening stations": true,
     "v_d3_places stations have a location": true
   },
   "view_rows": {

@@ -104,3 +104,6 @@ These live in `python/common.py`. Import them, do not copy them.
 
 ### `station_hourly_share` (428 rows, key `complex_id`)
 `weekday_riders_per_day`, then `hour_0` to `hour_23`: the share of weekday riders in each hour. Each row adds to 1. Averages use only the hours that have a row.
+
+### `bus_clusters` (313 rows, key `route_id`) and `station_clusters` (426 rows, key `complex_id`, text)
+**Proposed, Youssef to confirm.** Two views in `sql/export_views.sql` need them. Load `outputs/eda/q8_bus_clusters.csv` and `outputs/eda/q8_station_clusters.csv`. Needed columns: the key, `cluster` and `weekday_riders_per_day`. Read `complex_id` as text, although most values look like numbers.

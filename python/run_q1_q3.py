@@ -216,6 +216,10 @@ def check_views(connection, q, v):
                           [row.share.loc[5:9].sum(), row.share.loc[15:19].sum()], 1e-4)
                 and set(row.places) == {int(((places.kind == kind) & (places.cluster == cluster)).sum())})
     spots = places[places.kind == "Stations"]
+    evening = spots.weekday_riders_per_day[spots.cluster == "Evening"].sum()
+    checks["KPI riders at Evening stations"] = close(  # dashboard 3
+        q8["station"]["clusters"]["Evening"]["share_of_weekday_riders"],
+        evening / spots.weekday_riders_per_day.sum(), 1e-6)
     checks["v_d3_places stations have a location"] = bool(spots[["latitude", "longitude"]].notna().all(axis=None))
     return checks
 

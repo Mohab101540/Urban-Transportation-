@@ -12,6 +12,9 @@
 --   * A view holds sums, not averages, wherever Tableau has to combine rows. An average of
 --     averages would be wrong. The Tableau formula is given in the comment.
 --   * The views are small, because Tableau Public has to load them.
+--   * Route type applies to buses only. A normal Tableau filter on Local would also remove
+--     every subway row. On dashboard 1, use a parameter and keep the rows where
+--     [mode] = "Subway" OR [route_type] = the chosen type.
 --   * Q9 (dashboard 2) has no view yet. It needs Youssef's results.
 
 
@@ -84,7 +87,7 @@ GROUP BY c.date, c.month, c.day_type, s.borough;
 -- Tableau:  Let Tableau rank the routes after the filters. A place stored here would be the
 --           place in the whole city, which is wrong inside one borough.
 CREATE OR REPLACE VIEW v_d1_routes AS
-SELECT b.route_id, b.borough, b.primary_route_type,
+SELECT b.route_id, b.borough, b.primary_route_type AS route_type,
        SUM(r.ridership) AS riders_2023,
        ROUND(SUM(CASE WHEN c.day_type = 'Weekday' THEN r.ridership ELSE 0 END)
              / (SELECT COUNT(*) FROM calendar WHERE day_type = 'Weekday'), 1)
@@ -129,7 +132,8 @@ LEFT JOIN totals AS t ON t.complex_id = s.complex_id;
 -- Tableau:  Bus speed (mph) = SUM([total_miles]) / (SUM([total_minutes]) / 60)
 -- Limits:   The same rules as sql/q4_q5.sql: no school routes, and not the two Q60 segments
 --           with doubtful speeds. Query q4_1 also leaves out Express, so filter Express out
---           to get the same numbers.
+--           to get the same numbers. route_type is the type of the segment, and not the
+--           main type of the route as on dashboard 1.
 CREATE OR REPLACE VIEW v_d2_speed AS
 SELECT r.borough, g.route_type, s.hour,
        CASE WHEN s.hour <= 4  THEN '1 Night'
@@ -299,6 +303,10 @@ GROUP BY s.kind, s.cluster, t.hour;
 --           of a route in the tooltip of chart A.
 -- One row:  Bus route or station that has a cluster.
 -- Tableau:  Filter kind to Stations for the map. Bus routes have no location.
+-- Limits:   For stations, weekday_riders_per_day is a typical weekday: it averages only the
+--           hours that have data. v_d1_stations divides by all weekdays, so a station that was
+--           closed for a time is lower there. The gap is above 1% at two stations: 4.7% at
+--           Norwood-205 St and 2.0% at 57 St (M). Call it "typical weekday" in the tooltip.
 -- Needs:    bus_clusters and station_clusters.
 CREATE OR REPLACE VIEW v_d3_places AS
 SELECT 'Bus routes' AS kind, k.route_id AS place_id, k.route_id AS name, k.cluster, b.borough,

@@ -12,8 +12,9 @@
 --   * Federal holidays are not weekdays. They have their own day type.
 --   * The two tram stations are left out of the subway in Q1 and Q2. They stay in Q3,
 --     because they are places in the station list.
---   * Q3 divides by the number of calendar days, not by the days that have a row. A closed
---     station carried nobody, so it should not get a higher average for being closed.
+--   * Q3 ranks by the riders of the whole year. The weekday and weekend averages next to the
+--     ranking divide by calendar days, not by the days that have a row. A closed station
+--     carried nobody, so it should not get a higher average for being closed.
 
 
 -- name: q1_1_riders_by_hour_and_day
@@ -22,8 +23,9 @@
 --           takes the average over the dates. Sunday 02:00 has one date fewer, because the
 --           clocks skipped that hour on 12 March, and AVG handles it correctly.
 -- Limits:   Federal holidays are left out.
--- Read it:  One row per mode, day and hour. The largest number is the busiest hour of the
---           week: Wednesday 07:00 for buses and Tuesday 17:00 for the subway.
+-- Read it:  One row per mode, day and hour. The largest number is the busiest hour.
+-- Result:   Wednesday 07:00 for buses (129,175 riders) and Tuesday 17:00 for the subway
+--           (389,150).
 WITH city AS (
     SELECT 'Bus' AS mode, date_key, hour, SUM(ridership) AS riders
     FROM bus_ridership
@@ -53,6 +55,8 @@ ORDER BY t.mode, c.day_number, t.hour;
 -- Rule:     An even spread would give each hour 1/24 of the riders. An hour is a peak hour if
 --           it has at least 1.5 times that.
 -- Read it:  place 1 is the busiest hour. is_peak_hour is 1 for a peak hour.
+-- Result:   Both modes have peaks at 07:00 and 08:00. The afternoon peak starts at 14:00 for
+--           buses and at 15:00 for the subway, and lasts until 18:59 for both.
 WITH hourly AS (
     SELECT 'Bus' AS mode, r.hour, SUM(r.ridership) AS riders
     FROM bus_ridership AS r
@@ -81,6 +85,7 @@ ORDER BY mode, hour;
 -- How:      The CTE adds up each date. AVG gives riders per day, and FIRST_VALUE() puts the
 --           weekday average next to every row, so each day type can be divided by it.
 -- Read it:  percent_of_weekday is 100 for weekdays. These are the KPI values of dashboard 1.
+-- Result:   A weekend day has 54% of weekday riders on buses and 58% on the subway.
 WITH daily AS (
     SELECT 'Bus' AS mode, date_key, SUM(ridership) AS riders
     FROM bus_ridership
@@ -116,6 +121,8 @@ ORDER BY mode, riders_per_day DESC;
 -- Limits:   One year cannot show whether a pattern repeats every year.
 -- Read it:  weekday_index is 100 for an average month. percent_change compares weekdays with
 --           the month before, so it is empty for January.
+-- Result:   Weekday demand on buses is highest in May and lowest in December. On the subway
+--           it is highest in October and lowest in August.
 WITH daily AS (
     SELECT 'Bus' AS mode, date_key, SUM(ridership) AS riders
     FROM bus_ridership
@@ -154,6 +161,7 @@ ORDER BY mode, month;
 -- Limits:   M15 and M15+ have separate codes, so they are two routes here.
 -- Read it:  place 1 is the busiest route. percent_so_far shows how much of all bus demand
 --           the routes down to this row carry together.
+-- Result:   Q58 is first with 6.6 million riders, just ahead of M15+ with 6.5 million.
 WITH totals AS (
     SELECT r.route_id, SUM(r.ridership) AS riders,
            SUM(CASE WHEN c.day_type = 'Weekday' THEN r.ridership ELSE 0 END) AS weekday_riders,
@@ -186,6 +194,8 @@ LIMIT 20;
 --           called 34 St-Penn Station, because they are separate stations. 19 of the 21
 --           Staten Island stations have no data.
 -- Read it:  place 1 is the busiest station.
+-- Result:   Times Sq-42 St is first with 42.7 million riders, then Grand Central-42 St with
+--           30.2 million.
 WITH totals AS (
     SELECT r.complex_id, SUM(r.ridership) AS riders,
            SUM(CASE WHEN c.day_type = 'Weekday' THEN r.ridership ELSE 0 END) AS weekday_riders,
@@ -217,6 +227,7 @@ LIMIT 20;
 --           the busier ones together have not reached half of all riders yet.
 -- Read it:  places_for_half places carry half of the riders. The smaller this number is
 --           compared with all places, the more concentrated the demand.
+-- Result:   63 of 347 bus routes and 63 of 428 stations carry half of the riders.
 WITH totals AS (
     SELECT 'Bus routes' AS kind, route_id AS place_id, SUM(ridership) AS riders
     FROM bus_ridership
@@ -250,6 +261,8 @@ ORDER BY kind;
 -- Limits:   A bus route has one home borough, but may enter another. Stations do not have
 --           this problem.
 -- Read it:  percent_of_riders adds up to 100 for routes, and to 100 for stations.
+-- Result:   Queens has the most bus riders (32.4%), and Manhattan the most station riders
+--           (55.5%).
 WITH totals AS (
     SELECT 'Bus routes' AS kind, b.borough, b.route_id AS name, SUM(r.ridership) AS riders
     FROM bus_ridership AS r
