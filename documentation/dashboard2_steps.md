@@ -1,6 +1,6 @@
 # Dashboard 2: congestion, step by step
 
-Owner: Vincent. It answers Q4 and Q5, with a place reserved for Q9. Written for **Tableau Public 2026.3**.
+Owner: Vincent. It answers Q4 and Q5, and shows Youssef's result for Q9. Written for **Tableau Public 2026.3**.
 
 **The message:** buses are slowest in the afternoon peak in every borough, and at peak times they are about a quarter slower than in the late evening.
 
@@ -19,18 +19,21 @@ This preview was drawn with Python from the same files, at the same positions. T
 | Loss is compared with 21:00 to 23:59 | Service still runs then, but demand is much lower. It is not free-flowing traffic, so the real loss is probably higher |
 | Ranked by hours lost, and not by percent | Percent would put quiet streets first. Hours show where the most bus time is lost |
 | The map has only two groups | With many shades, 2,991 lines become one dark area |
-| We say "bus speed" and never "traffic" | Passengers at stops also slow buses. The data does not measure traffic |
+| We say "bus speed" and never "traffic" | Passengers at stops also slow buses. Only the Q9 chart contains vehicle counts |
+| The Q9 chart does not follow the filters | It has 14 counting sites, and none in Queens or Staten Island. For Manhattan, only two sites on one avenue would remain |
+| Vehicles are grey and not orange | Orange means subway on dashboard 1 |
 
 **A good question to expect:** Manhattan has the largest share of blue segments (166 of 443), so why does the list start with `Q44+`? The list measures total hours, so it favours long segments with many buses. The map measures percent, which does not depend on length.
 
-## Step 1. Connect two more files
+## Step 1. Connect three more files
 
 1. Open `tableau\transportation_dashboard.twbx`. Pull first, and tell the group that you are editing it.
 2. Menu **Data > New Data Source > Text file**. Choose `v_d2_speed.csv` from `data\processed\tableau\` and name it `Speed`.
 3. Do the same with `v_d2_segments.csv` and name it `Segments`. Do not join the files.
-4. In a new worksheet, right-click **Segment Id** in `Segments` and choose **Convert to Dimension**. It is a code, not a number.
+4. Connect `q9_hours.csv` from `outputs\eda\` and name it `Sites`. This is Youssef's result file. It is in the repository, so do not copy it.
+5. In a new worksheet, right-click **Segment Id** in `Segments` and choose **Convert to Dimension**. It is a code, not a number.
 
-**Check:** drag **Segment Trips** from `Speed` to **Text**. You must see **65,915,813**. Then remove it.
+**Check:** drag **Segment Trips** from `Speed` to **Text**. You must see **65,915,813**. In another empty worksheet, **Trips** from `Sites` must give **83,734**. Then remove both.
 
 ## Step 2. One new parameter
 
@@ -151,7 +154,26 @@ MAKELINE(MAKEPOINT([From Latitude], [From Longitude]), MAKEPOINT([To Latitude], 
 
 If `PROPER` gives an error, leave it out. The stop names are then in capitals.
 
-Speeds and percentages are never averaged. Each formula adds distance and time first, and divides last.
+### In `Sites`
+
+`Complete site`
+```text
+{ FIXED [Site Id] : COUNT([Hour]) } = 24
+```
+
+`Vehicles index`
+```text
+100 * [Vehicles] / { FIXED [Site Id] : AVG(IF [Hour] >= 7 AND [Hour] <= 19 THEN [Vehicles] END) }
+```
+
+`Speed index`
+```text
+100 * [Mph] / { FIXED [Site Id] : AVG(IF [Hour] >= 7 AND [Hour] <= 19 THEN [Mph] END) }
+```
+
+`FIXED` calculates one value for each site, such as its average number of vehicles in daytime.
+
+In `Speed` and `Segments`, speeds and percentages are never averaged. Each formula adds distance and time first, and divides last. Step 9 explains the one exception in `Sites`.
 
 ## Step 4. The four numbers (KPIs)
 
@@ -248,10 +270,44 @@ This chart always shows both peaks, so `Choose peak` does not change it.
     <AGG(Chosen percent lost)> of speed lost
     ```
 
-10. Title: `Which segments lose 30% of their speed or more?` Second line: `Straight lines between stops, not the real path. Blue = 30% or more lost, grey = less`.
+10. Title: `Where is 30% or more lost?` Second line: `Blue = 30% or more of speed lost, grey = less`.
 11. **Check:** right-click **30% or more** in the legend and choose **Keep Only**. The bottom left must show **809 marks**. Then press **Ctrl + Z**.
 
-## Step 9. Put the dashboard together
+## Step 9. Vehicles and bus speed (Q9)
+
+This chart shows Youssef's result, from section 16.2.6 of the report. For each site, the average of the hours from 07:00 to 19:59 is set to 100. A value of 150 means 50% above that average.
+
+1. New worksheet, name `Traffic and speed`, source `Sites`.
+2. Drag **Hour** to **Columns**. Right-click the pill and choose **Dimension**, then right-click it again and choose **Continuous**.
+3. Drag **Complete site** to **Filters** and tick **True**.
+4. Drag **Speed index** to **Rows**. Right-click the pill and choose **Measure > Median**.
+5. Drag **Vehicles index** onto the vertical axis, until you see **two green bars**, and drop it. Both lines now share one axis.
+6. On the **Measure Values** card, both pills must start with **MEDIAN**. If one starts with SUM, right-click it and choose **Measure > Median**.
+7. Set the mark type to **Line** and check that **Measure Names** is on **Color**. Colours: Speed index `#257de0`, Vehicles index `#6b7280`.
+8. Right-click **Measure Names** in the Data pane and choose **Edit Aliases**. Call them `Bus speed` and `Vehicles`.
+9. Double-click the vertical axis. Keep **Include zero** and delete the axis title. Double-click the horizontal axis, choose **Fixed** from 0 to 23, delete the title, and set the tick marks to every **6** hours. Then right-click the axis, choose **Format**, and enter the custom number format `0":00"`.
+10. Right-click **Speed index** and **Vehicles index** in the Data pane and set the default number format to 1 decimal.
+11. Tooltip:
+
+    ```text
+    <Measure Names> at <Hour>:00
+    <Measure Values>, where 100 is the daytime average
+    ```
+
+12. Title: `Are buses slower when more vehicles pass?` Then two lines: `Blue = bus speed, grey = vehicles. Daytime average = 100` and `14 counting sites on 7 streets, not the whole city`.
+13. **Check:** hover over the lines and compare with `outputs/eda/q9_day_index.csv`.
+
+| Hour | Vehicles | Bus speed |
+|---|---|---|
+| 2:00 | 16.3 | 170.6 |
+| 8:00 | 111.1 | 109.2 |
+| 16:00 | 110.5 | 89.2 |
+
+**How to explain it:** the answer is "partly". At night few vehicles pass and buses are fast. But at 8:00 and 16:00 almost the same number of vehicles pass, and buses are clearly slower at 16:00. So the number of vehicles alone does not tell us when buses are slow. The chart shows that two things happen at the same time. It does not show that one causes the other.
+
+**Why does this formula average the hourly speeds, when we never do that elsewhere?** The average is only the level that we call 100, and each hour counts the same, as it does for the vehicles. Dividing total distance by total time instead moves the line by at most 2.5 points and keeps its shape. We use Youssef's version, so that the dashboard and the report show the same numbers.
+
+## Step 10. Put the dashboard together
 
 1. **New Dashboard**, name `2 Congestion`. **Fixed size 1200 x 900**, **Floating**, as in dashboard 1.
 2. Drag the objects and type these positions in the **Layout** tab.
@@ -269,25 +325,27 @@ This chart always shows both peaks, so `Choose peak` does not change it.
 | `Speed table` | 20 | 160 | 570 | 325 |
 | `Loss by borough` | 600 | 160 | 580 | 325 |
 | `Top segments` | 20 | 495 | 480 | 365 |
-| `Loss map` | 510 | 495 | 670 | 365 |
+| `Loss map` | 510 | 495 | 330 | 365 |
+| `Traffic and speed` | 850 | 495 | 330 | 365 |
 | Text: note | 20 | 862 | 1160 | 34 |
 
 3. **Title:** `CONGESTION: where and when do buses lose time?` (size 15, bold). Second line: `New York City buses, Monday to Friday, 2023` (size 10, grey).
-4. **Parameters:** show all three as **Compact List**, with the titles `Borough`, `Bus route type` and `Peak (two lower charts)`.
+4. **Parameters:** show all three as **Compact List**, with the titles `Borough`, `Bus route type` and `Peak (list and map)`.
 5. Delete the legends. The titles explain the colours.
 6. **Note** (size 8, grey):
 
    ```text
-   Bus speed is not proof of traffic: more passengers at stops also slow buses. The four numbers at the top always show the whole city. Segments need 250 trips at peak and 250 late in the evening.
+   Bus speed is not proof of traffic: more passengers at stops also slow buses. The four numbers at the top and the vehicles chart do not follow the filters.
+   Segments need 250 trips at peak and 250 late in the evening. On the map they are straight lines between stops, not the real path.
    ```
 
-7. **Link the lower charts:** **Dashboard > Actions > Add Action > Highlight**. Source and target: only `Top segments` and `Loss map`. Run on **Hover**. Selected field: **Segment Id**.
+7. **Link the list and the map:** **Dashboard > Actions > Add Action > Highlight**. Source and target: only `Top segments` and `Loss map`. Run on **Hover**. Selected field: **Segment Id**.
 
-## Step 10. Test it
+## Step 11. Test it
 
-First compare with the SQL results in `outputs/sql/`, with the filters on All, All and Both.
+First compare with the results in `outputs/sql/` (for Q9, in `outputs/eda/`), with the filters on All, All and Both.
 
-| Object | SQL result | Must be |
+| Object | Result file | Must be |
 |---|---|---|
 | Percent of speed lost | `q4_q5_checks.json`, `percent_speed_lost` | 25.24 |
 | Bus-hours lost | `q5_3_how_common.csv`, sum of `bus_hours_lost` | 1,086,794 (its rows are rounded) |
@@ -295,6 +353,7 @@ First compare with the SQL results in `outputs/sql/`, with the filters on All, A
 | Slowest borough, speed table | `q4_1_speed_by_borough_and_period.csv` | 5.33, and all 36 values |
 | Loss by borough | `q5_1_loss_by_borough.csv` | The column `percent_speed_lost` |
 | Top segments | `q5_2_worst_segments.csv` | The first ten rows |
+| Vehicles and bus speed | `q9_day_index.csv` | The three hours in step 9 |
 
 Then test the filters. These values were calculated from the same files with Pandas.
 
@@ -305,13 +364,14 @@ Then test the filters. These values were calculated from the same files with Pan
 | Speed lost, morning and afternoon | 24% and 30% | 27% and 31% | 21% and 30% |
 | First segment | B46, 1,187 hours | BXM9, 1,853 hours | M15+, 1,179 hours |
 | Blue lines on the map | 284 of 646 | 38 of 119 | 72 of 436 |
+| Vehicles and bus speed | No change | No change | No change |
 
 **These are correct, not errors:**
 - With type All, the map has fewer lines for one peak: 2,808 for Morning and 2,966 for Afternoon. The others have too few trips in that peak.
 - Some choices are empty, such as Manhattan with Express or Queens with SBS.
 - Type means the type of the **segment** here. On dashboard 1 it is the main type of the **route**.
 
-## Step 11. Save, screenshot and push
+## Step 12. Save, screenshot and push
 
 Set the filters back to All, All and Both. Press **Ctrl + S**, save a screenshot as `tableau\dashboard2.png`, and close Tableau. Then run one after another:
 
@@ -322,21 +382,11 @@ git pull
 git add tableau/transportation_dashboard.twbx tableau/dashboard2.png
 ```
 ```powershell
-git commit -m "Build dashboard 2 for Q4 and Q5"
+git commit -m "Build dashboard 2 for Q4, Q5 and Q9"
 ```
 ```powershell
 git push
 ```
-
-## When Q9 is ready
-
-Q9 asks whether vehicle counts and bus speed move together through the day at the sampled streets. The dashboard is complete without it, so nothing waits.
-
-1. Change the width of `Loss map` from 670 to **330**. Shorten its title to `Where is 30% or more lost?` and its second line to `Blue = 30% or more of speed lost at peak`.
-2. Put the Q9 chart at x **850**, y **495**, w **330**, h **365**.
-3. Take a new screenshot.
-
-**Proposal for Youssef:** a view `v_d2_sites` with one row for each counting site and hour, and the columns `site_id`, `street`, `borough`, `hour`, `vehicles_per_day`, `total_miles` and `total_minutes`. With distance and time, Tableau can calculate the speed in the same way as in the other charts. The chart needs its own title, because Q9 covers a few streets and not the whole city.
 
 ## If something is wrong
 
@@ -348,3 +398,4 @@ Q9 asks whether vehicle counts and bus speed move together through the day at th
 | The map has one mark | **Segment Id** is not on Detail | Step 8.3 |
 | Fewer than ten segments in a large borough | The top 10 ran before the filters | Step 7.4: Add to Context |
 | `Loss by borough` changes with the peak | `Has chosen peak` is on that sheet | Remove it there |
+| The Q9 lines reach values above 1,000 | Tableau adds the 14 sites together | Step 9.6: use Median |

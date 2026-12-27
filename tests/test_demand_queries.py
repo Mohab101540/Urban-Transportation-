@@ -54,3 +54,15 @@ def test_comparison_accepts_rounding_and_order_but_no_real_difference():
     assert not same_result(first, first.assign(speed=[5.25, 0]))
     assert not same_result(first, first.assign(riders=[10, 21]))
     assert not same_result(first, first.head(1))
+
+
+def test_tableau_formulas_for_q9_rebuild_the_published_curve():
+    """The same steps as in documentation/dashboard2_steps.md, step 9."""
+    eda = Path(__file__).resolve().parents[1] / "outputs" / "eda"
+    rows = pd.read_csv(eda / "q9_hours.csv")
+    rows = rows[rows.groupby("site_id").hour.transform("size") == 24]
+    daytime = rows[rows.hour.between(7, 19)].groupby("site_id")[["vehicles", "mph"]].mean()
+    index = 100 * rows.set_index(["site_id", "hour"])[["vehicles", "mph"]].div(daytime, level="site_id")
+    published = pd.read_csv(eda / "q9_day_index.csv", index_col="hour")
+    assert rows.site_id.nunique() == 14
+    assert (index.groupby("hour").median() - published).abs().max().max() < 0.1

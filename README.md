@@ -31,7 +31,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Phase 4 bus speed queries](documentation/phase4_bus_speed_queries.md): Q4 and Q5 results and limits
 - [Demand queries](sql/q1_q3.sql) and [export views](sql/export_views.sql): Q1 to Q3 and the data for Tableau, run with `python/run_q1_q3.py`
 - [Dashboard 1 steps](documentation/dashboard1_steps.md): preview, formulas and click-by-click Tableau steps
-- [Dashboard 2 steps](documentation/dashboard2_steps.md): the same for Q4 and Q5, with a place for Q9
+- [Dashboard 2 steps](documentation/dashboard2_steps.md): the same for Q4, Q5 and Q9
 - [Dashboard 3 layout](documentation/dashboard3_layout.md): proposed charts, KPIs and export columns
 - [Report guide](report/README.md): who writes which section, the template and how to build the Word file
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners

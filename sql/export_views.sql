@@ -15,7 +15,8 @@
 --   * Route type applies to buses only. A normal Tableau filter on Local would also remove
 --     every subway row. On dashboard 1, use a parameter and keep the rows where
 --     [mode] = "Subway" OR [route_type] = the chosen type.
---   * Q9 (dashboard 2) has no view yet. It needs Youssef's results.
+--   * Q9 (dashboard 2) needs no view. Counting sites are matched with bus segments in Python,
+--     and Tableau reads the result, outputs/eda/q9_hours.csv.
 
 
 -- name: v_d1_hourly

@@ -72,7 +72,7 @@ Tableau Public cannot connect to MySQL, so each view is saved as a CSV file. The
 | 2. Congestion | `v_d2_speed`, `v_d2_segments` | Bus speed, and time lost at peak hours |
 | 3. Demand and capacity | `v_d3_route_speed`, `v_d3_express_load`, `v_d3_group_hours`, `v_d3_places` | Riders and speed, express load, clusters |
 
-A reader can filter a dashboard by borough or route type, and Tableau then has to calculate each average again. An average of averages would be wrong, so the views hold the sums that the averages are made of. For speed, for example, they hold total miles and total minutes, and Tableau divides them after filtering. The view for Q9 is still missing, because it depends on the results of that question.
+A reader can filter a dashboard by borough or route type, and Tableau then has to calculate each average again. An average of averages would be wrong, so the views hold the sums that the averages are made of. For speed, for example, they hold total miles and total minutes, and Tableau divides them after filtering. Q9 needs no view. Its counting sites are matched with bus segments in Python (section 16.2.5), so Tableau reads the result file of that script.
 
 ### 15.3.6 Validation
 
