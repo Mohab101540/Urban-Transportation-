@@ -1,0 +1,13 @@
+kind,borough,places,riders_2023,percent_of_riders,busiest_place
+Bus routes,Queens,104,129174699,32.4,Q58
+Bus routes,Brooklyn,67,100732257,25.3,B6
+Bus routes,Manhattan,43,78820890,19.8,M15+
+Bus routes,Bronx,57,57574364,14.5,BX12+
+Bus routes,Other,22,17258332,4.3,Q44+
+Bus routes,Staten Island,53,14846858,3.7,S53
+Bus routes,Unknown,1,6642,0.0,BX18
+Stations,Manhattan,123,636151182,55.5,"Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)"
+Stations,Brooklyn,156,256433668,22.4,"Atlantic Av-Barclays Ctr (2,3,4,5,B,D,N,Q,R)"
+Stations,Queens,79,171126116,14.9,"Jackson Hts-Roosevelt Av/74 St-Broadway (7,E,F,M,R)"
+Stations,Bronx,68,81446332,7.1,"161 St-Yankee Stadium (4,B,D)"
+Stations,Staten Island,2,1990212,0.2,St George (SIR)

@@ -13,7 +13,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 | 1. Discovery and planning | Approved by Mohab |
 | 2. Data acquisition and exploration | Done |
 | 3. Python data engineering | Cleaning done for all six sources |
-| 4. SQL database and analysis | Not started |
+| 4. SQL database and analysis | Queries for Q1 to Q5 and the export views written, database to do |
 | 5. Tableau dashboards | Not started |
 | 6. Integration and validation | Not started |
 | 7. Report and presentation | Bus, subway and clustering parts and all cleaning parts drafted, other parts to do |
@@ -27,6 +27,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Phase 3 subway cleaning](documentation/phase3_subway_cleaning.md): changes, checks and the test of the gap limit
 - [Phase 3 capacity and traffic cleaning](documentation/phase3_capacity_traffic.md): changes, checks and the four segments with two recorders
 - [Phase 4 bus speed queries](documentation/phase4_bus_speed_queries.md): Q4 and Q5 results and limits
+- [Demand queries](sql/q1_q3.sql) and [export views](sql/export_views.sql): Q1 to Q3 and the data for Tableau, run with `python/run_q1_q3.py`
 - [Dashboard 3 layout](documentation/dashboard3_layout.md): proposed charts, KPIs and export columns
 - [Report guide](report/README.md): who writes which section, the template and how to build the Word file
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners

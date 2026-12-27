@@ -1,0 +1,21 @@
+place,complex_id,name,borough,riders_2023,weekday_riders_per_day,weekend_riders_per_day,percent_of_riders,percent_so_far
+1,611,"Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",Manhattan,42711831,130386,88547,3.72,3.72
+2,610,"Grand Central-42 St (4,5,6,7,S)",Manhattan,30223430,98940,47485,2.63,6.36
+3,607,"34 St-Herald Sq (B,D,F,M,N,Q,R,W)",Manhattan,23444946,72408,46533,2.04,8.4
+4,602,"14 St-Union Sq (4,5,6,L,N,Q,R,W)",Manhattan,21398440,64939,45847,1.87,10.27
+5,628,"Fulton St (2,3,4,5,A,C,J,Z)",Manhattan,17735157,57442,29547,1.55,11.81
+6,164,"34 St-Penn Station (A,C,E)",Manhattan,16758427,52132,32357,1.46,13.27
+7,614,"59 St-Columbus Circle (1,A,C,B,D)",Manhattan,15711188,48469,31520,1.37,14.64
+8,318,"34 St-Penn Station (1,2,3)",Manhattan,15050628,47002,28721,1.31,15.96
+9,616,"Jackson Hts-Roosevelt Av/74 St-Broadway (7,E,F,M,R)",Queens,14199248,43331,29278,1.24,17.19
+10,447,Flushing-Main St (7),Queens,13770825,43001,26285,1.2,18.39
+11,624,"Chambers St/WTC/Park Place/Cortlandt St (2,3,A,C,E,R,W)",Manhattan,12177624,40610,17674,1.06,19.46
+12,613,"Lexington Av/59 St (4,5,6,N,R,W)",Manhattan,11621056,37522,19460,1.01,20.47
+13,601,"14 St/6 Av (1,2,3,L,F,M)",Manhattan,11318956,34903,22850,0.99,21.46
+14,225,"47-50 Sts-Rockefeller Ctr (B,D,F,M)",Manhattan,11300567,38024,15341,0.99,22.44
+15,612,"Lexington Av/51-53 Sts (6,E,F)",Manhattan,11277462,38077,15214,0.98,23.42
+16,618,"14 St/8 Av (A,C,E,L)",Manhattan,10821637,32457,23908,0.94,24.37
+17,609,"42 St-Bryant Pk/5 Av (7,B,D,F,M)",Manhattan,10792220,35643,16206,0.94,25.31
+18,623,"Canal St (6,J,Z,N,Q,R,W)",Manhattan,10419909,30555,24440,0.91,26.22
+19,397,"86 St (4,5,6)",Manhattan,10409540,32618,19765,0.91,27.12
+20,167,"W 4 St-Wash Sq (A,C,E,B,D,F,M)",Manhattan,9925946,28873,24095,0.87,27.99

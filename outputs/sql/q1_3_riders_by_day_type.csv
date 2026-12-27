@@ -1,0 +1,7 @@
+mode,day_type,days,riders_2023,riders_per_day,percent_of_weekday
+Bus,Weekday,249,318123846,1277606,100.0
+Bus,Holiday,11,8276736,752431,58.9
+Bus,Weekend,105,72013460,685842,53.7
+Subway,Weekday,249,900577731,3616778,100.0
+Subway,Holiday,11,23840382,2167307,59.9
+Subway,Weekend,105,219785832,2093198,57.9

@@ -1,0 +1,44 @@
+"""Runs two of the Q1-Q3 queries on a small made-up city. Run with: python -m pytest"""
+import sys
+from pathlib import Path
+
+import duckdb
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
+
+from run_q1_q3 import VIEW_KEYS, read_sql  # noqa: E402
+
+
+@pytest.fixture
+def city():
+    connection = duckdb.connect()
+    connection.execute("""
+        CREATE TABLE calendar AS SELECT * FROM (VALUES
+            (1, 1, 'Monday', false), (2, 1, 'Monday', false), (3, 1, 'Monday', true)
+        ) AS t(date_key, day_number, day_of_week, is_federal_holiday);
+        CREATE TABLE station_complexes AS SELECT * FROM (VALUES
+            ('A', 'subway'), ('B', 'subway'), ('T', 'tram')) AS t(complex_id, mode);
+        -- Station B has no row on date 2, as a closed station would.
+        CREATE TABLE subway_ridership AS SELECT * FROM (VALUES
+            ('A', 1, 8, 10), ('A', 2, 8, 20), ('A', 3, 8, 900), ('B', 1, 8, 30), ('T', 1, 8, 500)
+        ) AS t(complex_id, date_key, hour, ridership);
+        CREATE TABLE bus_ridership AS SELECT * FROM (VALUES
+            ('X', 1, 8, 50), ('Y', 1, 8, 30), ('Z', 1, 8, 20)
+        ) AS t(route_id, date_key, hour, ridership)""")
+    return connection
+
+
+def test_average_is_for_the_city_without_holidays_and_trams(city):
+    result = city.execute(read_sql("q1_q3.sql")["q1_1_riders_by_hour_and_day"]).df()
+    subway = result[result["mode"] == "Subway"].iloc[0]
+    assert subway.days == 2 and subway.riders_per_hour == 30  # (10 + 30 + 20) / 2, not 20 per row
+
+
+def test_places_carrying_exactly_half_are_not_counted_twice(city):
+    result = city.execute(read_sql("q1_q3.sql")["q3_3_places_carrying_half"]).df().set_index("kind")
+    assert result.places_for_half.to_dict() == {"Bus routes": 1, "Stations": 1}
+
+
+def test_every_export_view_has_a_key_to_check():
+    assert set(read_sql("export_views.sql")) == set(VIEW_KEYS)

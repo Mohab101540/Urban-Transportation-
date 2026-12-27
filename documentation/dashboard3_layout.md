@@ -79,7 +79,7 @@ All four describe the whole city and do not change with the filters. Each must e
 
 ## 4. Data for Tableau
 
-I will write these views in `sql/export_views.sql` and export them to CSV. All are small.
+These views are in `sql/export_views.sql`. Run `python\run_q1_q3.py` to save them as CSV files in `data/processed/tableau/`. All are small.
 
 | View | One row is | Columns | Rows |
 |---|---|---|---|
