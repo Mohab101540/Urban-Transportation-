@@ -6,9 +6,11 @@ Owners: Vincent and Youssef. It answers Q6, Q7 and Q8. Written for **Tableau Pub
 
 ![What the dashboard should look like](dashboard3_preview.png)
 
-This preview was drawn with Python from the same files, at the same positions. The steps have not been tried in Tableau yet.
+This preview was drawn with Python from the same files, at the same positions. These steps have not been tried in Tableau yet, but what we learned while building dashboard 1 is already included.
 
 **Build dashboard 1 first.** Its [guide](dashboard1_steps.md) explains the basic clicks once. This file replaces the earlier layout proposal.
+
+**Never press Ctrl + S.** In Tableau Public it publishes the workbook on the internet. Use **File > Save**.
 
 ## Who builds what
 
@@ -173,10 +175,10 @@ Build them like the KPI sheets of dashboard 1 (its step 5), without a Mode filte
 
 | Tab name | Source | Field on Text | Format | Must show | Text under it |
 |---|---|---|---|---|---|
-| `KPI busy slow` | Busy routes | Busy and slow routes | Number, 0 decimals | 102 | of 346 bus routes are busy and slow |
-| `KPI fullest` | Express load | Fullest hour, as **Maximum** | Percentage, 0 decimals | 82.39%, so 82% | of seats taken at most (SIM8 S, 13:00) |
-| `KPI average load` | Express load | Seats taken | Percentage, 0 decimals | 36.33%, so 36% | of express bus seats taken on average |
-| `KPI evening` | Places | Evening share | Percentage, 0 decimals | 45.04%, so 45% | of station riders are at Evening stations |
+| `KPI busy slow` | Busy routes | Busy and slow routes | Number, 0 decimals | 102 | of 346 routes are busy and slow |
+| `KPI fullest` | Express load | Fullest hour, as **Maximum** | Percentage, 0 decimals | 82.39%, so 82% | of seats at most (SIM8 S, 13:00) |
+| `KPI average load` | Express load | Seats taken | Percentage, 0 decimals | 36.33%, so 36% | of express seats taken on average |
+| `KPI evening` | Places | Evening share | Percentage, 0 decimals | 45.04%, so 45% | of station riders: Evening group |
 
 ## Step 5. Busy and slow routes (Q6, Youssef)
 
@@ -184,7 +186,7 @@ Build them like the KPI sheets of dashboard 1 (its step 5), without a Mode filte
 2. Drag **Route riders** to **Columns** and **Route speed** to **Rows**. Right-click each pill and choose **Measure > Average**.
 3. Drag **Route Id** to **Detail**. Set the mark type to **Circle**.
 4. Drag **Show row** to **Filters** and tick **True**. The bottom left must show **226 marks**.
-5. Drag **Quadrant** to **Color**. Busy and slow `#257de0`, the other three `#cfd5dd`. Add a white border.
+5. Drag **Quadrant** to **Color**. Busy and slow `#257de0`, the other three `#cfd5dd`. If you add a white border, check on the dashboard that small dots do not disappear.
 6. Drag **Median riders** and **Median speed** to **Detail**, both as **Average**.
 7. Right-click the horizontal axis and choose **Add Reference Line**. **Line**, **Entire Table**, value **AVG(Median riders)**, label **None**, dotted grey line. Do the same on the vertical axis with **AVG(Median speed)**. Do not choose Tableau's own "Median", because it would move with the borough.
 8. Double-click the vertical axis, untick **Include zero**, and set the title to `Bus speed (mph)`. The title of the horizontal axis is `Riders per day, Monday to Friday`.
@@ -203,14 +205,14 @@ Build them like the KPI sheets of dashboard 1 (its step 5), without a Mode filte
 ## Step 6. The fullest and emptiest buses (Q7, Youssef)
 
 1. New worksheet, name `Seats by hour`, source `Express load`.
-2. Convert **Hour** to a **Dimension** and to **Discrete**, as in step 6 of dashboard 1. Drag it to **Columns**, and **Route direction** to **Rows**.
+2. Convert **Hour** to a **Dimension**, as in step 6 of dashboard 1. Drag it to **Columns**, and **Route direction** to **Rows**.
 3. Drag **Show row** to **Filters**, tick **True**, and choose **Add to Context**. On this sheet the context is needed, so that the top 15 is chosen after the filters.
 4. Drag **Route direction** to **Filters**, tab **Top**, **By field**: Top **15** by **Order**. If the list does not offer this field, choose **By formula** and type `[Order]`.
 5. Sort **Route direction** by **Field**, **Descending**, field **Order**.
 6. Mark type **Square**. Drag **Seats taken** to **Color** and **Seats label** to **Label**.
 7. **Color > Edit Colors**: **Custom Sequential**, `#257de0`. Click **Advanced**, tick **Start** and type `0`, tick **End** and type `1`.
-8. Format the label as **Number (Custom)** with 0 decimals, size 7, colour `#1f2933`. The squares are too narrow for a `%` sign, so the second line of the title says percent. Format **Seats taken** as **Percentage** with 0 decimals for the tooltip.
-9. Make the squares touch with **Size**. **Entire View**. Hide both field labels, and set the font of the names to 8.
+8. Format the label as **Number (Custom)** with 0 decimals, size 7, colour `#1f2933`. The squares are too narrow for a `%` sign, so the second line of the title says percent. If the dashboard shows `##`, remove the label and keep the colour legend, as on the heatmaps of dashboard 1. Format **Seats taken** as **Percentage** with 0 decimals for the tooltip.
+9. **Entire View**. Hide both field labels, and set the font of the names to 8.
 10. Drag **Home borough** and **Trips Measured** to **Tooltip**:
 
     ```text
@@ -257,7 +259,7 @@ This sheet has no `Show row`. It always shows the whole city.
 1. New worksheet, name `Group map`, source `Places`.
 2. Build it like the station map of dashboard 1 (its step 10): **Longitude** and **Latitude** as **AVG**, mark type **Circle**, light background.
 3. Drag **Show row** to **Filters** and tick **True**. Drag **Place Id** to **Detail**. You must see **426 marks**.
-4. Drag **Cluster** to **Color**, with the colours from step 7, opacity 75% and a white border. Drag **Weekday Riders Per Day** to **Size**.
+4. Drag **Cluster** to **Color**, with the colours from step 7, opacity 75% and no border. On dashboard 1, a white border hid the small circles. Drag **Weekday Riders Per Day** to **Size**.
 5. Drag **Name** and **Borough** to **Tooltip**:
 
     ```text
@@ -292,8 +294,8 @@ On dashboard 1 orange means subway. Here it means the group Morning, and the sec
 | `Group map` | 600 | 495 | 580 | 365 |
 | Text: note | 20 | 862 | 1160 | 34 |
 
-3. **Title:** `DEMAND AND CAPACITY: which routes are busy, slow or full?` (size 15, bold). Second line: `New York City buses and subway, 2023` (size 10, grey). If it does not fit, use size 14.
-4. **Parameters:** show all three as **Compact List**, with the titles `Borough`, `Type (top left chart)` and `List (top right chart)`.
+3. **Title:** `DEMAND AND CAPACITY: which routes are busy, slow or full?` (size 13, bold, as on dashboard 1). Second line: `New York City buses and subway, 2023` (size 10, grey). If it does not fit, use size 12.
+4. **Parameters:** show all three and give them the titles `Borough`, `Type (top left chart)` and `List (top right chart)`.
 5. Delete the legends.
 6. **Note** (size 8, grey):
 
@@ -335,7 +337,7 @@ Then test the filters. These values were calculated from the same files with Pan
 
 ## Step 11. Save, screenshot and push
 
-Set the filters back to All, Local and Fullest. Press **Ctrl + S**, save a screenshot as `tableau\dashboard3.png`, and close Tableau. Then run one after another:
+Set the filters back to All, Local and Fullest. Use **File > Save**, save a screenshot as `tableau\dashboard3.png`, and close Tableau. Then run one after another:
 
 ```powershell
 git pull

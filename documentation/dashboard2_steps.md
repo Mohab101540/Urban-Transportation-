@@ -6,9 +6,11 @@ Owner: Vincent. It answers Q4 and Q5, and shows Youssef's result for Q9. Written
 
 ![What the dashboard should look like](dashboard2_preview.png)
 
-This preview was drawn with Python from the same files, at the same positions. The steps have not been tried in Tableau yet.
+This preview was drawn with Python from the same files, at the same positions. These steps have not been tried in Tableau yet, but what we learned while building dashboard 1 is already included.
 
 **Build dashboard 1 first.** Its [guide](dashboard1_steps.md) explains the basic clicks once, such as Duplicate, Entire View and Hide Title. Here we only name them.
+
+**Never press Ctrl + S.** In Tableau Public it publishes the workbook on the internet. Use **File > Save**.
 
 ## Why it is built this way
 
@@ -181,10 +183,10 @@ Build them like the KPI sheets of dashboard 1 (its step 5), but skip the **Mode*
 
 | Tab name | Source | Field on Text | Format | Must show | Text under it |
 |---|---|---|---|---|---|
-| `KPI speed lost` | Segments | Percent of speed lost | Percentage, 0 decimals | 25.24%, so 25% | slower at peak than in the late evening |
+| `KPI speed lost` | Segments | Percent of speed lost | Percentage, 0 decimals | 25.24%, so 25% | slower at peak than late evening |
 | `KPI hours lost` | Segments | Bus-hours lost | Millions (M), 2 decimals | 1,086,795, so 1.09M | bus-hours lost at peak in 2023 |
-| `KPI segments` | Segments | Segments losing 20% | Percentage, 0 decimals | 68.54%, so 69% | of segments lose at least 20% of speed |
-| `KPI slowest` | Speed | Manhattan afternoon speed | Number (Custom), 1 decimal, suffix ` mph` | 5.33, so 5.3 mph | in Manhattan, the slowest, in the PM peak |
+| `KPI segments` | Segments | Segments losing 20% | Percentage, 0 decimals | 68.54%, so 69% | of segments lose 20% speed or more |
+| `KPI slowest` | Speed | Manhattan afternoon speed | Number (Custom), 1 decimal, suffix ` mph` | 5.33, so 5.3 mph | Manhattan, PM peak: the slowest |
 
 ## Step 5. The speed table (Q4)
 
@@ -195,7 +197,7 @@ Build them like the KPI sheets of dashboard 1 (its step 5), but skip the **Mode*
 5. Sort **Borough**: by **Field**, **Ascending**, field **Bus speed (mph)**. Manhattan is first.
 6. **Color > Edit Colors**: **Custom Sequential**, `#257de0`, and tick **Reversed**. The slowest squares must be the darkest.
 7. Right-click **Bus speed (mph)** in the Data pane and set the default number format to 1 decimal.
-8. Click **Label** and set the size to 10 and the colour to `#1f2933`. Make the squares touch with **Size**. **Entire View**.
+8. Click **Label** and set the size to 10 and the colour to `#1f2933`. **Entire View**.
 9. Hide both field labels (`Period` and `Borough`).
 10. Tooltip, after dragging **Segment Trips** to **Tooltip**:
 
@@ -329,8 +331,8 @@ This chart shows Youssef's result, from section 16.2.6 of the report. For each s
 | `Traffic and speed` | 850 | 495 | 330 | 365 |
 | Text: note | 20 | 862 | 1160 | 34 |
 
-3. **Title:** `CONGESTION: where and when do buses lose time?` (size 15, bold). Second line: `New York City buses, Monday to Friday, 2023` (size 10, grey).
-4. **Parameters:** show all three as **Compact List**, with the titles `Borough`, `Bus route type` and `Peak (list and map)`.
+3. **Title:** `CONGESTION: where and when do buses lose time?` (size 13, bold, as on dashboard 1). Second line: `New York City buses, Monday to Friday, 2023` (size 10, grey).
+4. **Parameters:** show all three and give them the titles `Borough`, `Bus route type` and `Peak (list and map)`.
 5. Delete the legends. The titles explain the colours.
 6. **Note** (size 8, grey):
 
@@ -373,7 +375,7 @@ Then test the filters. These values were calculated from the same files with Pan
 
 ## Step 12. Save, screenshot and push
 
-Set the filters back to All, All and Both. Press **Ctrl + S**, save a screenshot as `tableau\dashboard2.png`, and close Tableau. Then run one after another:
+Set the filters back to All, All and Both. Use **File > Save**, save a screenshot as `tableau\dashboard2.png`, and close Tableau. Then run one after another:
 
 ```powershell
 git pull
