@@ -155,7 +155,7 @@ Speeds and percentages are never averaged. Each formula adds distance and time f
 
 ## Step 4. The four numbers (KPIs)
 
-Build them like the KPI sheets of dashboard 1 (its step 5), without `Show row`. All use the colour `#257de0`.
+Build them like the KPI sheets of dashboard 1 (its step 5), but skip the **Mode** filter, because these files hold only buses. Do not add `Show row`. All use the colour `#257de0`.
 
 | Tab name | Source | Field on Text | Format | Must show | Text under it |
 |---|---|---|---|---|---|
@@ -238,7 +238,7 @@ This chart always shows both peaks, so `Choose peak` does not change it.
 3. Drag **Segment Id** to **Detail**. The bottom left of the window must show **2,991 marks**.
 4. Drag **Show row** and **Has chosen peak** to **Filters** and tick **True** for both.
 5. Drag **Loss group** to **Color**: "30% or more" `#257de0`, "Less than 30%" `#cfd5dd`.
-6. In the colour legend, drag **30% or more** to the top, so that the blue lines are drawn over the grey ones.
+6. In the colour legend, drag **30% or more** to the top, so that the blue lines are drawn over the grey ones. If grey covers blue, reverse the order.
 7. Click **Size** and make the lines thin.
 8. Menu **Map > Background Maps > Light**.
 9. Drag **Segment label**, **Borough** and **Chosen percent lost** to **Tooltip**, and write:
@@ -249,7 +249,7 @@ This chart always shows both peaks, so `Choose peak` does not change it.
     ```
 
 10. Title: `Which segments lose 30% of their speed or more?` Second line: `Straight lines between stops, not the real path. Blue = 30% or more lost, grey = less`.
-11. **Check:** click **30% or more** in the legend. The bottom left must show **809** marks.
+11. **Check:** right-click **30% or more** in the legend and choose **Keep Only**. The bottom left must show **809 marks**. Then press **Ctrl + Z**.
 
 ## Step 9. Put the dashboard together
 
@@ -332,7 +332,7 @@ git push
 
 Q9 asks whether vehicle counts and bus speed move together through the day at the sampled streets. The dashboard is complete without it, so nothing waits.
 
-1. Change the width of `Loss map` from 670 to **330**.
+1. Change the width of `Loss map` from 670 to **330**. Shorten its title to `Where is 30% or more lost?` and its second line to `Blue = 30% or more of speed lost at peak`.
 2. Put the Q9 chart at x **850**, y **495**, w **330**, h **365**.
 3. Take a new screenshot.
 

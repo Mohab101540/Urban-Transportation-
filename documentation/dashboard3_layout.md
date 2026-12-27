@@ -109,7 +109,7 @@ A `.twbx` file cannot be merged by Git, so only one of us edits it at a time. Sa
 
 ## 6. Questions for Youssef
 
-1. **Groups in the database:** can you load `outputs/eda/q8_bus_clusters.csv` and `q8_station_clusters.csv` as two tables, `bus_clusters` and `station_clusters`? Then every KPI can be checked in SQL.
+1. **Groups in the database:** settled. Youssef added `bus_clusters` and `station_clusters` to the database.
 2. **Six routes with borough "Other"** (`SIM1C`, `SIM33C`, `SIM3C`, `SIM4C`, `SIM4X`, `SIM8X`): I suggest that B uses Staten Island, as the capacity data does, with a note in the tooltip. Do you agree?
 3. **Minimum of 30 trips** in B: is this your choice too, or does Q7 need another limit?
 4. **"Close to full":** which load should count? Only 5 of 158 route directions reach 70% in their fullest weekday hour, and 1 reaches 80%.
