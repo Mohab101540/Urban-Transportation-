@@ -8,7 +8,7 @@ Owner: Vincent. It answers Q1, Q2 and Q3. Written for **Tableau Public 2026.3**.
 
 This preview was drawn with Python from the same files, at the same positions. Tableau's fonts and map background will look a little different, but the numbers must be the same.
 
-These steps have not been tried in Tableau yet. If a menu name is different on your screen, write it down and correct it here.
+These steps have not been tried in Tableau yet. Do steps 1 to 5 first. If something looks different on your screen, solve that before you build the rest, and correct it here.
 
 ## Why it is built this way
 
@@ -47,6 +47,14 @@ Tableau normally shows `day_type` as **Day Type**, and `riders_2023` as **Riders
 Click **Sheet 1** at the bottom. In the **Data** pane on the left, you can switch between the four sources.
 
 **Check:** drag **Riders** from `Daily` to **Text**. You must see **1,542,617,987**. Then remove it.
+
+**Save now, before you build anything:**
+
+1. Menu **File > Save As**. If Tableau asks to create an extract, accept.
+2. Go to the project folder and make a folder named `tableau`. File name: `transportation_dashboard`. Type: **Tableau Packaged Workbook (.twbx)**, which includes the data.
+3. Press **Ctrl + S** after every sheet from here on.
+
+If Tableau does not offer to save on your computer, stop and ask. Do **not** publish to Tableau Public as a way around it, because that puts the dashboard on the internet.
 
 ## Step 3. Create three parameters
 
@@ -180,6 +188,9 @@ Right-click the tab, choose **Duplicate**, and change what the table says. To ch
 6. Sort the days: right-click **Day Of Week** on Rows, choose **Sort**. Sort by **Field**, order **Ascending**, field **Day Number**, aggregation **Minimum**.
 7. Click **Color > Edit Colors**. Palette **Custom Sequential**, click the coloured square, type `#257de0`.
 8. Click **Size** and drag it to the right until the squares touch. Set the toolbar to **Entire View**.
+   - Right-click the words `Hour` and `Day Of Week` beside the headers and hide these field labels.
+   - Right-click an hour, choose **Format**, and set the font size to 8. Do the same for a day. The rows are low, so larger names may disappear.
+   - Tableau writes the hours above the chart. That is fine.
 9. In the Data pane, right-click **Riders per hour**, choose **Default Properties > Number Format > Number (Custom)** with 0 decimals.
 10. Click **Tooltip** and write:
 
@@ -190,9 +201,10 @@ Right-click the tab, choose **Duplicate**, and change what the table says. To ch
 
     Insert the fields with the **Insert** button, so that Tableau writes the names itself.
 11. Double-click the title: `When do buses get busy?  Riders per hour, darker is busier` (size 10, bold).
-12. **Check:** Wednesday 7:00 must show **129,175**, the darkest square.
-13. Duplicate the tab and name it `Heatmap subway`. Change the Mode filter to **Subway**, the colour to `#f47230`, and the title to `When do subway stations get busy?  Riders per hour, darker is busier`.
-14. **Check:** Tuesday 17:00 must show **389,150**.
+12. Label only the busiest square, so that a screenshot shows the scale. Drag **Riders per hour** to **Label**. Click **Label**, choose **Min/Max**, untick **Label minimum value**, tick **Allow labels to overlap other marks**, and set the size to 7. Format this pill as **Number (Custom)**, 0 decimals, **Thousands (K)**. It shows 129K.
+13. **Check:** Wednesday 7:00 must show **129,175**, the darkest square.
+14. Duplicate the tab and name it `Heatmap subway`. Change the Mode filter to **Subway**, the colour to `#f47230`, and the title to `When do subway stations get busy?  Riders per hour, darker is busier`.
+15. **Check:** Tuesday 17:00 must show **389,150**.
 
 ## Step 7. The yearly trend (Q2)
 
@@ -275,8 +287,10 @@ Right-click the tab, choose **Duplicate**, and change what the table says. To ch
 
     ```text
     <Station label>, <Borough>
-    Riders in 2023: <SUM(Riders 2023)>
+    Riders in 2023: <SUM(Riders 2023)> (<Data status>)
     ```
+
+    The grey stations have no number, and `No data` explains why.
 
 10. Title: `Where are the busy stations?` Second line: `Circle size = riders in 2023. Grey = no data`.
 11. **Check:** the largest circles are in the middle of Manhattan, and 19 small grey points are on Staten Island.
@@ -308,7 +322,7 @@ Right-click the tab, choose **Duplicate**, and change what the table says. To ch
 
 5. **Title:** drag a **Text** object and type `MOBILITY OVERVIEW: when and where does New York travel?` (size 15, bold). Second line: `New York City buses and subway, 2023` (size 10, grey).
 6. **Parameters:** click the `Trend` sheet, open the small arrow at its corner, and choose **Parameters > Choose borough**. Repeat for the other two. On each control, open the arrow and choose **Compact List**. Choose **Edit Title** and write `Borough`, `Bus route type` and `Day type (trend only)`.
-7. **Legends:** Tableau adds colour and size legends. Delete each one with its **x**. The titles and labels already explain the colours.
+7. **Legends:** Tableau adds colour and size legends. Delete each one with its **x**. The titles, the labels and the 129K and 389K on the heatmaps already explain the colours.
 8. **Note:** drag a **Text** object and type (size 8, grey):
 
    ```text
@@ -319,7 +333,17 @@ Right-click the tab, choose **Duplicate**, and change what the table says. To ch
 
 ## Step 12. Test it
 
-Set the filters as below and compare. All values were calculated from the same files with Pandas.
+First compare with the SQL results in `outputs/sql/`. Set all filters to All and Weekday.
+
+| Object | SQL result | Must be |
+|---|---|---|
+| The four numbers | `q1_3_riders_by_day_type.csv` | 1,277,606 and 3,616,778 riders, 53.7% and 57.9% |
+| Heatmaps | `q1_1_riders_by_hour_and_day.csv` | Wednesday 7:00, 129,175.2. Tuesday 17:00, 389,150.3 |
+| Trend | `q2_1_riders_by_month.csv` | The column `weekday_index` |
+| Routes | `q3_1_busiest_routes.csv` | The first ten rows |
+| Stations | `q3_2_busiest_stations.csv` | The first ten rows |
+
+Then test the filters. The filtered values were calculated from the same files with Pandas.
 
 | What to look at | Borough All, type All | Borough Brooklyn, type Local |
 |---|---|---|
@@ -338,14 +362,32 @@ Then set the day type to **Weekend**, with the other two on All. In the trend, B
 - With **Staten Island**, only two stations have bars. The other 19 have no data.
 - Some choices have no routes, such as Manhattan with Express.
 
-## Step 13. Save and take a screenshot
+## Step 13. Take a screenshot and push
 
-1. Menu **File > Save As**. If Tableau asks to create an extract, accept.
-2. Go to the project folder and make a folder named `tableau`. File name: `transportation_dashboard`. Type: **Tableau Packaged Workbook (.twbx)**, which includes the data.
-3. Do **not** publish to Tableau Public yet. Publishing puts the dashboard on the internet, so decide that together.
-4. Set all filters back to All and Weekday. Press **Windows + Shift + S** and save the picture as `tableau\dashboard1.png`.
+1. Set all filters back to All and Weekday, and press **Ctrl + S**.
+2. Press **Windows + Shift + S** and save the picture as `tableau\dashboard1.png`.
+3. Close Tableau. Then run these commands one after another:
+
+   ```powershell
+   git pull
+   ```
+   ```powershell
+   git add tableau/transportation_dashboard.twbx tableau/dashboard1.png
+   ```
+   ```powershell
+   git commit -m "Build dashboard 1"
+   ```
+   ```powershell
+   git push
+   ```
+
+Do **not** publish to Tableau Public yet. Decide that together.
 
 The file cannot be merged by Git, so only one of us edits it at a time. Tableau does not open a workbook in an older version, so Youssef also needs 2026.3 or newer.
+
+## If the data changes later
+
+The `.twbx` holds copies of the four files, so running the script again does not change the dashboard. After the MySQL database is loaded, open each data source, choose **Edit Connection**, and select the new file in `data\processed\tableau\`. Then repeat step 12.
 
 ## If something is wrong
 

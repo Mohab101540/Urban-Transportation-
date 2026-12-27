@@ -61,7 +61,7 @@ It reads from top left: busy against slow (A), then how full (B), then when and 
 
 **Filters**
 - Borough works on A, B and D. C always shows the whole city, because the groups were made for the whole city.
-- Route type works on A only. B holds express routes only.
+- Route type works on A only. B holds express routes only. Filters are parameters, as in [dashboard 1](dashboard1_steps.md), and a parameter is shared by the whole workbook. A therefore needs its own one, such as `Route type for chart A`, without "All" and starting at Local. Borough can reuse `Choose borough`.
 - Clicking a dot in A should **highlight** the route in B and not filter it. Only 79 routes have load data, so a filter would usually empty the heatmap.
 
 **Colours**, the same as in our report charts: Local `#257de0`, SBS `#f47230`, Express `#00b894`. Groups: Morning `#f47230`, Two-peak `#8a8a8a`, Evening `#257de0`, All-day `#257de0`, Peak-only `#00b894`. Heatmap: one blue, light to dark.

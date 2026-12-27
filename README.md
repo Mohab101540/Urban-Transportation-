@@ -14,7 +14,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 | 2. Data acquisition and exploration | Done |
 | 3. Python data engineering | Cleaning done for all six sources |
 | 4. SQL database and analysis | Queries for Q1 to Q5 and the export views written, database to do |
-| 5. Tableau dashboards | Not started |
+| 5. Tableau dashboards | Plans for dashboards 1 and 3 written, nothing built yet |
 | 6. Integration and validation | Not started |
 | 7. Report and presentation | Bus, subway and clustering parts and all cleaning parts drafted, other parts to do |
 | 8. Final audit | Not started |
