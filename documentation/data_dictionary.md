@@ -75,7 +75,7 @@ These live in `python/common.py`. Import them, do not copy them.
 
 `direction` is N, S, E or W, as in `bus_segments`. `site_id` is text, such as `41425-N`. `series` is 1, or 2 for the second recorder at a paired site.
 
-**For daily patterns use `is_complete_day AND NOT is_all_zero_day AND NOT is_paired_series`.** Never add sites `50963-W` and `196368-E` together: they hold the same recordings.
+**For daily patterns use `is_complete_day AND NOT is_all_zero_day AND NOT is_paired_series`.** Also leave out the days in `uncertain_clock_days` in `outputs/cleaning/capacity_traffic_results.json`. Never add sites `50963-W` and `196368-E` together: they hold the same recordings.
 
 `express_load.day_type` holds the publisher's own values, `Weekday` and `Weekend`. It has no `Holiday`.
 

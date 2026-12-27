@@ -12,11 +12,11 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 |---|---|
 | 1. Discovery and planning | Approved by Mohab |
 | 2. Data acquisition and exploration | Done |
-| 3. Python data engineering | Bus and subway parts done, other parts to do |
+| 3. Python data engineering | Cleaning done for all six sources |
 | 4. SQL database and analysis | Not started |
 | 5. Tableau dashboards | Not started |
 | 6. Integration and validation | Not started |
-| 7. Report and presentation | Bus parts and subway cleaning parts drafted, other parts to do |
+| 7. Report and presentation | Bus parts and all cleaning parts drafted, other parts to do |
 | 8. Final audit | Not started |
 
 ## Documents

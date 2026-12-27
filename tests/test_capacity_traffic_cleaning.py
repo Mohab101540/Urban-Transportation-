@@ -8,7 +8,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 
 from clean_capacity_traffic import (copied_between_sites, flag_days, link_stops,  # noqa: E402
-                                    number_series, split_series, to_degrees, weighted_load)
+                                    number_series, split_series, to_degrees, uncertain_clock,
+                                    weighted_load)
 
 
 def times(start, periods):
@@ -79,6 +80,14 @@ def test_a_dead_counter_is_flagged_but_a_quiet_night_is_not():
     complete, all_zero = flag_days(counts)
     assert complete.all()  # a dead counter still looks complete, so it needs its own flag
     assert all_zero[counts.site_id == "1-N"].all() and not all_zero[counts.site_id == "2-N"].any()
+
+
+def test_clock_is_uncertain_only_until_the_recording_ends():
+    dates = [20230311, 20230312, 20230313, 20230401]
+    days = pd.DataFrame({"site_id": "1-N", "series": 1, "date_key": dates})
+    other = pd.DataFrame({"site_id": "2-N", "series": 1, "date_key": [20230313]})
+    found = uncertain_clock(pd.concat([days, other], ignore_index=True))
+    assert found.tolist() == [False, True, True, False, False]
 
 
 def test_state_plane_feet_become_degrees_in_new_york():

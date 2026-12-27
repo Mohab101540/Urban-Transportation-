@@ -6,10 +6,11 @@ express_load,Fewer than 3 measured trips,flagged,18956,Little evidence behind th
 express_load,Load of 100%,noted only,12,"All rest on 1 to 2 trips, so all are in the row above"
 "traffic_counts, count_sites","Directions NB, SB, EB, WB","written N, S, E, W",85106,Matches bus_segments
 traffic_counts,Two recorders at one site,"split into series 1 and 2, flagged",10143,"4,767 times have two different volumes, so they are not duplicates"
-traffic_counts,Same recording published at two sites,"kept, noted only",2278,Included in the row above. Adding the two sites would count vehicles twice
+traffic_counts,Extra copies of a recording published at two sites,"kept, noted only",2278,Included in the row above. Adding the two sites would count vehicles twice
 traffic_counts,Day without all 96 intervals,flagged,2834,A part of a day would bias the daily pattern
 traffic_counts,Day with no vehicle at all,flagged,1374,All at one site: a dead counter or a closed street
 traffic_counts,02:00 on 12 March,"kept, noted only",16,Real vehicles. The recorders probably did not change their clocks
+traffic_counts,"Days after a clock change, same recording","kept, leave out of Q9",2112,The recorder's clock may be an hour off
 traffic_counts,Complete day over 3x from the site's median day,noted only,0,Checked for unusual days
 count_sites,New York State Plane feet (EPSG:2263),converted to latitude and longitude,150,Needed for maps and distances
 site_stop_links,Site without a bus stop within 250 m,"kept, no link",74,Cannot be compared with bus speeds

@@ -25,10 +25,11 @@ Two more tables come from the traffic data: `count_sites` (150 sites) and `site_
 | Borough in the capacity data | 49,336 | Column dropped | `bus_routes` already holds it |
 | Borough is "Other" in `bus_routes` | 7,858 | Noted, not changed | See section 3 |
 | Two recorders at one site | 10,143 | Split into two series, flagged | They are not duplicates |
-| Same recording published at two sites | 2,278 | Noted. All are in the row above | See section 4 |
+| Extra copies of a recording published at two sites | 2,278 | Noted. All are in the row above | See section 4 |
 | Days without all 96 intervals | 2,834 | Flagged | Part of a day would bias the daily pattern |
 | Days with no vehicle at all | 1,374 | Flagged | A dead counter or a closed street |
 | Counts at 02:00 on 12 March | 16 | Kept and noted | See section 5 |
+| Days after a clock change, same recording | 2,112 | Kept, left out of Q9 | See section 5 |
 | Locations in feet (EPSG:2263) | 150 sites | Converted to latitude and longitude | Needed for maps and distances |
 | Sites without a stop within 250 m | 74 sites | Kept, no link | Cannot be compared with bus speeds |
 
@@ -73,7 +74,7 @@ Series 1 is the busier recorder, so the numbering is the same on every computer.
 
 ### The two Sutter Avenue sites hold the same recordings
 
-Inside one site, the two series never have the same volume. But **between** `50963-W` and `196368-E`, series 1 is identical at all 1,139 shared times, and so is series 2. The same two recordings were published under both segments.
+Inside one site, the two series never have the same volume. But **between** `50963-W` and `196368-E`, series 1 is identical at all 1,139 shared times, and so is series 2. The same two recordings were published under both segments. This match also supports our method. The two sites were separated independently, and both gave the same two recordings.
 
 One recorder for each direction would explain it, but the source does not say. Never add these two sites together: it would count the same vehicles twice.
 
@@ -89,10 +90,11 @@ One recorder for each direction would explain it, but the source does not say. N
 The second column is higher because two recorders on one day count as two. We judge each recorder by itself.
 
 - **A dead counter looks complete.** Site `115413-N` has 15 days with zero vehicles, and 14 of them have all 96 intervals. We added `is_all_zero_day`, because `is_complete_day` alone would let them into Q9.
-- **02:00 on 12 March did not exist**, but four sites have counts for it. The bus tables drop this hour. Here the vehicles are real, so we keep the 16 rows. The recorders probably did not change their clocks, so their times may be an hour off for the rest of that Sunday.
+- **02:00 on 12 March did not exist**, but four sites have counts for it. The bus tables drop this hour. Here the vehicles are real, so we keep the 16 rows. The recorders probably did not change their clocks.
+- **Their later times may be an hour off**, until the recorder was taken away. The four sites counted on 5 November look the same: they have 96 intervals on a day that lasted 25 hours. We compared the daily pattern before and after, but there are too few days to be sure. We therefore leave 22 days at 8 sites out of Q9, from each clock change to the end of the recording.
 - **Unusual days:** no complete day is more than 3 times above or below its site's median day.
 
-**Ready for Q9:** 758 complete days at 138 sites, before asking whether a bus stop is near.
+**Ready for Q9:** 736 complete days at 135 sites, before asking whether a bus stop is near.
 
 ## 6. Locations and bus stops
 

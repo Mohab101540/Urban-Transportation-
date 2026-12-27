@@ -39,7 +39,7 @@ site, stop = np.nonzero(metres <= LINK_METRES)
 
 ### 12.2.4 Testing
 
-Ten automatic tests use small examples with known answers. In this one, a counter that never sees a vehicle still has a complete day, which is why it needs its own flag:
+Eleven automatic tests use small examples with known answers. In this one, a counter that never sees a vehicle still has a complete day, which is why it needs its own flag:
 
 ```python
 complete, all_zero = flag_days(counts)

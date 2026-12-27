@@ -23,6 +23,7 @@ INTERVALS_PER_DAY = 96  # 24 hours of 15-minute counts
 MAX_STEP = pd.Timedelta("1h")  # a recorder that skips a few intervals is still the same recorder
 LINK_METRES = 250
 METRES_PER_FOOT = 1200 / 3937  # EPSG:2263 uses US survey feet
+CLOCK_CHANGES = [20230312, 20231105]
 OUTLIER_RATIO = 3       # days 3x above or below the site's own median day
 DIRECTIONS = {"NB": "N", "SB": "S", "EB": "E", "WB": "W"}  # as in bus_segments
 KEY = ["site_id", "time"]
@@ -88,6 +89,22 @@ def flag_days(counts):
     """A complete day has every interval. An all-zero day has rows but never a vehicle."""
     volume = counts.groupby(DAY).volume
     return volume.transform("size") == INTERVALS_PER_DAY, volume.transform("max") == 0
+
+
+def uncertain_clock(days):
+    """Days from a clock change until that recording ended.
+
+    Every site counted on a change day has exactly 96 intervals, as if its clock never moved.
+    Its later times may then be an hour off, until the recorder was taken away.
+    """
+    date = pd.to_datetime(days.date_key.astype(str))
+    recording = days.assign(date=date).sort_values(["site_id", "series", "date"]).groupby(
+        ["site_id", "series"]).date.diff().ne(pd.Timedelta("1D")).cumsum()
+    found = pd.Series(False, index=days.index)
+    for change in CLOCK_CHANGES:
+        affected = recording[days.date_key == change]
+        found |= recording.isin(affected) & (days.date_key >= change)
+    return found
 
 
 def to_feet(longitude, latitude):
@@ -188,8 +205,8 @@ def clean_traffic(log, stops):
     log.change("traffic_counts", "Two recorders at one site", "split into series 1 and 2, flagged",
                counts.is_paired_series.sum(),
                f"{repeated_times:,} times have two different volumes, so they are not duplicates")
-    log.change("traffic_counts", "Same recording published at two sites", "kept, noted only",
-               sum(c["identical_times"] for c in copies),
+    log.change("traffic_counts", "Extra copies of a recording published at two sites",
+               "kept, noted only", sum(c["identical_times"] for c in copies),
                "Included in the row above. Adding the two sites would count vehicles twice")
     log.change("traffic_counts", f"Day without all {INTERVALS_PER_DAY} intervals", "flagged",
                (~counts.is_complete_day).sum(), "A part of a day would bias the daily pattern")
@@ -202,11 +219,17 @@ def clean_traffic(log, stops):
     days = counts.groupby(DAY).agg(
         volume=("volume", "sum"), paired=("is_paired_series", "first"),
         complete=("is_complete_day", "first"), zero=("is_all_zero_day", "first")).reset_index()
+    days["clock"] = uncertain_clock(days)
+    log.change("traffic_counts", "Days after a clock change, same recording",
+               "kept, leave out of Q9", counts.merge(days[days.clock], on=DAY).shape[0],
+               "The recorder's clock may be an hour off")
     usable = days[days.complete & ~days.zero]
     ratio = usable.volume / usable.groupby(["site_id", "series"]).volume.transform("median")
     log.change("traffic_counts", f"Complete day over {OUTLIER_RATIO}x from the site's median day",
                "noted only", ((ratio > OUTLIER_RATIO) | (ratio < 1 / OUTLIER_RATIO)).sum(),
                "Checked for unusual days")
+
+    ready = days.complete & ~days.zero & ~days.paired & ~days.clock
 
     place = ["segment_id_dot", "direction", "street", "from_street", "to_street", "borough"]
     sites = counts[["site_id"] + place + ["wktgeom"]].drop_duplicates()
@@ -260,9 +283,9 @@ def clean_traffic(log, stops):
         "all_zero_series_days": int(days.zero.sum()),
         "all_zero_days_that_look_complete": int((days.zero & days.complete).sum()),
         "all_zero_sites": sorted(days.site_id[days.zero].unique()),
-        "days_ready_for_q9": int((days.complete & ~days.zero & ~days.paired).sum()),
-        "sites_ready_for_q9": int(days.site_id[
-            days.complete & ~days.zero & ~days.paired].nunique()),
+        "days_ready_for_q9": int(ready.sum()),
+        "sites_ready_for_q9": int(days.site_id[ready].nunique()),
+        "uncertain_clock_days": days[days.clock].groupby("site_id").date_key.apply(list).to_dict(),
         "linked_sites": int((~unlinked).sum()), "linked_stops": int(links.stop_id.nunique()),
         "sites_counted_at_the_missing_hour": sorted(counts.site_id[skipped].unique()),
     }

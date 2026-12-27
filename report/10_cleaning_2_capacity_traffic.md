@@ -33,7 +33,7 @@ The file does not say which recorder a row belongs to. Its order is no help eith
 
 On 3 Avenue Bridge, one recorder averages 344 vehicles per 15 minutes and the other 86. Before separation, the two seemed to move in opposite ways (correlation -0.50). After it, they move together (0.71). The first result was only an effect of mixing the recorders.
 
-We also found that the two Sutter Avenue segments contain **the same two recordings**, identical at all 1,139 times they share. Adding these segments together would count vehicles twice.
+We also found that the two Sutter Avenue segments contain **the same two recordings**, identical at all 1,139 times they share. This supports our method, because the two sites were separated independently and gave the same result. Adding these segments together would count vehicles twice.
 
 All 10,143 rows of the four segments were kept and flagged. They are left out of question Q9, because we do not know what each recorder measured.
 
@@ -43,9 +43,11 @@ A daily pattern needs whole days. We flagged 2,834 rows from days without all 96
 
 This check alone was not enough. Site `115413-N` reports zero vehicles for 15 days, and 14 of these days are complete. We gave them a separate flag. Otherwise the analysis would have treated a dead counter as an empty street.
 
-### 10.2.6 The hour that did not exist
+### 10.2.6 Clock changes
 
 Clocks skipped 02:00 on 12 March. The bus data had only zeros for this hour, so those rows were removed. Four traffic sites have real vehicles in it, probably because the recorders did not change their clocks. We kept these 16 rows.
+
+If a clock was never changed, its later times are an hour off until the recorder was taken away. Four more sites have the same problem on 5 November, when clocks moved back. We kept these 22 days, but left them out of question Q9.
 
 ### 10.2.7 Validation
 
@@ -58,7 +60,7 @@ All 16 automatic checks passed. The main ones are:
 | Load times trips | 105,580 | 105,580 |
 | Repeated keys in either table | - | 0 |
 
-Ten further tests check the rules on small examples with known answers.
+Eleven further tests check the rules on small examples with known answers.
 
 ### 10.2.8 Remaining limitations
 

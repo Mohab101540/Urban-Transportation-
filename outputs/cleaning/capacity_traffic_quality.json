@@ -67,7 +67,7 @@
     },
     {
       "table": "traffic_counts",
-      "rule": "Same recording published at two sites",
+      "rule": "Extra copies of a recording published at two sites",
       "action": "kept, noted only",
       "rows": 2278,
       "reason": "Included in the row above. Adding the two sites would count vehicles twice"
@@ -92,6 +92,13 @@
       "action": "kept, noted only",
       "rows": 16,
       "reason": "Real vehicles. The recorders probably did not change their clocks"
+    },
+    {
+      "table": "traffic_counts",
+      "rule": "Days after a clock change, same recording",
+      "action": "kept, leave out of Q9",
+      "rows": 2112,
+      "reason": "The recorder's clock may be an hour off"
     },
     {
       "table": "traffic_counts",
