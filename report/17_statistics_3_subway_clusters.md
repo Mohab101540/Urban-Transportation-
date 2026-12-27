@@ -35,7 +35,7 @@ For buses, the time of year matters most. For the subway, the **day of the week 
 | Number that carry half of all riders | 63 of 347 | 63 of 428 |
 | Quieter half, share of riders | 12% | 16% |
 
-In a typical station-hour, the median is 122 riders, while the highest value is 20,055. An average would describe neither the large stations nor the small ones, so we compare stations by shares and medians.
+The median station-hour with riders has 122 of them, while the highest has 20,055. An average would describe neither the large stations nor the small ones, so we compare stations by shares and medians.
 
 ### 17.3.4 How good are the clusters?
 
@@ -46,7 +46,7 @@ In a typical station-hour, the median is 122 riders, while the highest value is 
 | Average silhouette | 0.59 | 0.36 |
 | Places closer to another cluster | 5 of 313 | 9 of 426 |
 
-The bus clusters are better separated. The station clusters explain more of the variation, but their borders are less sharp.
+The bus clusters are better separated on average, but not equally tight. The All-day group scores 0.66 and the Peak-only group only 0.30, and all 5 misplaced routes are in the Peak-only group. The station clusters explain more of the variation, but their borders are less sharp.
 
 ### 17.3.5 Are the clusters stable?
 
@@ -56,10 +56,19 @@ We changed the conditions and checked whether places stayed in the same cluster.
 |---|---|---|
 | Ten other random starting points, lowest agreement (1 is identical) | 0.98 | 1.00 |
 | January to June against July to December, same cluster | 99.4% | 96.5% |
-| Minimum of 100 riders and not 250, places that change | 5 | 0 |
-| Minimum of 500 riders and not 250, places that change | 3 | 3 |
 
-The clusters do not depend on chance, on one season or on the exact limit. With a minimum of 100 riders, the silhouette for buses is slightly higher for three clusters than for two. The number of clusters is therefore a little less certain when very small routes are included.
+The clusters do not depend on chance or on one half of the year. We also changed the minimum number of weekday riders:
+
+| Minimum | Bus routes kept | Peak-only routes left | Best number for buses (elbow, silhouette) | Best number for stations (elbow, silhouette) |
+|---|---|---|---|---|
+| 100 | 334 | 57 | 2, 3 | 3, 2 |
+| **250 (used)** | **313** | **57** | **2, 2** | **3, 2** |
+| 500 | 279 | 32 | 2, 2 | 3, 2 |
+| 1,000 | 241 | 8 | 3, 3 | 3, 2 |
+
+- **Stations:** the result is the same at every minimum. At most 3 stations change cluster.
+- **Buses, 100 to 500:** the two groups hold, and at most 5 routes change cluster. At 100, the silhouette is slightly higher for three clusters (0.603 against 0.599), but the third contains only two very small routes.
+- **Buses, 1,000:** the two groups **no longer appear**, and the silhouette for two clusters falls to 0.21. Peak-only routes are small, with a median of 648 riders per weekday, so only 8 of the 57 remain. A high minimum removes the very group we want to describe.
 
 ### 17.3.6 A check with data that was not used
 
@@ -73,7 +82,7 @@ K-means used weekday hours only. If the groups are real, they should also differ
 | Station, Two-peak | 60% |
 | Station, Evening | 61% |
 
-For buses, the difference is very large. For stations, only the Morning group stands out, and by less.
+For buses, the difference is very large, mainly because Peak-only routes rarely run at weekends (section 16.3.7). For stations, only the Morning group stands out, and by less. Weekend figures are riders divided by all weekend days, so closures at weekends may lower them at some stations.
 
 ### 17.3.7 Limits
 

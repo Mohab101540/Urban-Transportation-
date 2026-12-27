@@ -60,7 +60,17 @@
         "riders_left_out_pct": 0.014385906801839266,
         "best_k_by_elbow": 2,
         "best_k_by_silhouette": 3,
+        "best_silhouette": 0.6034380453128189,
+        "cluster_sizes_at_best_k": [
+          2,
+          67,
+          265
+        ],
         "silhouette_at_chosen_k": 0.5994971661474776,
+        "places_left_from_each_cluster": {
+          "All-day": 256,
+          "Peak-only": 57
+        },
         "places_that_change_cluster": 5
       },
       "250": {
@@ -69,7 +79,16 @@
         "riders_left_out_pct": 0.2832114006316888,
         "best_k_by_elbow": 2,
         "best_k_by_silhouette": 2,
+        "best_silhouette": 0.5921466879849319,
+        "cluster_sizes_at_best_k": [
+          57,
+          256
+        ],
         "silhouette_at_chosen_k": 0.5921466879849319,
+        "places_left_from_each_cluster": {
+          "All-day": 256,
+          "Peak-only": 57
+        },
         "places_that_change_cluster": 0
       },
       "500": {
@@ -78,8 +97,46 @@
         "riders_left_out_pct": 1.277928407793738,
         "best_k_by_elbow": 2,
         "best_k_by_silhouette": 2,
+        "best_silhouette": 0.5786705436569531,
+        "cluster_sizes_at_best_k": [
+          35,
+          244
+        ],
         "silhouette_at_chosen_k": 0.5786705436569531,
+        "places_left_from_each_cluster": {
+          "All-day": 247,
+          "Peak-only": 32
+        },
         "places_that_change_cluster": 3
+      },
+      "1000": {
+        "places": 241,
+        "left_out": 106,
+        "riders_left_out_pct": 3.5285383793581038,
+        "best_k_by_elbow": 3,
+        "best_k_by_silhouette": 3,
+        "best_silhouette": 0.2341995874815881,
+        "cluster_sizes_at_best_k": [
+          11,
+          82,
+          148
+        ],
+        "silhouette_at_chosen_k": 0.21155015740321184,
+        "places_left_from_each_cluster": {
+          "All-day": 233,
+          "Peak-only": 8
+        },
+        "places_that_change_cluster": 97
+      }
+    },
+    "share_of_route_hours_without_a_bus": {
+      "weekday_10_14": {
+        "All-day": 0.002312374497991968,
+        "Peak-only": 0.665567533291059
+      },
+      "weekend_05_22": {
+        "All-day": 0.046688988095238096,
+        "Peak-only": 0.8839134874222594
       }
     }
   },
@@ -166,7 +223,17 @@
         "riders_left_out_pct": 0.0,
         "best_k_by_elbow": 3,
         "best_k_by_silhouette": 2,
+        "best_silhouette": 0.49663591812730606,
+        "cluster_sizes_at_best_k": [
+          149,
+          279
+        ],
         "silhouette_at_chosen_k": 0.36240347531291445,
+        "places_left_from_each_cluster": {
+          "Morning": 187,
+          "Two-peak": 138,
+          "Evening": 101
+        },
         "places_that_change_cluster": 0
       },
       "250": {
@@ -175,7 +242,17 @@
         "riders_left_out_pct": 0.009690675637130663,
         "best_k_by_elbow": 3,
         "best_k_by_silhouette": 2,
+        "best_silhouette": 0.4984447584507755,
+        "cluster_sizes_at_best_k": [
+          149,
+          277
+        ],
         "silhouette_at_chosen_k": 0.36443904552849415,
+        "places_left_from_each_cluster": {
+          "Morning": 187,
+          "Two-peak": 138,
+          "Evening": 101
+        },
         "places_that_change_cluster": 0
       },
       "500": {
@@ -184,8 +261,37 @@
         "riders_left_out_pct": 0.06741397053687814,
         "best_k_by_elbow": 3,
         "best_k_by_silhouette": 2,
+        "best_silhouette": 0.5015784864713098,
+        "cluster_sizes_at_best_k": [
+          148,
+          273
+        ],
         "silhouette_at_chosen_k": 0.3647137725790352,
+        "places_left_from_each_cluster": {
+          "Morning": 183,
+          "Two-peak": 137,
+          "Evening": 101
+        },
         "places_that_change_cluster": 3
+      },
+      "1000": {
+        "places": 416,
+        "left_out": 12,
+        "riders_left_out_pct": 0.16530463831933018,
+        "best_k_by_elbow": 3,
+        "best_k_by_silhouette": 2,
+        "best_silhouette": 0.5029864616735973,
+        "cluster_sizes_at_best_k": [
+          145,
+          271
+        ],
+        "silhouette_at_chosen_k": 0.36895949198428785,
+        "places_left_from_each_cluster": {
+          "Morning": 180,
+          "Two-peak": 137,
+          "Evening": 99
+        },
+        "places_that_change_cluster": 2
       }
     }
   }

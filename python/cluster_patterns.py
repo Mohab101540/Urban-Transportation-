@@ -20,7 +20,7 @@ from eda_bus import INK, OUT, SERIES, SOFT, finish
 
 HOURS = [f"hour_{hour}" for hour in range(24)]
 MIN_RIDERS = 250            # per weekday, about 10 an hour. Below this a few people change the shape
-TESTED_MINIMUMS = [100, 250, 500]
+TESTED_MINIMUMS = [100, 250, 500, 1000]
 TESTED_K = range(1, 9)
 SEED = 42                   # fixed, so every run gives the same clusters
 STARTS = 20                 # K-means keeps the best of 20 starting points
@@ -105,13 +105,16 @@ def study(kind, shares, rides, calendar, groups):
         found = cluster(other, names)
         common = found.index.intersection(labels.index)
         table = score_k(other)
+        best = int(table.silhouette.idxmax())
         minimums[minimum] = {
             "places": len(other), "left_out": len(shares) - len(other),
             "riders_left_out_pct": float(100 * (1 - other.weekday_riders_per_day.sum()
                                                 / shares.weekday_riders_per_day.sum())),
             "best_k_by_elbow": int(table.elbow_distance.idxmax()),
-            "best_k_by_silhouette": int(table.silhouette.idxmax()),
+            "best_k_by_silhouette": best, "best_silhouette": float(table.silhouette[best]),
+            "cluster_sizes_at_best_k": sorted(np.bincount(fit(other, best).labels_).tolist()),
             "silhouette_at_chosen_k": float(table.silhouette[len(names)]),
+            "places_left_from_each_cluster": labels[common].value_counts().to_dict(),
             "places_that_change_cluster": int((found[common] != labels[common]).sum())}
     ranking = rank_by_riders(rides, "complex_id", calendar)
     return kept, labels, scores, {
@@ -119,6 +122,19 @@ def study(kind, shares, rides, calendar, groups):
         "variation_explained_pct": float(100 - scores.unexplained_pct[len(names)]),
         "by_group": pd.crosstab(groups.reindex(kept.index), labels).to_dict("index"),
         "stability": stability(kept, labels, names, rides, calendar), "other_minimums": minimums}
+
+
+def service_when_quiet(labels, calendar):
+    """Share of route-hours in which the speed data shows no bus, so nobody could travel."""
+    rides = pd.read_parquet(PROCESSED / "bus_ridership.parquet",
+                            columns=["route_id", "date_key", "hour", "service_status"])
+    rides = rides.merge(calendar[["date_key", "day_type"]], on="date_key")
+    rides["cluster"] = rides.route_id.map(labels)
+    no_bus = rides.service_status == "no_service_seen"
+    midday = (rides.day_type == "Weekday") & rides.hour.between(10, 14)
+    weekend = (rides.day_type == "Weekend") & rides.hour.between(5, 22)
+    return {when: no_bus[chosen].groupby(rides.cluster[chosen]).mean().to_dict()
+            for when, chosen in (("weekday_10_14", midday), ("weekend_05_22", weekend))}
 
 
 def chart_k(scores):
@@ -203,6 +219,7 @@ def main():
     scores = {kind: values[2] for kind, values in data.items()}
     pd.concat(scores, names=["kind"]).round(4).to_csv(OUT / "q8_k_scores.csv")
     results = {kind: values[3] for kind, values in data.items()}
+    results["bus"]["share_of_route_hours_without_a_bus"] = service_when_quiet(data["bus"][1], calendar)
     (OUT / "q8_results.json").write_text(json.dumps(results, indent=2), "utf-8")
     for kind, details in (("bus", routes[["borough", "primary_route_type"]]),
                           ("station", places[["name", "borough", "latitude", "longitude"]])):

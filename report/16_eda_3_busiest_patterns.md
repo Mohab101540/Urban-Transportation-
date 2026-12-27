@@ -72,7 +72,7 @@ We tested one to eight clusters with two methods. The **elbow** shows where extr
 | Stations | 3 | 2 (0.50, against 0.36 for 3) | **3** |
 
 - **Buses:** both methods agree, and the score falls to 0.22 with three clusters.
-- **Stations:** the methods disagree, and the elbow prefers 3 only narrowly. We chose 3 because 138 stations have both a morning and an evening peak, and two clusters would force them into one side. The lower score means that stations change **gradually** from one type to the next, so stations near the border could belong to either.
+- **Stations:** the methods disagree, and the elbow prefers 3 only narrowly. We chose 3 because the third cluster cuts the unexplained variation from 42% to 29%, and because the elbow picks 3 at every minimum we tested (section 17.3.5). The lower score means that stations change **gradually** from one type to the next, so stations near the border could belong to either.
 
 ### 16.3.7 Bus routes: all day or peak only
 
@@ -83,11 +83,18 @@ We tested one to eight clusters with two methods. The **elbow** shows where extr
 | All-day | 256 | 97% | 25% | 53% |
 | Peak-only | 57 | 3% | 3% | 0.3% |
 
-- **Peak-only** routes are used in the morning and late afternoon and are almost empty between. 45 of the 57 are express routes.
+- **Peak-only** routes carry 95% of their riders between 05:00 and 09:59 or between 15:00 and 19:59. 45 of the 57 are express routes.
 - Not every express route is like this: 18 of 63 have an all-day pattern.
 - More than half of the Peak-only routes (30) are in Staten Island.
 
-Weekend riders were not used to form the groups. The clear difference at weekends therefore supports the result.
+**This pattern mostly shows when the buses run.** Using the speed data, as in section 10.1.4, we counted the hours in which no bus was recorded:
+
+| Cluster | Weekdays, 10:00 to 14:59 | Weekends, 05:00 to 22:59 |
+|---|---|---|
+| All-day | 0.2% | 5% |
+| Peak-only | **67%** | **88%** |
+
+Few midday riders on these routes therefore does not mean that nobody wanted to travel. In most of those hours there was probably no bus to take.
 
 ### 16.3.8 Stations: morning, evening or both
 
@@ -108,4 +115,4 @@ Weekend riders were not used to form the groups. The clear difference at weekend
 
 ### 16.3.9 What this means for planning
 
-A single citywide peak hides these differences. Entrances at Morning stations are under most pressure around 07:00, and at Evening stations around 17:00. Peak-only bus routes need most of their vehicles for only a few hours a day.
+A single citywide peak hides these differences. Entrances at Morning stations are under most pressure around 07:00, and at Evening stations around 17:00. Peak-only bus routes carry almost all of their riders in two short periods. The data cannot show whether people would use them at midday, because they rarely run then.
