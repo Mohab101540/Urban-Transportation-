@@ -1,0 +1,216 @@
+{
+  "tables": [
+    {
+      "table": "express_load",
+      "rows_before": 49336,
+      "columns_before": 8,
+      "rows_after": 49336,
+      "columns_after": 8
+    },
+    {
+      "table": "traffic_counts",
+      "rows_before": 85106,
+      "columns_before": 14,
+      "rows_after": 85106,
+      "columns_after": 9
+    }
+  ],
+  "changes": [
+    {
+      "table": "express_load",
+      "rule": "Directions NB, SB, EB, WB",
+      "action": "written N, S, E, W",
+      "rows": 49336,
+      "reason": "Matches bus_segments"
+    },
+    {
+      "table": "express_load",
+      "rule": "Borough",
+      "action": "column dropped",
+      "rows": 49336,
+      "reason": "bus_routes already holds one borough per route"
+    },
+    {
+      "table": "express_load",
+      "rule": "Route with borough 'Other' in bus_routes",
+      "action": "noted only",
+      "rows": 7858,
+      "reason": "The capacity data says Staten Island"
+    },
+    {
+      "table": "express_load",
+      "rule": "Fewer than 3 measured trips",
+      "action": "flagged",
+      "rows": 18956,
+      "reason": "Little evidence behind the load"
+    },
+    {
+      "table": "express_load",
+      "rule": "Load of 100%",
+      "action": "noted only",
+      "rows": 12,
+      "reason": "All rest on 1 to 2 trips, so all are in the row above"
+    },
+    {
+      "table": "traffic_counts, count_sites",
+      "rule": "Directions NB, SB, EB, WB",
+      "action": "written N, S, E, W",
+      "rows": 85106,
+      "reason": "Matches bus_segments"
+    },
+    {
+      "table": "traffic_counts",
+      "rule": "Two recorders at one site",
+      "action": "split into series 1 and 2, flagged",
+      "rows": 10143,
+      "reason": "4,767 times have two different volumes, so they are not duplicates"
+    },
+    {
+      "table": "traffic_counts",
+      "rule": "Same recording published at two sites",
+      "action": "kept, noted only",
+      "rows": 2278,
+      "reason": "Included in the row above. Adding the two sites would count vehicles twice"
+    },
+    {
+      "table": "traffic_counts",
+      "rule": "Day without all 96 intervals",
+      "action": "flagged",
+      "rows": 2834,
+      "reason": "A part of a day would bias the daily pattern"
+    },
+    {
+      "table": "traffic_counts",
+      "rule": "Day with no vehicle at all",
+      "action": "flagged",
+      "rows": 1374,
+      "reason": "All at one site: a dead counter or a closed street"
+    },
+    {
+      "table": "traffic_counts",
+      "rule": "02:00 on 12 March",
+      "action": "kept, noted only",
+      "rows": 16,
+      "reason": "Real vehicles. The recorders probably did not change their clocks"
+    },
+    {
+      "table": "traffic_counts",
+      "rule": "Complete day over 3x from the site's median day",
+      "action": "noted only",
+      "rows": 0,
+      "reason": "Checked for unusual days"
+    },
+    {
+      "table": "count_sites",
+      "rule": "New York State Plane feet (EPSG:2263)",
+      "action": "converted to latitude and longitude",
+      "rows": 150,
+      "reason": "Needed for maps and distances"
+    },
+    {
+      "table": "site_stop_links",
+      "rule": "Site without a bus stop within 250 m",
+      "action": "kept, no link",
+      "rows": 74,
+      "reason": "Cannot be compared with bus speeds"
+    }
+  ],
+  "checks": [
+    {
+      "check": "Express routes missing from bus_routes",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Express rows whose borough disagrees with bus_routes, except 'Other'",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Express rows",
+      "before": 49336.0,
+      "after": 49336.0,
+      "passed": true
+    },
+    {
+      "check": "Measured express trips",
+      "before": 290645.0,
+      "after": 290645.0,
+      "passed": true
+    },
+    {
+      "check": "Load times trips",
+      "before": 105580.11,
+      "after": 105580.10999999999,
+      "passed": true
+    },
+    {
+      "check": "Repeated express keys",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Empty values in express_load",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Loads outside 0 to 1",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Sites with more than one street, borough or location",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Empty values in count_sites",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Sites outside the area covered by bus stops",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Repeated site and stop links",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Traffic rows",
+      "before": 85106.0,
+      "after": 85106.0,
+      "passed": true
+    },
+    {
+      "check": "Vehicles counted",
+      "before": 13366856.0,
+      "after": 13366856.0,
+      "passed": true
+    },
+    {
+      "check": "Repeated traffic keys",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Empty values in traffic_counts",
+      "before": 0.0,
+      "after": 0.0,
+      "passed": true
+    }
+  ]
+}

@@ -7,7 +7,7 @@ This file fixes the table names, columns and owners, so each member can work bef
 | Tables | Owner | Script | State |
 |---|---|---|---|
 | `calendar`, all `bus_*` tables | Mohab | `python/clean_bus.py` | Ready |
-| `express_load`, `traffic_counts`, `count_sites`, `site_stop_links` | Youssef | `python/clean_capacity_traffic.py` | To do |
+| `express_load`, `traffic_counts`, `count_sites`, `site_stop_links` | Youssef | `python/clean_capacity_traffic.py` | Ready |
 | `station_complexes`, `subway_ridership`, `station_hourly_share` | Vincent | `python/clean_subway.py` | Ready |
 
 ## Shared definitions
@@ -64,14 +64,18 @@ These live in `python/common.py`. Import them, do not copy them.
 ### `bus_hourly_share` (347 rows, key `route_id`)
 `weekday_riders_per_day`, then `hour_0` to `hour_23`: the share of weekday riders in each hour. Each row adds to 1. **Use this for Q8.**
 
-## Agreed: Youssef
+## Ready: Youssef
 
 | Table | Key | Columns |
 |---|---|---|
-| `express_load` | `route_id`, `direction`, `week_start_key`, `day_type`, `hour` | `load_percentage` (0 to 1), `trips_measured`, `is_low_sample` (under 3 trips) |
+| `express_load` | `route_id`, `direction`, `week_start_key`, `day_type`, `hour` | `load_percentage` (0 to 1), `trips_measured`, `is_low_sample` (under 3 trips). **Always weight by `trips_measured`** |
 | `count_sites` | `site_id` | `segment_id_dot`, `direction`, `street`, `from_street`, `to_street`, `borough`, `latitude`, `longitude` |
-| `traffic_counts` | `site_id`, `series`, `date_key`, `hour`, `minute` | `volume`, `is_paired_series`, `is_complete_day` |
+| `traffic_counts` | `site_id`, `series`, `date_key`, `hour`, `minute` | `volume`, `is_paired_series`, `is_complete_day` (96 intervals), `is_all_zero_day` (new: a dead counter still looks complete) |
 | `site_stop_links` | `site_id`, `stop_id` | `distance_m` (250 or less) |
+
+`direction` is N, S, E or W, as in `bus_segments`. `site_id` is text, such as `41425-N`. `series` is 1, or 2 for the second recorder at a paired site.
+
+**For daily patterns use `is_complete_day AND NOT is_all_zero_day AND NOT is_paired_series`.** Never add sites `50963-W` and `196368-E` together: they hold the same recordings.
 
 `express_load.day_type` holds the publisher's own values, `Weekday` and `Weekend`. It has no `Holiday`.
 

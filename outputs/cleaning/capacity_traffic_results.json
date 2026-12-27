@@ -1,0 +1,107 @@
+{
+  "capacity": {
+    "routes_with_borough_other_in_bus_routes": [
+      "SIM1C",
+      "SIM33C",
+      "SIM3C",
+      "SIM4C",
+      "SIM4X",
+      "SIM8X"
+    ],
+    "example_sim1c_north_07_weekday": {
+      "weeks": 14,
+      "trips": 31,
+      "highest_load": 1.0,
+      "trips_behind_highest": 1,
+      "unweighted": 0.48071428571428576,
+      "weighted": 0.4303225806451613
+    },
+    "mean_load_unweighted": 0.2923534538673585,
+    "mean_load_weighted": 0.36326140136592744,
+    "mean_load_weighted_without_low_sample": 0.37636468245857085,
+    "low_sample_share_of_rows": 0.38422247446083996,
+    "low_sample_share_of_trips": 0.09103545562455917,
+    "highest_load_without_low_sample": 0.99
+  },
+  "traffic": {
+    "sites": 150,
+    "segments": 127,
+    "repeated_times": 4767,
+    "repeated_times_with_same_volume": 0,
+    "paired_sites": [
+      {
+        "site_id": "144019-W",
+        "rows_series_1": 1337,
+        "rows_series_2": 1344,
+        "times_with_both": 1337,
+        "mean_volume_series_1": 212.2602842183994,
+        "mean_volume_series_2": 143.5766641735228,
+        "correlation": 0.7242651247121452
+      },
+      {
+        "site_id": "144024-S",
+        "rows_series_1": 1344,
+        "rows_series_2": 1152,
+        "times_with_both": 1152,
+        "mean_volume_series_1": 343.7048611111111,
+        "mean_volume_series_2": 86.1015625,
+        "correlation": 0.705372958690049
+      },
+      {
+        "site_id": "196368-E",
+        "rows_series_1": 1331,
+        "rows_series_2": 1152,
+        "times_with_both": 1139,
+        "mean_volume_series_1": 81.1659350307287,
+        "mean_volume_series_2": 60.763827919227396,
+        "correlation": 0.8706095855638123
+      },
+      {
+        "site_id": "50963-W",
+        "rows_series_1": 1152,
+        "rows_series_2": 1331,
+        "times_with_both": 1139,
+        "mean_volume_series_1": 81.1659350307287,
+        "mean_volume_series_2": 60.763827919227396,
+        "correlation": 0.8706095855638123
+      }
+    ],
+    "copied_between_sites": [
+      {
+        "sites": [
+          "196368-E",
+          "50963-W"
+        ],
+        "series": 1,
+        "identical_times": 1139
+      },
+      {
+        "sites": [
+          "196368-E",
+          "50963-W"
+        ],
+        "series": 2,
+        "identical_times": 1139
+      }
+    ],
+    "series_days": 894,
+    "complete_series_days": 857,
+    "site_days": 844,
+    "complete_site_days": 828,
+    "all_zero_series_days": 15,
+    "all_zero_days_that_look_complete": 14,
+    "all_zero_sites": [
+      "115413-N"
+    ],
+    "days_ready_for_q9": 758,
+    "sites_ready_for_q9": 138,
+    "linked_sites": 76,
+    "linked_stops": 162,
+    "sites_counted_at_the_missing_hour": [
+      "140727-W",
+      "72388-N",
+      "73069-E",
+      "73071-S"
+    ]
+  }
+}

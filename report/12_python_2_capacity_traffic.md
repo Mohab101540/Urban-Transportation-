@@ -1,0 +1,57 @@
+# 12. Python Implementation
+
+## 12.2 Capacity, traffic counts and the database loader
+
+### 12.2.1 Scripts
+
+| Script | What it does |
+|---|---|
+| `clean_capacity_traffic.py` | Cleans both datasets and writes four tables |
+| `eda_capacity_traffic.py` | Draws the map and chart that check the cleaning |
+
+The cleaning script uses the shared `QualityLog` from section 12.1.3, so it also stops if a total changes. The pyproj library converts the locations.
+
+### 12.2.2 Following a recorder through the file
+
+This is the most important function. It receives the times of one site in file order and works out which of two recorders each row came from (section 10.2.4). The code is slightly shortened:
+
+```python
+step = times.diff()
+chunk = (~((step > pd.Timedelta(0)) & (step <= MAX_STEP))).cumsum()
+for number, first, last in bounds.itertuples():
+    follows = [i for i, end in enumerate(ends) if pd.Timedelta(0) < first - end <= MAX_STEP]
+    if len(follows) > 1:
+        raise SystemExit(f"Two recorders could continue at {first}")
+```
+
+A new chunk begins wherever time jumps. Each chunk is then attached to the recorder that stopped just before it. If both could fit, the script stops and does not guess.
+
+The recorders are numbered by volume, with the busier one first. The numbers therefore do not depend on which recorder comes first in the file.
+
+### 12.2.3 Distances without a loop
+
+Each of the 150 sites is compared with every bus stop. NumPy calculates all the distances at once:
+
+```python
+metres = np.hypot(site_x[:, None] - stop_x, site_y[:, None] - stop_y) * METRES_PER_FOOT
+site, stop = np.nonzero(metres <= LINK_METRES)
+```
+
+### 12.2.4 Testing
+
+Ten automatic tests use small examples with known answers. In this one, a counter that never sees a vehicle still has a complete day, which is why it needs its own flag:
+
+```python
+complete, all_zero = flag_days(counts)
+assert complete.all()  # a dead counter still looks complete, so it needs its own flag
+assert all_zero[counts.site_id == "1-N"].all()
+```
+
+### 12.2.5 Repeating the work
+
+```powershell
+.venv\Scripts\python.exe python\download_data.py --only S1 S2 S3 S6
+.venv\Scripts\python.exe python\clean_bus.py
+.venv\Scripts\python.exe python\clean_capacity_traffic.py
+.venv\Scripts\python.exe python\eda_capacity_traffic.py
+```

@@ -6,7 +6,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 
 ## Status
 
-**Phase 3 is in progress.** Bus ridership, bus speeds and subway data are cleaned, and the bus speed queries are written. Capacity and traffic counts are still to be cleaned by their owner.
+**Phase 3 is in progress.** Bus ridership, bus speeds and subway data are cleaned, and the bus speed queries are written. Express capacity and traffic counts are cleaned too.
 
 | Phase | State |
 |---|---|
@@ -25,6 +25,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Phase 2 exploration](documentation/phase2_exploration.md): what we downloaded, data problems and decisions
 - [Phase 3 bus cleaning](documentation/phase3_bus_cleaning.md): changes, checks and first findings
 - [Phase 3 subway cleaning](documentation/phase3_subway_cleaning.md): changes, checks and the test of the gap limit
+- [Phase 3 capacity and traffic cleaning](documentation/phase3_capacity_traffic.md): changes, checks and the four segments with two recorders
 - [Phase 4 bus speed queries](documentation/phase4_bus_speed_queries.md): Q4 and Q5 results and limits
 - [Report guide](report/README.md): who writes which section, the template and how to build the Word file
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners
