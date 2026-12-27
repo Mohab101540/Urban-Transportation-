@@ -164,7 +164,8 @@ def clean_ridership(log, calendar):
     negative = frame.transfers[frame.transfers < 0]
     frame["transfers"] = fix_negative_transfers(frame.transfers)
     log.change("subway_ridership", "Negative transfers", "set to zero", len(negative),
-               "A count cannot be negative. All at station 204 on 21 December, 10:00 to 12:00")
+               "A count cannot be negative. All at station 204 on 21 December, 10:00 to 12:00. "
+               f"Total transfers: {transfers_before:,} before, {frame.transfers.sum():,} after")
 
     log.change("subway_ridership", "Published transit_mode", "column dropped", rows_before,
                "It depends only on the station, so mode is kept in station_complexes")

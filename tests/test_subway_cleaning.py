@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 from clean_subway import (BOROUGHS, GAP_LIMIT, fix_negative_transfers, hourly_share,  # noqa: E402
                           missing_hours, usual_riders)
 from common import SKIPPED_HOUR  # noqa: E402
+from subway_statistics import compare_with_own_median  # noqa: E402
 
 
 def grid(hours, **missing):
@@ -79,3 +80,11 @@ def test_usual_riders_compares_the_same_weekday_and_hour():
 
 def test_borough_names_match_the_bus_tables():
     assert set(BOROUGHS.values()) == {"Manhattan", "Bronx", "Brooklyn", "Queens", "Staten Island"}
+
+
+def test_outliers_are_judged_against_the_same_station_weekday_and_hour():
+    rows = pd.DataFrame({"complex_id": ["1"] * 5 + ["2"] * 5, "day_number": 1, "hour": 8,
+                         "ridership": [200, 200, 200, 601, 66, 5, 5, 5, 50, 1]})
+    high, low, _ = compare_with_own_median(rows)
+    assert high.tolist() == [False, False, False, True] + [False] * 6
+    assert low.tolist() == [False] * 4 + [True] + [False] * 5  # station 2 is too quiet to judge

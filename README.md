@@ -16,7 +16,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 | 4. SQL database and analysis | Not started |
 | 5. Tableau dashboards | Not started |
 | 6. Integration and validation | Not started |
-| 7. Report and presentation | Bus parts drafted, other parts to do |
+| 7. Report and presentation | Bus parts and subway cleaning parts drafted, other parts to do |
 | 8. Final audit | Not started |
 
 ## Documents

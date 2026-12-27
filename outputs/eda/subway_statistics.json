@@ -1,0 +1,159 @@
+{
+  "riders_in_one_station_hour": {
+    "median": 122.0,
+    "highest": 20055,
+    "highest_at": "Grand Central-42 St (4,5,6,7,S)",
+    "highest_date": 20230725,
+    "highest_hour": 17,
+    "usual_at_that_hour": 17017.5
+  },
+  "rows_with_more_transfers_than_riders": 0,
+  "busiest_station": {
+    "name": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+    "riders": 42711831
+  },
+  "quietest_station": {
+    "name": "Broad Channel (A,S)",
+    "riders": 52362
+  },
+  "outliers": {
+    "rows_tested": 3662892,
+    "busiest_tenth_stations": 43,
+    "rules": {
+      "z_score_3": {
+        "rows": 63147,
+        "share_at_busiest_tenth_of_stations": 0.9271224286189368,
+        "unusually_low_rows": 21
+      },
+      "iqr_1.5": {
+        "rows": 334883,
+        "share_at_busiest_tenth_of_stations": 0.583744173338151,
+        "unusually_low_rows": 297
+      },
+      "iqr_3": {
+        "rows": 176313,
+        "share_at_busiest_tenth_of_stations": 0.7575164622007453,
+        "unusually_low_rows": 116
+      },
+      "own_median_3x": {
+        "rows": 25202,
+        "share_at_busiest_tenth_of_stations": 0.09590508689786525,
+        "unusually_low_rows": 23069
+      }
+    },
+    "high_rows": 2133,
+    "low_rows": 23069,
+    "rows_judged": 2031232,
+    "share_of_low_rows_on_holidays": 0.4680740387533053,
+    "dates_with_most_low_rows": {
+      "20231225": 2669,
+      "20231123": 1931,
+      "20230704": 1809,
+      "20230904": 1285,
+      "20230529": 1111
+    },
+    "largest_high_rows": [
+      {
+        "name": "161 St-Yankee Stadium (4,B,D)",
+        "date_key": 20230812,
+        "hour": 23,
+        "ridership": 15308,
+        "usual": 110.5
+      },
+      {
+        "name": "161 St-Yankee Stadium (4,B,D)",
+        "date_key": 20230707,
+        "hour": 21,
+        "ridership": 13686,
+        "usual": 250.5
+      },
+      {
+        "name": "161 St-Yankee Stadium (4,B,D)",
+        "date_key": 20230620,
+        "hour": 21,
+        "ridership": 12145,
+        "usual": 215.0
+      },
+      {
+        "name": "161 St-Yankee Stadium (4,B,D)",
+        "date_key": 20230731,
+        "hour": 21,
+        "ridership": 11860,
+        "usual": 190.0
+      },
+      {
+        "name": "161 St-Yankee Stadium (4,B,D)",
+        "date_key": 20230721,
+        "hour": 21,
+        "ridership": 11850,
+        "usual": 250.5
+      },
+      {
+        "name": "161 St-Yankee Stadium (4,B,D)",
+        "date_key": 20230528,
+        "hour": 16,
+        "ridership": 11706,
+        "usual": 448.0
+      },
+      {
+        "name": "161 St-Yankee Stadium (4,B,D)",
+        "date_key": 20230413,
+        "hour": 21,
+        "ridership": 11023,
+        "usual": 217.5
+      },
+      {
+        "name": "161 St-Yankee Stadium (4,B,D)",
+        "date_key": 20230609,
+        "hour": 21,
+        "ridership": 10832,
+        "usual": 250.5
+      },
+      {
+        "name": "161 St-Yankee Stadium (4,B,D)",
+        "date_key": 20230414,
+        "hour": 21,
+        "ridership": 10812,
+        "usual": 250.5
+      },
+      {
+        "name": "Grand Central-42 St (4,5,6,7,S)",
+        "date_key": 20230704,
+        "hour": 22,
+        "ridership": 10760,
+        "usual": 1924.0
+      }
+    ],
+    "largest_hourly_average_change_if_removed_pct": 1.8220413236138988,
+    "top_20_stations_same_if_removed": true
+  },
+  "closures": {
+    "left_missing": 41849,
+    "share_on_weekends": 0.8764845038113217,
+    "weekend_share_of_days": 0.2876712328767123,
+    "missing_pct_weekday": 0.19354331416247306,
+    "missing_pct_weekend": 3.40218080902895
+  },
+  "averages": {
+    "weekdays": 249,
+    "citywide_riders_per_weekday": 3624491.702811245,
+    "most_affected_station": {
+      "name": "Norwood-205 St (D)",
+      "dividing_by_every_weekday": 4243.377510040161,
+      "averaging_hours_with_a_row": 4442.81800929479,
+      "difference_pct": -4.489053993149861
+    },
+    "largest_08_share_in_top_50": {
+      "name": "86 St (Q)",
+      "weekday_riders": 16655.939759036144,
+      "share_08": 0.16251327058933593,
+      "share_17": 0.08870287358442024
+    },
+    "largest_17_share_in_top_50": {
+      "name": "47-50 Sts-Rockefeller Ctr (B,D,F,M)",
+      "weekday_riders": 38023.70281124498,
+      "share_08": 0.008931228903721226,
+      "share_17": 0.22085674313063233
+    }
+  }
+}

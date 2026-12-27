@@ -1,5 +1,5 @@
 table,rule,action,rows,reason
-subway_ridership,Negative transfers,set to zero,3,"A count cannot be negative. All at station 204 on 21 December, 10:00 to 12:00"
+subway_ridership,Negative transfers,set to zero,3,"A count cannot be negative. All at station 204 on 21 December, 10:00 to 12:00. Total transfers: 49,756,862 before, 49,756,873 after"
 subway_ridership,Published transit_mode,column dropped,3662892,"It depends only on the station, so mode is kept in station_complexes"
 subway_ridership,Gap of up to 6 hours,"filled with zero, is_filled",44111,The source leaves out hours with no riders
 subway_ridership,Filled hour that usually has 100+ riders,noted only,4184,"May be a short closure, not a quiet hour. Included in the row above"

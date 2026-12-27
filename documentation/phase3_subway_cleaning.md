@@ -66,6 +66,10 @@ The source has no zero rows, so an hour without riders is simply absent. 85,960 
 - The agreed values of `mode` are subway and tram, so Staten Island Railway stations are `subway`. Their `routes` value is `SIR`.
 - Station IDs stay as text, because `TRAM1` is not a number.
 
+### Outliers
+
+`python/subway_statistics.py` compares each hour with the same station's median for that weekday and hour. It finds 2,133 hours more than 3 times above it and 23,069 below a third of it, where at least 100 riders are usual. We kept them all: the largest are at 161 St-Yankee Stadium, and 47% of the low ones fall on federal holidays. Details are in [subway_statistics.json](../outputs/eda/subway_statistics.json) and report section 10.3.6.
+
 ## 3. Does the 6-hour limit matter?
 
 The limit is our judgement, so we repeated the calculation with 3 and 12 hours.
@@ -101,6 +105,7 @@ Weekdays leave out federal holidays. The sum of station averages is **not** the 
 
 ```powershell
 .venv\Scripts\python.exe python\clean_subway.py
+.venv\Scripts\python.exe python\subway_statistics.py
 .venv\Scripts\python.exe -m pytest
 ```
 
