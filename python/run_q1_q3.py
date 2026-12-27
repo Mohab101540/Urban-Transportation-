@@ -192,7 +192,21 @@ def check_views(connection, q, v):
     mohab = pd.read_csv(OUT / "q5_2_worst_segments.csv")
     checks["v_d2_segments as q5_2"] = (worst.segment_id.tolist() == mohab.segment_id.tolist()
                                        and close(mohab.bus_hours_lost, worst.lost / 60, 0.51))
-    checks["v_d2_segments as q5_3"] = len(segments) == pd.read_csv(OUT / "q5_3_how_common.csv").segments.sum()
+    bands = pd.read_csv(OUT / "q5_3_how_common.csv").set_index("speed_lost")
+    checks["v_d2_segments as q5_3"] = len(segments) == bands.segments.sum()
+    lost = segments.peak_minutes - segments.baseline_minutes
+    share = lost / segments.peak_minutes
+    summary = json.loads((OUT / "q4_q5_checks.json").read_text("utf-8"))["summary"]
+    checks["KPI percent of speed lost"] = close(
+        summary["percent_speed_lost"], 100 * lost.sum() / segments.peak_minutes.sum(), 1e-4)
+    checks["KPI bus-hours lost"] = close(bands.bus_hours_lost.sum(), lost.sum() / 60, 2.6)
+    checks["KPI segments losing 20% or more"] = (
+        (share >= 0.2).sum() == bands.segments[["4 20% to 30%", "5 30% or more"]].sum())
+    checks["Map segments losing 30% or more"] = (
+        (share >= 0.3).sum() == bands.segments["5 30% or more"])
+    periods = pd.read_csv(OUT / "q4_1_speed_by_borough_and_period.csv")
+    slowest = periods.loc[periods.speed_mph.idxmin()]
+    checks["KPI slowest borough"] = (slowest.borough, slowest.time_period) == ("Manhattan", "5 PM peak")
 
     # Dashboard 3: nothing may be lost or counted twice in the joins.
     routes = v["v_d3_route_speed"]

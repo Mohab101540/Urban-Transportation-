@@ -14,7 +14,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 | 2. Data acquisition and exploration | Done |
 | 3. Python data engineering | Cleaning done for all six sources |
 | 4. SQL database and analysis | Database ready. Queries for Q1 to Q5 and the export views written, Q6 and Q7 to do |
-| 5. Tableau dashboards | Plans for dashboards 1 and 3 written, nothing built yet |
+| 5. Tableau dashboards | Plans for dashboards 1 to 3 written, nothing built yet |
 | 6. Integration and validation | Not started |
 | 7. Report and presentation | Bus, subway and clustering parts and all cleaning parts drafted, other parts to do |
 | 8. Final audit | Not started |
@@ -30,6 +30,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Phase 4 bus speed queries](documentation/phase4_bus_speed_queries.md): Q4 and Q5 results and limits
 - [Demand queries](sql/q1_q3.sql) and [export views](sql/export_views.sql): Q1 to Q3 and the data for Tableau, run with `python/run_q1_q3.py`
 - [Dashboard 1 steps](documentation/dashboard1_steps.md): preview, formulas and click-by-click Tableau steps
+- [Dashboard 2 steps](documentation/dashboard2_steps.md): the same for Q4 and Q5, with a place for Q9
 - [Dashboard 3 layout](documentation/dashboard3_layout.md): proposed charts, KPIs and export columns
 - [Report guide](report/README.md): who writes which section, the template and how to build the Word file
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners

@@ -76,6 +76,6 @@ A reader can filter a dashboard by borough or route type, and Tableau then has t
 
 ### 15.3.6 Validation
 
-The script `python/run_q1_q3.py` makes 65 comparisons, and all of them match. The queries are compared with the results that Pandas produced separately for section 16. For the views, the script checks that no row is repeated, that no riders or miles are lost in a join, and that the formulas for Tableau return the same values as the queries. The views for dashboard 2 also reproduce the results in section 15.1.
+The script `python/run_q1_q3.py` makes 70 comparisons, and all of them match. The queries are compared with the results that Pandas produced separately for section 16. For the views, the script checks that no row is repeated, that no riders or miles are lost in a join, and that the formulas for Tableau return the same values as the queries. The views for dashboard 2 also reproduce the results in section 15.1.
 
 As in section 15.1.6, these results were calculated with DuckDB on the complete data. We also ran every query and view in a temporary MySQL 8.0 database with a sample of 23 routes and 20 stations. Both engines gave the same results, with a largest difference of 0.001 from rounding. The complete data still has to be run in the project's own MySQL database.

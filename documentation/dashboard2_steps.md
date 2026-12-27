@@ -1,0 +1,350 @@
+# Dashboard 2: congestion, step by step
+
+Owner: Vincent. It answers Q4 and Q5, with a place reserved for Q9. Written for **Tableau Public 2026.3**.
+
+**The message:** buses are slowest in the afternoon peak in every borough, and at peak times they are about a quarter slower than in the late evening.
+
+![What the dashboard should look like](dashboard2_preview.png)
+
+This preview was drawn with Python from the same files, at the same positions. The steps have not been tried in Tableau yet.
+
+**Build dashboard 1 first.** Its [guide](dashboard1_steps.md) explains the basic clicks once, such as Duplicate, Entire View and Hide Title. Here we only name them.
+
+## Why it is built this way
+
+| Decision | Reason |
+|---|---|
+| "All" in the speed table leaves out express buses | They use highways and run mostly at peak times, so they would make peak hours look faster. Query `q4_1` has the same rule |
+| "All" in the other charts includes express buses | Each segment is compared only with itself, so highways do not distort the result. The Q5 queries have the same rule |
+| Loss is compared with 21:00 to 23:59 | Service still runs then, but demand is much lower. It is not free-flowing traffic, so the real loss is probably higher |
+| Ranked by hours lost, and not by percent | Percent would put quiet streets first. Hours show where the most bus time is lost |
+| The map has only two groups | With many shades, 2,991 lines become one dark area |
+| We say "bus speed" and never "traffic" | Passengers at stops also slow buses. The data does not measure traffic |
+
+**A good question to expect:** Manhattan has the largest share of blue segments (166 of 443), so why does the list start with `Q44+`? The list measures total hours, so it favours long segments with many buses. The map measures percent, which does not depend on length.
+
+## Step 1. Connect two more files
+
+1. Open `tableau\transportation_dashboard.twbx`. Pull first, and tell the group that you are editing it.
+2. Menu **Data > New Data Source > Text file**. Choose `v_d2_speed.csv` from `data\processed\tableau\` and name it `Speed`.
+3. Do the same with `v_d2_segments.csv` and name it `Segments`. Do not join the files.
+4. In a new worksheet, right-click **Segment Id** in `Segments` and choose **Convert to Dimension**. It is a code, not a number.
+
+**Check:** drag **Segment Trips** from `Speed` to **Text**. You must see **65,915,813**. Then remove it.
+
+## Step 2. One new parameter
+
+`Choose borough` and `Choose route type` already exist from dashboard 1. Create one more: **String**, **List**.
+
+| Name | Values | Current value |
+|---|---|---|
+| `Choose peak` | Both, Morning, Afternoon | Both |
+
+The two old parameters are shared by the whole workbook. If you choose Brooklyn here, dashboard 1 also changes to Brooklyn.
+
+## Step 3. Calculated fields
+
+### In `Speed`
+
+`Show row`
+```text
+([Choose borough] = "All" OR [Borough] = [Choose borough])
+AND ([Route Type] = [Choose route type]
+     OR ([Choose route type] = "All" AND [Route Type] <> "Express"))
+```
+
+`Bus speed (mph)`
+```text
+SUM([Total Miles]) / (SUM([Total Minutes]) / 60)
+```
+
+`Period`
+```text
+MID([Time Period], 3)
+```
+
+`Manhattan afternoon speed`
+```text
+SUM(IF [Borough] = "Manhattan" AND [Time Period] = "5 PM peak" AND [Route Type] <> "Express" THEN [Total Miles] END)
+/ (SUM(IF [Borough] = "Manhattan" AND [Time Period] = "5 PM peak" AND [Route Type] <> "Express" THEN [Total Minutes] END) / 60)
+```
+
+### In `Segments`
+
+`Show row`
+```text
+([Choose borough] = "All" OR [Borough] = [Choose borough])
+AND ([Choose route type] = "All" OR [Route Type] = [Choose route type])
+```
+
+`Percent of speed lost`
+```text
+1 - SUM([Baseline Minutes]) / SUM([Peak Minutes])
+```
+
+`Bus-hours lost`
+```text
+(SUM([Peak Minutes]) - SUM([Baseline Minutes])) / 60
+```
+
+`Segments losing 20%`
+```text
+COUNTD(IF 1 - [Baseline Minutes] / [Peak Minutes] >= 0.2 THEN [Segment Id] END)
+/ COUNTD([Segment Id])
+```
+
+`Morning`
+```text
+1 - SUM([Am Baseline Minutes]) / SUM([Am Minutes])
+```
+
+`Afternoon`
+```text
+1 - SUM([Pm Baseline Minutes]) / SUM([Pm Minutes])
+```
+
+`Chosen minutes`
+```text
+CASE [Choose peak]
+WHEN "Morning" THEN [Am Minutes]
+WHEN "Afternoon" THEN [Pm Minutes]
+ELSE [Peak Minutes] END
+```
+
+`Chosen baseline`
+```text
+CASE [Choose peak]
+WHEN "Morning" THEN [Am Baseline Minutes]
+WHEN "Afternoon" THEN [Pm Baseline Minutes]
+ELSE [Baseline Minutes] END
+```
+
+`Has chosen peak`
+```text
+NOT ISNULL([Chosen minutes])
+```
+
+`Chosen hours lost`
+```text
+(SUM([Chosen minutes]) - SUM([Chosen baseline])) / 60
+```
+
+`Chosen percent lost`
+```text
+1 - SUM([Chosen baseline]) / SUM([Chosen minutes])
+```
+
+`Loss group`
+```text
+IF 1 - [Chosen baseline] / [Chosen minutes] >= 0.3 THEN "30% or more" ELSE "Less than 30%" END
+```
+
+`Segment label`
+```text
+[Route Id] + "  " + PROPER([From Stop]) + " to " + PROPER([To Stop])
+```
+
+`Segment line`
+```text
+MAKELINE(MAKEPOINT([From Latitude], [From Longitude]), MAKEPOINT([To Latitude], [To Longitude]))
+```
+
+If `PROPER` gives an error, leave it out. The stop names are then in capitals.
+
+Speeds and percentages are never averaged. Each formula adds distance and time first, and divides last.
+
+## Step 4. The four numbers (KPIs)
+
+Build them like the KPI sheets of dashboard 1 (its step 5), without `Show row`. All use the colour `#257de0`.
+
+| Tab name | Source | Field on Text | Format | Must show | Text under it |
+|---|---|---|---|---|---|
+| `KPI speed lost` | Segments | Percent of speed lost | Percentage, 0 decimals | 25.24%, so 25% | slower at peak than in the late evening |
+| `KPI hours lost` | Segments | Bus-hours lost | Millions (M), 2 decimals | 1,086,795, so 1.09M | bus-hours lost at peak in 2023 |
+| `KPI segments` | Segments | Segments losing 20% | Percentage, 0 decimals | 68.54%, so 69% | of segments lose at least 20% of speed |
+| `KPI slowest` | Speed | Manhattan afternoon speed | Number (Custom), 1 decimal, suffix ` mph` | 5.33, so 5.3 mph | in Manhattan, the slowest, in the PM peak |
+
+## Step 5. The speed table (Q4)
+
+1. New worksheet, name `Speed table`, source `Speed`.
+2. Drag **Period** to **Columns** and **Borough** to **Rows**. Drag **Show row** to **Filters** and tick **True**.
+3. Set the mark type to **Square**. Drag **Bus speed (mph)** to **Color**, and again to **Label**.
+4. Sort **Period**: right-click the pill, **Sort**, by **Field**, **Ascending**, field **Hour**, aggregation **Minimum**. The order must be Night, Early, AM peak, Midday, PM peak, Evening.
+5. Sort **Borough**: by **Field**, **Ascending**, field **Bus speed (mph)**. Manhattan is first.
+6. **Color > Edit Colors**: **Custom Sequential**, `#257de0`, and tick **Reversed**. The slowest squares must be the darkest.
+7. Right-click **Bus speed (mph)** in the Data pane and set the default number format to 1 decimal.
+8. Click **Label** and set the size to 10 and the colour to `#1f2933`. Make the squares touch with **Size**. **Entire View**.
+9. Hide both field labels (`Period` and `Borough`).
+10. Tooltip, after dragging **Segment Trips** to **Tooltip**:
+
+    ```text
+    <Borough>, <Period>
+    <AGG(Bus speed (mph))> mph on average
+    <SUM(Segment Trips)> trips over a segment
+    ```
+
+11. Title: `When and where are buses slowest?` Second line: `Average speed in mph, darker is slower. "All" leaves out express buses, which use highways`.
+12. **Check:** Manhattan in the PM peak must be **5.3**, and Staten Island at night **16.4**.
+
+## Step 6. Speed lost at each peak (Q5)
+
+1. New worksheet, name `Loss by borough`, source `Segments`.
+2. Drag **Borough** to **Rows** and **Morning** to **Columns**.
+3. Drag **Afternoon** onto the horizontal axis at the bottom, until you see **two green bars**, and drop it. Tableau now shows **Measure Values** on Columns.
+4. Make sure that **Measure Names** is on **Rows**, to the right of Borough. If it is not, drag it there. Drag it to **Color** too.
+5. If Afternoon is above Morning, drag its name below Morning in the chart.
+6. Colours: Morning `#9cc3f5`, Afternoon `#257de0`.
+7. Drag **Show row** to **Filters** and tick **True**.
+8. Sort **Borough** by **Field**, **Descending**, field **Afternoon**.
+9. Drag **Measure Values** to **Label**. Format it as **Percentage**, 0 decimals.
+10. Right-click the axis and untick **Show Header**. Right-click the **Measure Names** pill on Rows and untick **Show Header**. Hide the field label. **Entire View**.
+11. Tooltip:
+
+    ```text
+    <Borough>, <Measure Names>
+    <Measure Values> of speed lost, compared with 21:00 to 23:59
+    ```
+
+12. Title: `How much speed is lost at each peak?` Second line: `Compared with the same segments from 21:00 to 23:59. Light = morning (7-8), dark = afternoon (14-18)`.
+13. **Check:** Manhattan must show **21%** and **30%**, and it is first.
+
+This chart always shows both peaks, so `Choose peak` does not change it.
+
+## Step 7. The segments that lose the most time (Q5)
+
+1. New worksheet, name `Top segments`, source `Segments`.
+2. Drag **Segment Id** to **Rows**, then **Segment label** to the right of it. Drag **Chosen hours lost** to **Columns**.
+3. Right-click the **Segment Id** pill and untick **Show Header**. It stays in the chart, because some segments share the same label. Without the ID, Tableau would add them together.
+4. Drag **Show row** to **Filters**, tick **True**, and choose **Add to Context**. Do the same with **Has chosen peak**.
+5. Drag **Segment Id** to **Filters**, tab **Top**, **By field**: Top **10** by **Chosen hours lost**. If the list does not offer this field, choose **By formula** and type `[Chosen hours lost]`.
+6. Sort **Segment Id** by **Field**, **Descending**, field **Chosen hours lost**.
+7. Colour `#257de0`. Drag **Chosen hours lost** to **Label**, with 0 decimals. Hide the axis and the field labels. Make the column of names wide. **Entire View**.
+8. Tooltip, after dragging **Borough**, **Route Type**, **Direction** and **Chosen percent lost** to **Tooltip**:
+
+    ```text
+    <Segment label>
+    <Route Type>, <Borough>, direction <Direction>
+    <AGG(Chosen hours lost)> bus-hours lost in 2023
+    <AGG(Chosen percent lost)> of speed lost
+    ```
+
+9. Title: `Which segments lose the most time?` Second line: `Bus-hours lost at peak in 2023, top 10 after the filters`.
+10. **Check:** first is Q44+, Main St/39 Av to Merrick Bl/Archer Av, with **3,994**. Second is M15+ with **3,569**.
+
+## Step 8. The map (Q5)
+
+1. New worksheet, name `Loss map`, source `Segments`.
+2. Double-click **Segment line** in the Data pane. Tableau draws a map.
+3. Drag **Segment Id** to **Detail**. The bottom left of the window must show **2,991 marks**.
+4. Drag **Show row** and **Has chosen peak** to **Filters** and tick **True** for both.
+5. Drag **Loss group** to **Color**: "30% or more" `#257de0`, "Less than 30%" `#cfd5dd`.
+6. In the colour legend, drag **30% or more** to the top, so that the blue lines are drawn over the grey ones.
+7. Click **Size** and make the lines thin.
+8. Menu **Map > Background Maps > Light**.
+9. Drag **Segment label**, **Borough** and **Chosen percent lost** to **Tooltip**, and write:
+
+    ```text
+    <Segment label>, <Borough>
+    <AGG(Chosen percent lost)> of speed lost
+    ```
+
+10. Title: `Which segments lose 30% of their speed or more?` Second line: `Straight lines between stops, not the real path. Blue = 30% or more lost, grey = less`.
+11. **Check:** click **30% or more** in the legend. The bottom left must show **809** marks.
+
+## Step 9. Put the dashboard together
+
+1. **New Dashboard**, name `2 Congestion`. **Fixed size 1200 x 900**, **Floating**, as in dashboard 1.
+2. Drag the objects and type these positions in the **Layout** tab.
+
+| Object | x | y | w | h |
+|---|---|---|---|---|
+| Text: title | 20 | 5 | 660 | 60 |
+| Parameter: Choose borough | 690 | 5 | 150 | 55 |
+| Parameter: Choose route type | 860 | 5 | 150 | 55 |
+| Parameter: Choose peak | 1030 | 5 | 150 | 55 |
+| `KPI speed lost` | 20 | 70 | 282 | 80 |
+| `KPI hours lost` | 312 | 70 | 282 | 80 |
+| `KPI segments` | 604 | 70 | 282 | 80 |
+| `KPI slowest` | 896 | 70 | 282 | 80 |
+| `Speed table` | 20 | 160 | 570 | 325 |
+| `Loss by borough` | 600 | 160 | 580 | 325 |
+| `Top segments` | 20 | 495 | 480 | 365 |
+| `Loss map` | 510 | 495 | 670 | 365 |
+| Text: note | 20 | 862 | 1160 | 34 |
+
+3. **Title:** `CONGESTION: where and when do buses lose time?` (size 15, bold). Second line: `New York City buses, Monday to Friday, 2023` (size 10, grey).
+4. **Parameters:** show all three as **Compact List**, with the titles `Borough`, `Bus route type` and `Peak (two lower charts)`.
+5. Delete the legends. The titles explain the colours.
+6. **Note** (size 8, grey):
+
+   ```text
+   Bus speed is not proof of traffic: more passengers at stops also slow buses. The four numbers at the top always show the whole city. Segments need 250 trips at peak and 250 late in the evening.
+   ```
+
+7. **Link the lower charts:** **Dashboard > Actions > Add Action > Highlight**. Source and target: only `Top segments` and `Loss map`. Run on **Hover**. Selected field: **Segment Id**.
+
+## Step 10. Test it
+
+First compare with the SQL results in `outputs/sql/`, with the filters on All, All and Both.
+
+| Object | SQL result | Must be |
+|---|---|---|
+| Percent of speed lost | `q4_q5_checks.json`, `percent_speed_lost` | 25.24 |
+| Bus-hours lost | `q5_3_how_common.csv`, sum of `bus_hours_lost` | 1,086,794 (its rows are rounded) |
+| Segments losing 20% | `q5_3_how_common.csv`, last two rows | 1,241 + 809 of 2,991, so 68.5% |
+| Slowest borough, speed table | `q4_1_speed_by_borough_and_period.csv` | 5.33, and all 36 values |
+| Loss by borough | `q5_1_loss_by_borough.csv` | The column `percent_speed_lost` |
+| Top segments | `q5_2_worst_segments.csv` | The first ten rows |
+
+Then test the filters. These values were calculated from the same files with Pandas.
+
+| What to look at | Brooklyn, Local, Afternoon | Bronx, Express, Both | Manhattan, All, Morning |
+|---|---|---|---|
+| The four numbers | No change | No change | No change |
+| Speed, AM peak and PM peak | 6.4 and 5.9 | 11.3 and 10.2 | 6.1 and 5.3 |
+| Speed lost, morning and afternoon | 24% and 30% | 27% and 31% | 21% and 30% |
+| First segment | B46, 1,187 hours | BXM9, 1,853 hours | M15+, 1,179 hours |
+| Blue lines on the map | 284 of 646 | 38 of 119 | 72 of 436 |
+
+**These are correct, not errors:**
+- With type All, the map has fewer lines for one peak: 2,808 for Morning and 2,966 for Afternoon. The others have too few trips in that peak.
+- Some choices are empty, such as Manhattan with Express or Queens with SBS.
+- Type means the type of the **segment** here. On dashboard 1 it is the main type of the **route**.
+
+## Step 11. Save, screenshot and push
+
+Set the filters back to All, All and Both. Press **Ctrl + S**, save a screenshot as `tableau\dashboard2.png`, and close Tableau. Then run one after another:
+
+```powershell
+git pull
+```
+```powershell
+git add tableau/transportation_dashboard.twbx tableau/dashboard2.png
+```
+```powershell
+git commit -m "Build dashboard 2 for Q4 and Q5"
+```
+```powershell
+git push
+```
+
+## When Q9 is ready
+
+Q9 asks whether vehicle counts and bus speed move together through the day at the sampled streets. The dashboard is complete without it, so nothing waits.
+
+1. Change the width of `Loss map` from 670 to **330**.
+2. Put the Q9 chart at x **850**, y **495**, w **330**, h **365**.
+3. Take a new screenshot.
+
+**Proposal for Youssef:** a view `v_d2_sites` with one row for each counting site and hour, and the columns `site_id`, `street`, `borough`, `hour`, `vehicles_per_day`, `total_miles` and `total_minutes`. With distance and time, Tableau can calculate the speed in the same way as in the other charts. The chart needs its own title, because Q9 covers a few streets and not the whole city.
+
+## If something is wrong
+
+| You see | Probably | Do this |
+|---|---|---|
+| Speeds far too high in the PM peak | Express buses are included | Check `Show row` in `Speed` |
+| Light squares are the slowest | The colours are not reversed | Step 5.6 |
+| The map is empty or only points | Latitude and longitude are in the wrong order | `MAKEPOINT` needs latitude first |
+| The map has one mark | **Segment Id** is not on Detail | Step 8.3 |
+| Fewer than ten segments in a large borough | The top 10 ran before the filters | Step 7.4: Add to Context |
+| `Loss by borough` changes with the peak | `Has chosen peak` is on that sheet | Remove it there |
