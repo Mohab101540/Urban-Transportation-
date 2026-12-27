@@ -1,0 +1,75 @@
+{
+  "sites_with_usable_weekdays": 133,
+  "sites_matched": 20,
+  "sites_compared": 20,
+  "counted_days": 66,
+  "sites_with_one_day": 4,
+  "sites_per_borough": {
+    "Brooklyn": 12,
+    "Manhattan": 5,
+    "Bronx": 3
+  },
+  "all_hours": {
+    "sites": 19,
+    "median": -0.83,
+    "lowest": -0.95,
+    "highest": -0.37,
+    "negative": 19,
+    "below_-0.5": 17,
+    "above_0.5": 0
+  },
+  "daytime": {
+    "sites": 20,
+    "median": -0.26,
+    "lowest": -0.77,
+    "highest": 0.62,
+    "negative": 15,
+    "below_-0.5": 6,
+    "above_0.5": 2
+  },
+  "busiest_hour_is_slowest_hour": 1,
+  "slowest_hour_14_to_17": 16,
+  "speed_in_busiest_3_daytime_hours_against_quietest_3": {
+    "median_percent": -5.5,
+    "sites_slower": 14
+  },
+  "sites_with_24_hours": 14,
+  "tests": {
+    "daytime, at least 10 trips": {
+      "sites": 20,
+      "median": -0.26,
+      "lowest": -0.77,
+      "highest": 0.62,
+      "negative": 15,
+      "below_-0.5": 6,
+      "above_0.5": 2
+    },
+    "daytime, at least 50 trips": {
+      "sites": 20,
+      "median": -0.26,
+      "lowest": -0.77,
+      "highest": 0.62,
+      "negative": 15,
+      "below_-0.5": 6,
+      "above_0.5": 2
+    },
+    "daytime, at least 2 counted days": {
+      "sites": 16,
+      "median": -0.26,
+      "lowest": -0.77,
+      "highest": 0.62,
+      "negative": 12,
+      "below_-0.5": 5,
+      "above_0.5": 2
+    },
+    "daytime, counter within 30 m of the line": {
+      "sites": 16,
+      "median": -0.29,
+      "lowest": -0.77,
+      "highest": 0.62,
+      "negative": 13,
+      "below_-0.5": 6,
+      "above_0.5": 2
+    }
+  }
+}

@@ -1,0 +1,19 @@
+home_borough,direction,peak,routes,load_percent,trips_measured
+Bronx,N,AM,11,17.4,1581
+Bronx,S,AM,11,31.7,5297
+Bronx,N,PM,11,35.6,10935
+Bronx,S,PM,10,17.1,4101
+Brooklyn,N,AM,4,46.9,5202
+Brooklyn,W,AM,5,36.9,3210
+Brooklyn,E,PM,5,35.6,5674
+Brooklyn,N,PM,4,22.0,709
+Brooklyn,S,PM,4,48.0,6463
+Brooklyn,W,PM,5,14.5,440
+Queens,E,AM,9,6.0,202
+Queens,W,AM,30,34.0,12800
+Queens,E,PM,30,31.1,15957
+Queens,W,PM,12,12.7,1351
+Staten Island,N,AM,29,40.9,22140
+Staten Island,S,AM,9,49.1,787
+Staten Island,N,PM,12,38.6,4284
+Staten Island,S,PM,29,42.5,42019

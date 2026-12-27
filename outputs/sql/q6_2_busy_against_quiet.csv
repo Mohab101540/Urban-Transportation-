@@ -1,0 +1,5 @@
+route_type,routes,quieter_half_mph,busier_half_mph,percent_difference
+Express,79,13.09,14.11,7.8
+Limited,21,12.19,7.95,-34.8
+Local,226,8.47,7.06,-16.6
+SBS,20,9.94,8.39,-15.5

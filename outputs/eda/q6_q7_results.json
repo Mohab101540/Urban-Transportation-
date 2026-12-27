@@ -1,0 +1,137 @@
+{
+  "checks": {
+    "q6_1 riders": true,
+    "q6_1 speed": true,
+    "q6_1 busy and slow": true,
+    "q6_2 routes": true,
+    "q6_2 speed": true,
+    "q6_3 riders": true,
+    "q6_3 speed": true,
+    "q7_1 load": true,
+    "q7_1 trips": true,
+    "q7_2 loads": true,
+    "q7_2 hours": true,
+    "q7_3 load": true,
+    "q7_4 load": true
+  },
+  "q6": {
+    "busy_and_slow": {
+      "all": 102,
+      "routes": 346,
+      "percent_of_riders": 47.6,
+      "changed_without_school_trips": 0
+    },
+    "rank_correlation_riders_speed": {
+      "Express": 0.18,
+      "Limited": -0.69,
+      "Local": -0.35,
+      "SBS": -0.01
+    },
+    "same_for_local_routes_by_borough": {
+      "Bronx": -0.34,
+      "Brooklyn": -0.35,
+      "Manhattan": -0.51,
+      "Other": -0.21,
+      "Queens": -0.19,
+      "Staten Island": -0.27
+    }
+  },
+  "q7": {
+    "route_directions": 158,
+    "route_average": {
+      "p10": 20.6,
+      "p25": 27.4,
+      "p50": 33.4,
+      "p75": 41.9,
+      "p90": 47.7
+    },
+    "fullest_hour": {
+      "p10": 28.9,
+      "p25": 37.4,
+      "p50": 47.0,
+      "p75": 54.9,
+      "p90": 62.1
+    },
+    "fullest_hour_at_least": {
+      "50": 60,
+      "60": 22,
+      "70": 5,
+      "80": 1
+    },
+    "top_by_minimum_trips": {
+      "1": {
+        "route_direction_hour": [
+          "SIM7",
+          "N",
+          13
+        ],
+        "load": 100.0,
+        "trips": 1
+      },
+      "20": {
+        "route_direction_hour": [
+          "SIM8",
+          "S",
+          13
+        ],
+        "load": 82.4,
+        "trips": 99
+      },
+      "30": {
+        "route_direction_hour": [
+          "SIM8",
+          "S",
+          13
+        ],
+        "load": 82.4,
+        "trips": 99
+      },
+      "50": {
+        "route_direction_hour": [
+          "SIM8",
+          "S",
+          13
+        ],
+        "load": 82.4,
+        "trips": 99
+      },
+      "100": {
+        "route_direction_hour": [
+          "SIM1C",
+          "S",
+          6
+        ],
+        "load": 75.9,
+        "trips": 116
+      },
+      "200": {
+        "route_direction_hour": [
+          "BM2",
+          "W",
+          5
+        ],
+        "load": 72.5,
+        "trips": 228
+      }
+    },
+    "weekday_cells": 1604,
+    "cells_kept": 1215,
+    "percent_trips_kept": 98.8,
+    "percent_of_trips_in_rows_at_least": {
+      "70": 1.1,
+      "100": 0.0
+    },
+    "routes_with_both_day_types": {
+      "route_directions": 55,
+      "Weekday": 31.3,
+      "Weekend": 22.3
+    },
+    "april_june_against_july_september": {
+      "rank_correlation": 0.98,
+      "median_load": [
+        33.1,
+        33.5
+      ]
+    }
+  }
+}

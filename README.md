@@ -13,10 +13,10 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 | 1. Discovery and planning | Approved by Mohab |
 | 2. Data acquisition and exploration | Done |
 | 3. Python data engineering | Cleaning done for all six sources |
-| 4. SQL database and analysis | Database ready. Queries for Q1 to Q5 and the export views written, Q6 and Q7 to do |
+| 4. SQL database and analysis | Database ready. Queries for Q1 to Q7 and the export views written |
 | 5. Tableau dashboards | Plans for dashboards 1 to 3 written, nothing built yet |
 | 6. Integration and validation | Not started |
-| 7. Report and presentation | Bus, subway and clustering parts and all cleaning parts drafted, other parts to do |
+| 7. Report and presentation | Sections 6 to 17 drafted, dashboards and shared sections to do |
 | 8. Final audit | Not started |
 
 ## Documents
@@ -27,6 +27,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Phase 3 subway cleaning](documentation/phase3_subway_cleaning.md): changes, checks and the test of the gap limit
 - [Phase 3 capacity and traffic cleaning](documentation/phase3_capacity_traffic.md): changes, checks and the four segments with two recorders
 - [Phase 4 database](documentation/phase4_database.md): how to build it on your computer, the design and the checks
+- [Busy routes and express load queries](sql/q6_q7.sql): Q6 and Q7, run with `python/run_q6_q7.py`. Q9 is in `python/traffic_and_speed.py`
 - [Phase 4 bus speed queries](documentation/phase4_bus_speed_queries.md): Q4 and Q5 results and limits
 - [Demand queries](sql/q1_q3.sql) and [export views](sql/export_views.sql): Q1 to Q3 and the data for Tableau, run with `python/run_q1_q3.py`
 - [Dashboard 1 steps](documentation/dashboard1_steps.md): preview, formulas and click-by-click Tableau steps

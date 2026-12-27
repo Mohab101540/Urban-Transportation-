@@ -1,0 +1,347 @@
+route_id,borough,route_type,riders_per_day,speed_mph,median_riders_of_type,median_speed_of_type,quadrant
+SIM1C,Other,Express,2932,14.31,595,13.05,Busy and quick
+BXM7,Bronx,Express,2128,13.69,595,13.05,Busy and quick
+SIM1,Staten Island,Express,1767,16.66,595,13.05,Busy and quick
+SIM10,Staten Island,Express,1649,16.93,595,13.05,Busy and quick
+BXM9,Bronx,Express,1621,12.46,595,13.05,Busy and slow
+X28,Brooklyn,Express,1598,11.67,595,13.05,Busy and slow
+X27,Brooklyn,Express,1503,12.07,595,13.05,Busy and slow
+BXM8,Bronx,Express,1418,11.63,595,13.05,Busy and slow
+QM15,Queens,Express,1402,11.09,595,13.05,Busy and slow
+SIM8,Staten Island,Express,1372,19.61,595,13.05,Busy and quick
+SIM4C,Other,Express,1364,14.72,595,13.05,Busy and quick
+BXM10,Bronx,Express,1349,10.65,595,13.05,Busy and slow
+SIM6,Staten Island,Express,1228,17.65,595,13.05,Busy and quick
+BXM1,Bronx,Express,1215,11.36,595,13.05,Busy and slow
+SIM33C,Other,Express,1093,14.11,595,13.05,Busy and quick
+QM5,Queens,Express,1079,12.51,595,13.05,Busy and slow
+BXM11,Bronx,Express,979,11.19,595,13.05,Busy and slow
+SIM4,Staten Island,Express,934,17.53,595,13.05,Busy and quick
+BM1,Brooklyn,Express,927,11.17,595,13.05,Busy and slow
+SIM34,Staten Island,Express,902,16.8,595,13.05,Busy and quick
+SIM2,Staten Island,Express,891,20.91,595,13.05,Busy and quick
+QM2,Queens,Express,843,12.91,595,13.05,Busy and slow
+X37,Brooklyn,Express,816,13.5,595,13.05,Busy and quick
+SIM3C,Other,Express,814,13.8,595,13.05,Busy and quick
+SIM15,Staten Island,Express,785,15.53,595,13.05,Busy and quick
+SIM26,Staten Island,Express,774,22.41,595,13.05,Busy and quick
+BM2,Brooklyn,Express,764,10.85,595,13.05,Busy and slow
+X38,Brooklyn,Express,725,13.09,595,13.05,Busy and quick
+SIM25,Staten Island,Express,718,22.57,595,13.05,Busy and quick
+SIM22,Staten Island,Express,717,22.18,595,13.05,Busy and quick
+QM20,Queens,Express,712,12.66,595,13.05,Busy and slow
+BXM3,Bronx,Express,686,11.02,595,13.05,Busy and slow
+SIM11,Staten Island,Express,683,17.39,595,13.05,Busy and quick
+SIM3,Staten Island,Express,662,15.95,595,13.05,Busy and quick
+BM3,Brooklyn,Express,643,11.39,595,13.05,Busy and slow
+SIM30,Staten Island,Express,641,18.07,595,13.05,Busy and quick
+BM5,Brooklyn,Express,638,12.13,595,13.05,Busy and slow
+SIM5,Staten Island,Express,625,17.62,595,13.05,Busy and quick
+QM6,Queens,Express,608,13.05,595,13.05,Busy and quick
+BXM2,Bronx,Express,595,11.31,595,13.05,Quiet and slow
+BXM6,Bronx,Express,586,11.14,595,13.05,Quiet and slow
+SIM7,Staten Island,Express,549,16.71,595,13.05,Quiet and quick
+SIM31,Staten Island,Express,528,17.23,595,13.05,Quiet and quick
+BM4,Brooklyn,Express,471,11.05,595,13.05,Quiet and slow
+X63,Queens,Express,457,11.52,595,13.05,Quiet and slow
+QM7,Queens,Express,444,14.03,595,13.05,Quiet and quick
+SIM35,Staten Island,Express,439,15.34,595,13.05,Quiet and quick
+SIM33,Staten Island,Express,424,16.73,595,13.05,Quiet and quick
+BXM4,Bronx,Express,414,9.28,595,13.05,Quiet and slow
+QM4,Queens,Express,399,10.19,595,13.05,Quiet and slow
+SIM32,Staten Island,Express,399,18.15,595,13.05,Quiet and quick
+QM24,Queens,Express,387,9.78,595,13.05,Quiet and slow
+QM17,Queens,Express,381,13.2,595,13.05,Quiet and quick
+QM16,Queens,Express,374,14.06,595,13.05,Quiet and quick
+QM8,Queens,Express,365,14.15,595,13.05,Quiet and quick
+QM11,Queens,Express,362,12.2,595,13.05,Quiet and slow
+QM34,Queens,Express,354,10.97,595,13.05,Quiet and slow
+X68,Queens,Express,339,12.2,595,13.05,Quiet and slow
+SIM9,Staten Island,Express,316,17.76,595,13.05,Quiet and quick
+SIM23,Staten Island,Express,308,21.06,595,13.05,Quiet and quick
+QM25,Queens,Express,284,12.27,595,13.05,Quiet and slow
+QM35,Queens,Express,282,13.74,595,13.05,Quiet and quick
+SIM24,Staten Island,Express,272,21.62,595,13.05,Quiet and quick
+QM32,Queens,Express,237,13.77,595,13.05,Quiet and quick
+X64,Queens,Express,229,11.47,595,13.05,Quiet and slow
+BXM18,Bronx,Express,224,10.59,595,13.05,Quiet and slow
+QM12,Queens,Express,211,10.13,595,13.05,Quiet and slow
+QM1,Queens,Express,197,12.19,595,13.05,Quiet and slow
+SIM8X,Other,Express,182,21.86,595,13.05,Quiet and quick
+SIM4X,Other,Express,174,21.36,595,13.05,Quiet and quick
+QM21,Queens,Express,165,11.57,595,13.05,Quiet and slow
+QM10,Queens,Express,152,10.09,595,13.05,Quiet and slow
+QM18,Queens,Express,145,9.48,595,13.05,Quiet and slow
+QM42,Queens,Express,143,11.23,595,13.05,Quiet and slow
+QM31,Queens,Express,114,12.51,595,13.05,Quiet and slow
+QM40,Queens,Express,113,11.32,595,13.05,Quiet and slow
+QM44,Queens,Express,108,11.53,595,13.05,Quiet and slow
+QM36,Queens,Express,105,14.0,595,13.05,Quiet and quick
+QM3,Queens,Express,94,11.72,595,13.05,Quiet and slow
+M101,Manhattan,Limited,12905,6.1,1059,11.46,Busy and slow
+B103,Brooklyn,Limited,6748,7.96,1059,11.46,Busy and slow
+M2,Manhattan,Limited,6217,6.31,1059,11.46,Busy and slow
+BX1,Bronx,Limited,5423,6.8,1059,11.46,Busy and slow
+M5,Manhattan,Limited,4737,6.81,1059,11.46,Busy and slow
+Q114,Queens,Limited,3410,10.03,1059,11.46,Busy and slow
+Q50,Queens,Limited,2667,13.38,1059,11.46,Busy and quick
+Q100,Queens,Limited,2536,11.48,1059,11.46,Busy and quick
+S93,Staten Island,Limited,2500,13.55,1059,11.46,Busy and quick
+Q113,Queens,Limited,2097,9.94,1059,11.46,Busy and slow
+M98,Manhattan,Limited,1059,8.93,1059,11.46,Quiet and slow
+S98,Staten Island,Limited,529,10.85,1059,11.46,Quiet and slow
+S91,Staten Island,Limited,414,11.46,1059,11.46,Quiet and quick
+S94,Staten Island,Limited,378,11.7,1059,11.46,Quiet and quick
+S92,Staten Island,Limited,334,11.51,1059,11.46,Quiet and quick
+S90,Staten Island,Limited,313,16.06,1059,11.46,Quiet and quick
+S96,Staten Island,Limited,273,11.72,1059,11.46,Quiet and quick
+S89,Staten Island,Limited,262,16.5,1059,11.46,Quiet and quick
+S84,Staten Island,Limited,108,13.25,1059,11.46,Quiet and quick
+S81,Staten Island,Limited,103,12.73,1059,11.46,Quiet and quick
+S86,Staten Island,Limited,59,11.28,1059,11.46,Quiet and slow
+Q58,Queens,Local,20140,7.46,3597,7.36,Busy and quick
+B6,Brooklyn,Local,17752,7.54,3597,7.36,Busy and quick
+Q27,Queens,Local,15879,9.16,3597,7.36,Busy and quick
+Q65,Queens,Local,14784,7.94,3597,7.36,Busy and quick
+Q25,Queens,Local,14122,7.43,3597,7.36,Busy and quick
+Q10,Queens,Local,13482,8.05,3597,7.36,Busy and quick
+B41,Brooklyn,Local,13185,6.63,3597,7.36,Busy and slow
+Q46,Queens,Local,13179,11.34,3597,7.36,Busy and quick
+B35,Brooklyn,Local,12724,5.55,3597,7.36,Busy and slow
+Q23,Queens,Local,11881,6.42,3597,7.36,Busy and slow
+M15,Manhattan,Local,11869,6.2,3597,7.36,Busy and slow
+B1,Brooklyn,Local,11312,6.91,3597,7.36,Busy and slow
+M4,Manhattan,Local,10528,5.36,3597,7.36,Busy and slow
+Q17,Queens,Local,10528,8.28,3597,7.36,Busy and quick
+Q66,Queens,Local,10507,8.09,3597,7.36,Busy and quick
+B8,Brooklyn,Local,10443,6.44,3597,7.36,Busy and slow
+B38,Brooklyn,Local,10438,6.35,3597,7.36,Busy and slow
+BX9,Bronx,Local,9742,6.27,3597,7.36,Busy and slow
+Q60,Queens,Local,9678,7.37,3597,7.36,Busy and quick
+M96,Manhattan,Local,9108,5.26,3597,7.36,Busy and slow
+B82,Brooklyn,Local,8721,7.31,3597,7.36,Busy and slow
+BX19,Bronx,Local,8543,5.66,3597,7.36,Busy and slow
+Q43,Queens,Local,8417,8.78,3597,7.36,Busy and quick
+B9,Brooklyn,Local,8414,6.52,3597,7.36,Busy and slow
+M3,Manhattan,Local,8209,5.44,3597,7.36,Busy and slow
+BX36,Bronx,Local,8188,6.12,3597,7.36,Busy and slow
+Q88,Queens,Local,8058,10.78,3597,7.36,Busy and quick
+B46,Brooklyn,Local,8022,6.86,3597,7.36,Busy and slow
+M11,Manhattan,Local,8019,5.61,3597,7.36,Busy and slow
+M102,Manhattan,Local,8014,5.59,3597,7.36,Busy and slow
+B44,Brooklyn,Local,7998,7.01,3597,7.36,Busy and slow
+B68,Brooklyn,Local,7913,7.38,3597,7.36,Busy and quick
+M42,Manhattan,Local,7838,4.79,3597,7.36,Busy and slow
+BX7,Bronx,Local,7759,6.99,3597,7.36,Busy and slow
+B15,Brooklyn,Local,7690,7.44,3597,7.36,Busy and quick
+B3,Brooklyn,Local,7645,6.75,3597,7.36,Busy and slow
+M31,Manhattan,Local,7524,4.86,3597,7.36,Busy and slow
+B36,Brooklyn,Local,7496,7.41,3597,7.36,Busy and quick
+Q54,Queens,Local,7354,7.64,3597,7.36,Busy and quick
+B63,Brooklyn,Local,7098,5.58,3597,7.36,Busy and slow
+M1,Manhattan,Local,7055,5.77,3597,7.36,Busy and slow
+Q111,Queens,Local,7023,7.91,3597,7.36,Busy and quick
+Q69,Queens,Local,6928,7.27,3597,7.36,Busy and slow
+Q5,Queens,Local,6915,8.81,3597,7.36,Busy and quick
+M7,Manhattan,Local,6886,5.56,3597,7.36,Busy and slow
+M103,Manhattan,Local,6669,5.71,3597,7.36,Busy and slow
+B49,Brooklyn,Local,6659,7.36,3597,7.36,Busy and slow
+B11,Brooklyn,Local,6608,5.68,3597,7.36,Busy and slow
+Q18,Queens,Local,6525,6.69,3597,7.36,Busy and slow
+Q49,Queens,Local,6506,5.99,3597,7.36,Busy and slow
+Q32,Queens,Local,6485,6.03,3597,7.36,Busy and slow
+Q47,Queens,Local,6461,6.93,3597,7.36,Busy and slow
+Q12,Queens,Local,6297,8.59,3597,7.36,Busy and quick
+Q28,Queens,Local,6284,8.88,3597,7.36,Busy and quick
+Q85,Queens,Local,6220,9.49,3597,7.36,Busy and quick
+Q8,Queens,Local,6197,7.18,3597,7.36,Busy and slow
+Q6,Queens,Local,6128,7.41,3597,7.36,Busy and quick
+Q30,Queens,Local,6013,9.18,3597,7.36,Busy and quick
+M66,Manhattan,Local,5808,5.34,3597,7.36,Busy and slow
+BX2,Bronx,Local,5795,5.61,3597,7.36,Busy and slow
+B52,Brooklyn,Local,5787,6.05,3597,7.36,Busy and slow
+BX10,Bronx,Local,5761,8.44,3597,7.36,Busy and quick
+Q64,Queens,Local,5659,8.39,3597,7.36,Busy and quick
+B61,Brooklyn,Local,5630,7.14,3597,7.36,Busy and slow
+Q38,Queens,Local,5603,8.0,3597,7.36,Busy and quick
+Q3,Queens,Local,5591,10.51,3597,7.36,Busy and quick
+B12,Brooklyn,Local,5475,5.64,3597,7.36,Busy and slow
+Q59,Queens,Local,5319,7.22,3597,7.36,Busy and slow
+Q33,Queens,Local,5272,6.05,3597,7.36,Busy and slow
+Q83,Queens,Local,5231,8.47,3597,7.36,Busy and quick
+M57,Manhattan,Local,5210,4.69,3597,7.36,Busy and slow
+Q13,Queens,Local,5205,8.47,3597,7.36,Busy and quick
+BX3,Bronx,Local,5156,7.04,3597,7.36,Busy and slow
+Q20A,Other,Local,5079,7.36,3597,7.36,Busy and quick
+B43,Brooklyn,Local,4981,6.23,3597,7.36,Busy and slow
+B17,Brooklyn,Local,4977,7.36,3597,7.36,Busy and slow
+B26,Brooklyn,Local,4971,6.59,3597,7.36,Busy and slow
+Q37,Queens,Local,4955,8.58,3597,7.36,Busy and quick
+Q55,Queens,Local,4869,7.36,3597,7.36,Busy and slow
+M100,Manhattan,Local,4835,6.08,3597,7.36,Busy and slow
+M104,Manhattan,Local,4812,5.64,3597,7.36,Busy and slow
+Q72,Queens,Local,4803,6.3,3597,7.36,Busy and slow
+BX35,Bronx,Local,4796,5.43,3597,7.36,Busy and slow
+BX11,Bronx,Local,4792,5.82,3597,7.36,Busy and slow
+BX21,Bronx,Local,4770,6.54,3597,7.36,Busy and slow
+B57,Brooklyn,Local,4759,6.59,3597,7.36,Busy and slow
+BX39,Bronx,Local,4753,6.7,3597,7.36,Busy and slow
+BX22,Bronx,Local,4710,6.41,3597,7.36,Busy and slow
+B62,Brooklyn,Local,4542,7.0,3597,7.36,Busy and slow
+B54,Brooklyn,Local,4525,5.72,3597,7.36,Busy and slow
+Q20B,Other,Local,4485,7.02,3597,7.36,Busy and slow
+B47,Brooklyn,Local,4476,6.7,3597,7.36,Busy and slow
+B70,Brooklyn,Local,4424,6.5,3597,7.36,Busy and slow
+Q34,Queens,Local,4406,7.13,3597,7.36,Busy and slow
+S53,Staten Island,Local,4396,11.72,3597,7.36,Busy and quick
+Q56,Queens,Local,4377,6.67,3597,7.36,Busy and slow
+BX13,Bronx,Local,4376,6.27,3597,7.36,Busy and slow
+M125,Manhattan,Local,4344,5.24,3597,7.36,Busy and slow
+B4,Brooklyn,Local,4244,7.19,3597,7.36,Busy and slow
+Q36,Queens,Local,4212,9.47,3597,7.36,Busy and quick
+Q41,Queens,Local,4188,8.09,3597,7.36,Busy and quick
+B25,Brooklyn,Local,4134,6.01,3597,7.36,Busy and slow
+B13,Brooklyn,Local,4113,7.88,3597,7.36,Busy and quick
+Q24,Queens,Local,4037,7.35,3597,7.36,Busy and slow
+Q29,Queens,Local,3976,7.15,3597,7.36,Busy and slow
+Q4,Queens,Local,3835,8.24,3597,7.36,Busy and quick
+Q39,Queens,Local,3795,8.0,3597,7.36,Busy and quick
+Q31,Queens,Local,3737,8.45,3597,7.36,Busy and quick
+BX12,Bronx,Local,3725,8.9,3597,7.36,Busy and quick
+M9,Manhattan,Local,3704,5.86,3597,7.36,Busy and slow
+M116,Manhattan,Local,3628,5.66,3597,7.36,Busy and slow
+BX28,Bronx,Local,3617,7.09,3597,7.36,Busy and slow
+B16,Brooklyn,Local,3598,6.75,3597,7.36,Busy and slow
+Q110,Queens,Local,3596,8.27,3597,7.36,Quiet and quick
+BX31,Bronx,Local,3552,7.81,3597,7.36,Quiet and quick
+Q76,Queens,Local,3545,9.52,3597,7.36,Quiet and quick
+BX40,Bronx,Local,3519,6.86,3597,7.36,Quiet and slow
+BX15,Bronx,Local,3516,6.29,3597,7.36,Quiet and slow
+Q2,Queens,Local,3472,8.51,3597,7.36,Quiet and quick
+Q77,Queens,Local,3393,8.13,3597,7.36,Quiet and quick
+B100,Brooklyn,Local,3387,9.09,3597,7.36,Quiet and quick
+BX6,Bronx,Local,3347,6.8,3597,7.36,Quiet and slow
+BX16,Bronx,Local,3327,8.89,3597,7.36,Quiet and quick
+B64,Brooklyn,Local,3310,7.81,3597,7.36,Quiet and quick
+BX42,Bronx,Local,3296,6.81,3597,7.36,Quiet and slow
+B83,Brooklyn,Local,3275,7.99,3597,7.36,Quiet and quick
+B20,Brooklyn,Local,3263,6.96,3597,7.36,Quiet and slow
+BX5,Bronx,Local,3217,8.35,3597,7.36,Quiet and quick
+M72,Manhattan,Local,3178,5.67,3597,7.36,Quiet and slow
+M10,Manhattan,Local,3116,5.87,3597,7.36,Quiet and slow
+B60,Brooklyn,Local,3013,6.51,3597,7.36,Quiet and slow
+B67,Brooklyn,Local,2992,6.54,3597,7.36,Quiet and slow
+BX8,Bronx,Local,2969,8.35,3597,7.36,Quiet and quick
+Q16,Queens,Local,2932,10.08,3597,7.36,Quiet and quick
+Q112,Queens,Local,2870,6.4,3597,7.36,Quiet and slow
+Q40,Queens,Local,2822,7.24,3597,7.36,Quiet and slow
+Q22,Queens,Local,2820,9.97,3597,7.36,Quiet and quick
+Q19,Queens,Local,2803,9.02,3597,7.36,Quiet and quick
+B7,Brooklyn,Local,2742,7.24,3597,7.36,Quiet and slow
+Q84,Queens,Local,2723,10.26,3597,7.36,Quiet and quick
+BX17,Bronx,Local,2711,6.31,3597,7.36,Quiet and slow
+BX38,Bronx,Local,2680,6.91,3597,7.36,Quiet and slow
+B69,Brooklyn,Local,2671,6.48,3597,7.36,Quiet and slow
+B45,Brooklyn,Local,2630,5.82,3597,7.36,Quiet and slow
+Q11,Queens,Local,2626,10.25,3597,7.36,Quiet and quick
+Q9,Queens,Local,2614,6.78,3597,7.36,Quiet and slow
+S78,Staten Island,Local,2605,13.26,3597,7.36,Quiet and quick
+BX23,Bronx,Local,2556,11.09,3597,7.36,Quiet and quick
+B14,Brooklyn,Local,2555,6.41,3597,7.36,Quiet and slow
+Q7,Queens,Local,2522,8.16,3597,7.36,Quiet and quick
+Q1,Queens,Local,2518,8.78,3597,7.36,Quiet and quick
+Q101,Queens,Local,2457,7.95,3597,7.36,Quiet and quick
+S44,Staten Island,Local,2364,10.87,3597,7.36,Quiet and quick
+BX30,Bronx,Local,2298,8.16,3597,7.36,Quiet and quick
+Q15A,Other,Local,2232,9.01,3597,7.36,Quiet and quick
+Q35,Queens,Local,2231,16.33,3597,7.36,Quiet and quick
+BX27,Bronx,Local,2220,7.46,3597,7.36,Quiet and quick
+S74,Staten Island,Local,2165,13.02,3597,7.36,Quiet and quick
+BX41,Bronx,Local,2163,7.14,3597,7.36,Quiet and slow
+BX32,Bronx,Local,2141,5.71,3597,7.36,Quiet and slow
+BX4,Bronx,Local,2061,6.02,3597,7.36,Quiet and slow
+S48,Staten Island,Local,2016,9.56,3597,7.36,Quiet and quick
+Q15,Queens,Local,1983,9.07,3597,7.36,Quiet and quick
+Q48,Queens,Local,1981,9.2,3597,7.36,Quiet and quick
+B65,Brooklyn,Local,1969,6.45,3597,7.36,Quiet and slow
+B31,Brooklyn,Local,1945,9.16,3597,7.36,Quiet and quick
+Q67,Queens,Local,1931,9.15,3597,7.36,Quiet and quick
+Q102,Queens,Local,1920,7.58,3597,7.36,Quiet and quick
+B48,Brooklyn,Local,1909,6.52,3597,7.36,Quiet and slow
+B74,Brooklyn,Local,1883,6.9,3597,7.36,Quiet and slow
+M50,Manhattan,Local,1875,4.9,3597,7.36,Quiet and slow
+Q21,Queens,Local,1782,10.48,3597,7.36,Quiet and quick
+BX4A,Bronx,Local,1700,6.04,3597,7.36,Quiet and slow
+B24,Brooklyn,Local,1683,8.12,3597,7.36,Quiet and quick
+BX34,Bronx,Local,1645,7.94,3597,7.36,Quiet and quick
+BX26,Bronx,Local,1638,7.37,3597,7.36,Quiet and quick
+Q104,Queens,Local,1609,6.4,3597,7.36,Quiet and slow
+S46,Staten Island,Local,1581,10.77,3597,7.36,Quiet and quick
+S62,Staten Island,Local,1570,12.1,3597,7.36,Quiet and quick
+S61,Staten Island,Local,1558,11.68,3597,7.36,Quiet and quick
+BX25,Bronx,Local,1523,7.88,3597,7.36,Quiet and quick
+B2,Brooklyn,Local,1513,8.01,3597,7.36,Quiet and quick
+B37,Brooklyn,Local,1511,7.38,3597,7.36,Quiet and quick
+S51,Staten Island,Local,1501,12.78,3597,7.36,Quiet and quick
+S76,Staten Island,Local,1495,10.94,3597,7.36,Quiet and quick
+M22,Manhattan,Local,1491,5.59,3597,7.36,Quiet and slow
+M106,Manhattan,Local,1446,5.46,3597,7.36,Quiet and slow
+S59,Staten Island,Local,1431,13.02,3597,7.36,Quiet and quick
+M55,Manhattan,Local,1408,6.11,3597,7.36,Quiet and slow
+S40,Staten Island,Local,1287,14.75,3597,7.36,Quiet and quick
+S52,Staten Island,Local,1243,10.63,3597,7.36,Quiet and quick
+M20,Manhattan,Local,1229,5.74,3597,7.36,Quiet and slow
+B42,Brooklyn,Local,1226,7.28,3597,7.36,Quiet and slow
+Q103,Queens,Local,1053,7.83,3597,7.36,Quiet and quick
+M21,Manhattan,Local,984,5.81,3597,7.36,Quiet and slow
+Q26,Queens,Local,963,8.65,3597,7.36,Quiet and quick
+BX33,Bronx,Local,961,6.54,3597,7.36,Quiet and slow
+M12,Manhattan,Local,931,6.33,3597,7.36,Quiet and slow
+M8,Manhattan,Local,919,5.79,3597,7.36,Quiet and slow
+Q42,Queens,Local,735,8.56,3597,7.36,Quiet and quick
+BX29,Bronx,Local,730,16.72,3597,7.36,Quiet and quick
+B32,Brooklyn,Local,687,8.14,3597,7.36,Quiet and quick
+S66,Staten Island,Local,650,11.59,3597,7.36,Quiet and quick
+S57,Staten Island,Local,583,12.65,3597,7.36,Quiet and quick
+BX18B,Bronx,Local,505,6.34,3597,7.36,Quiet and slow
+BX24,Bronx,Local,450,9.24,3597,7.36,Quiet and quick
+BX18A,Bronx,Local,405,5.61,3597,7.36,Quiet and slow
+S54,Staten Island,Local,386,12.24,3597,7.36,Quiet and quick
+BX20,Bronx,Local,372,7.47,3597,7.36,Quiet and quick
+BX46,Bronx,Local,308,10.04,3597,7.36,Quiet and quick
+B84,Brooklyn,Local,305,9.35,3597,7.36,Quiet and quick
+S42,Staten Island,Local,271,11.21,3597,7.36,Quiet and quick
+S56,Staten Island,Local,227,13.69,3597,7.36,Quiet and quick
+B39,Brooklyn,Local,131,9.4,3597,7.36,Quiet and quick
+S55,Staten Island,Local,131,13.96,3597,7.36,Quiet and quick
+M35,Manhattan,Local,122,12.05,3597,7.36,Quiet and quick
+Q95,Other,Local,3,7.37,3597,7.36,Quiet and quick
+L92,Other,Local,1,8.86,3597,7.36,Quiet and quick
+Q94,Other,Local,1,10.71,3597,7.36,Quiet and quick
+M90,Manhattan,Local,0,7.47,3597,7.36,Quiet and quick
+Q90,Other,Local,0,7.16,3597,7.36,Quiet and slow
+J90,Other,Local,0,8.42,3597,7.36,Quiet and quick
+D90,Other,Local,0,7.88,3597,7.36,Quiet and quick
+Q93,Other,Local,0,8.32,3597,7.36,Quiet and quick
+B90,Brooklyn,Local,0,9.29,3597,7.36,Quiet and quick
+Q92,Other,Local,0,7.62,3597,7.36,Quiet and quick
+M15+,Manhattan,SBS,20145,7.69,7829,8.27,Busy and slow
+Q44+,Other,SBS,13872,9.59,7829,8.27,Busy and quick
+BX12+,Bronx,SBS,13455,9.14,7829,8.27,Busy and quick
+M86+,Manhattan,SBS,12926,5.9,7829,8.27,Busy and slow
+Q53+,Other,SBS,9630,11.89,7829,8.27,Busy and quick
+M14D+,Manhattan,SBS,9535,6.25,7829,8.27,Busy and slow
+B82+,Brooklyn,SBS,8529,8.67,7829,8.27,Busy and quick
+M23+,Manhattan,SBS,8105,5.62,7829,8.27,Busy and slow
+M79+,Manhattan,SBS,8018,6.25,7829,8.27,Busy and slow
+B46+,Brooklyn,SBS,7869,8.33,7829,8.27,Busy and quick
+B44+,Brooklyn,SBS,7789,8.58,7829,8.27,Quiet and quick
+S79+,Other,SBS,7031,14.89,7829,8.27,Quiet and quick
+M60+,Manhattan,SBS,6850,10.69,7829,8.27,Quiet and quick
+BX6+,Bronx,SBS,4875,7.23,7829,8.27,Quiet and slow
+M34+,Manhattan,SBS,4832,5.19,7829,8.27,Quiet and slow
+M34A+,Manhattan,SBS,4771,5.18,7829,8.27,Quiet and slow
+BX41+,Bronx,SBS,4117,8.21,7829,8.27,Quiet and slow
+M14A+,Manhattan,SBS,3991,5.8,7829,8.27,Quiet and slow
+Q52+,Other,SBS,2433,13.61,7829,8.27,Quiet and quick
+Q70+,Other,SBS,362,12.48,7829,8.27,Quiet and quick

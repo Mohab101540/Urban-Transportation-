@@ -1,0 +1,21 @@
+site_id,street,from_street,borough,all_hours,daytime,routes,days,busiest_hour,slowest_hour,percent_speed_in_busiest_3_hours
+109304-N,FLATBUSH AVENUE,Maple Street,Brooklyn,-0.43,0.29,B41,1,8,14,21.32
+115582-E,JAMAICA AVENUE,Euclid Avenue,Brooklyn,-0.9,-0.57,Q56,5,17,16,-9.39
+115582-W,JAMAICA AVENUE,Euclid Avenue,Brooklyn,-0.95,-0.77,Q56,2,7,7,-22.36
+128768-S,ASHFORD STREET,New Lots Avenue,Brooklyn,-0.95,-0.76,B6 B84,4,16,15,-13.55
+151516-N,FLATBUSH AVENUE,Dead end,Brooklyn,-0.64,0.59,B2 B41 Q35,6,7,14,14.55
+24149-N,PIKE STREET,Henry Street,Manhattan,,-0.32,M15,6,16,14,-3.86
+28637-N,FLATBUSH AVENUE,Glenwood Road,Brooklyn,-0.53,0.39,B41,5,7,13,13.84
+28637-S,FLATBUSH AVENUE,Glenwood Road,Brooklyn,-0.72,-0.05,B41,5,19,16,2.78
+28638-S,FLATBUSH AVENUE,East 29 Street,Brooklyn,-0.83,-0.27,B41,1,18,16,-1.6
+33172-S,3 AVENUE,East 24 Street,Manhattan,-0.84,-0.07,M101 M102 M103,1,9,14,-5.5
+33662-S,9 AVENUE,West 35 Street,Manhattan,-0.37,0.46,M11,2,19,10,13.74
+35738-N,3 AVENUE,East 33 Street,Manhattan,-0.9,-0.6,M101 M102 M103,1,18,16,-20.37
+41425-E,AVENUE U,East 61 Street,Brooklyn,-0.91,-0.72,B3 B47,2,18,16,-18.89
+41425-W,AVENUE U,Mill Avenue,Brooklyn,-0.83,-0.03,B3 B47,2,7,17,-4.81
+68530-W,EAST 116 STREET,1 Avenue,Manhattan,-0.86,-0.43,M116,5,15,14,-5.49
+73071-S,JEROME AVENUE,East 181 Street,Bronx,-0.76,-0.26,BX32,2,16,15,-15.73
+78384-S,WEBSTER AVENUE,East 175 Street,Bronx,-0.56,0.62,BX41,2,7,16,32.0
+80412-E,EAST FORDHAM ROAD,Arthur Avenue,Bronx,-0.83,-0.26,BX9,4,17,15,-6.22
+9003591-E,MYRTLE AVENUE,Throop Avenue,Brooklyn,-0.82,-0.26,B54,5,17,15,-5.64
+9003591-W,MYRTLE AVENUE,Throop Avenue,Brooklyn,-0.83,-0.63,B54,5,7,8,-20.24

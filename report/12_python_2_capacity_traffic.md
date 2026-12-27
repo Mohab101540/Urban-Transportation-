@@ -62,7 +62,20 @@ Rows are sent 20,000 at a time, so a table with millions of rows never has to fi
 
 After loading, the script adds up every number column in MySQL and in the Parquet file. If one total differs, it stops with an error. The results are in section 13.6.
 
-### 12.2.6 Repeating the work
+### 12.2.6 Queries for Q6 and Q7, and the analysis for Q9
+
+`run_q6_q7.py` runs the SQL file in the MySQL database, saves the results and compares them with a separate calculation in Pandas. It also draws the chart of express load.
+
+`traffic_and_speed.py` pairs counters with bus segments. The two sources spell streets differently, so `EAST 116 STREET` and `E 116 ST` are first turned into the same text. The position of the counter along the line between two stops then shows whether the bus passes it:
+
+```python
+along = -(start * line).sum(axis=1) / length**2  # 0 at the first stop, 1 at the second
+keep = (along >= 0) & (along <= 1) & (away <= NEAR_METRES) & (turned < 90)
+```
+
+Nine automatic tests check this logic on small examples. One of them makes sure that a segment on another street, in the opposite direction or further along is not accepted.
+
+### 12.2.7 Repeating the work
 
 ```powershell
 .venv\Scripts\python.exe python\download_data.py
@@ -71,4 +84,6 @@ After loading, the script adds up every number column in MySQL and in the Parque
 .venv\Scripts\python.exe python\eda_capacity_traffic.py
 .venv\Scripts\python.exe python\clean_subway.py
 .venv\Scripts\python.exe python\load_database.py
+.venv\Scripts\python.exe python\run_q6_q7.py
+.venv\Scripts\python.exe python\traffic_and_speed.py
 ```
