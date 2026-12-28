@@ -10,6 +10,8 @@
 | `subway_statistics.py` | Produces the figures on daily demand, outliers, closures and averages |
 | `eda_busiest.py` | Ranks routes and stations and draws the station map (Q3) |
 | `cluster_patterns.py` | Groups routes and stations by daily pattern (Q8) |
+| `run_q1_q3.py` | Runs and checks the SQL for Q1 to Q3 and writes the files for Tableau (section 15.3) |
+| `dashboard_findings.py` | Combines results from the three dashboards (section 19.4) |
 
 They use the shared tools described in section 12.1. `QualityLog` stops the program if a total changes, and `build_calendar` gives the same day types as the bus data.
 
@@ -95,3 +97,5 @@ For the clustering, a test builds twenty places with two known patterns and chec
 .venv\Scripts\python.exe python\eda_busiest.py
 .venv\Scripts\python.exe python\cluster_patterns.py
 ```
+
+The two scripts for SQL and the dashboards, `run_q1_q3.py` and `dashboard_findings.py`, run last. They also need the cleaned capacity data (section 12.2).
