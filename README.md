@@ -16,7 +16,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 | 4. SQL database and analysis | Database ready. Queries for Q1 to Q7 and the export views written |
 | 5. Tableau dashboards | Dashboards 1, 2 and 3 built and checked |
 | 6. Integration and validation | Not started |
-| 7. Report and presentation | Sections 6 to 17 drafted, dashboards and shared sections to do |
+| 7. Report and presentation | Sections 6 to 19 drafted, shared sections to do |
 | 8. Final audit | Not started |
 
 ## Documents

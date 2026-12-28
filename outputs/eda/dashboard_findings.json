@@ -1,0 +1,228 @@
+{
+  "busiest_routes": [
+    {
+      "place": 1,
+      "route_id": "Q58",
+      "speed_mph": 7.46,
+      "median_speed_of_type": 7.36,
+      "quadrant": "Busy and quick"
+    },
+    {
+      "place": 2,
+      "route_id": "M15+",
+      "speed_mph": 7.69,
+      "median_speed_of_type": 8.27,
+      "quadrant": "Busy and slow"
+    },
+    {
+      "place": 3,
+      "route_id": "B6",
+      "speed_mph": 7.54,
+      "median_speed_of_type": 7.36,
+      "quadrant": "Busy and quick"
+    },
+    {
+      "place": 4,
+      "route_id": "Q27",
+      "speed_mph": 9.16,
+      "median_speed_of_type": 7.36,
+      "quadrant": "Busy and quick"
+    },
+    {
+      "place": 5,
+      "route_id": "Q65",
+      "speed_mph": 7.94,
+      "median_speed_of_type": 7.36,
+      "quadrant": "Busy and quick"
+    },
+    {
+      "place": 6,
+      "route_id": "Q44+",
+      "speed_mph": 9.59,
+      "median_speed_of_type": 8.27,
+      "quadrant": "Busy and quick"
+    },
+    {
+      "place": 7,
+      "route_id": "Q25",
+      "speed_mph": 7.43,
+      "median_speed_of_type": 7.36,
+      "quadrant": "Busy and quick"
+    },
+    {
+      "place": 8,
+      "route_id": "B41",
+      "speed_mph": 6.63,
+      "median_speed_of_type": 7.36,
+      "quadrant": "Busy and slow"
+    },
+    {
+      "place": 9,
+      "route_id": "BX12+",
+      "speed_mph": 9.14,
+      "median_speed_of_type": 8.27,
+      "quadrant": "Busy and quick"
+    },
+    {
+      "place": 10,
+      "route_id": "Q10",
+      "speed_mph": 8.05,
+      "median_speed_of_type": 7.36,
+      "quadrant": "Busy and quick"
+    }
+  ],
+  "worst_segments_on_busiest_routes": {
+    "Q44+": 2,
+    "M15+": 2,
+    "BX12+": 2
+  },
+  "quadrants_by_borough": {
+    "Bronx": {
+      "Busy and quick": 4,
+      "Busy and slow": 20,
+      "Quiet and quick": 14,
+      "Quiet and slow": 19
+    },
+    "Brooklyn": {
+      "Busy and quick": 9,
+      "Busy and slow": 34,
+      "Quiet and quick": 12,
+      "Quiet and slow": 12
+    },
+    "Manhattan": {
+      "Busy and quick": 0,
+      "Busy and slow": 26,
+      "Quiet and quick": 3,
+      "Quiet and slow": 14
+    },
+    "Other": {
+      "Busy and quick": 7,
+      "Busy and slow": 1,
+      "Quiet and quick": 13,
+      "Quiet and slow": 1
+    },
+    "Queens": {
+      "Busy and quick": 33,
+      "Busy and slow": 21,
+      "Quiet and quick": 28,
+      "Quiet and slow": 22
+    },
+    "Staten Island": {
+      "Busy and quick": 17,
+      "Busy and slow": 0,
+      "Quiet and quick": 34,
+      "Quiet and slow": 2
+    }
+  },
+  "segments_losing_30_percent": {
+    "Bronx": {
+      "sum": 157,
+      "count": 595,
+      "percent": 26.4
+    },
+    "Brooklyn": {
+      "sum": 264,
+      "count": 749,
+      "percent": 35.2
+    },
+    "Manhattan": {
+      "sum": 166,
+      "count": 443,
+      "percent": 37.5
+    },
+    "Other": {
+      "sum": 24,
+      "count": 127,
+      "percent": 18.9
+    },
+    "Queens": {
+      "sum": 155,
+      "count": 806,
+      "percent": 19.2
+    },
+    "Staten Island": {
+      "sum": 43,
+      "count": 271,
+      "percent": 15.9
+    }
+  },
+  "weekday_hours_by_borough": [
+    {
+      "mode": "Bus",
+      "borough": "Bronx",
+      "busiest_hour": 7,
+      "percent_7_to_8": 18.8,
+      "percent_14_to_18": 34.6
+    },
+    {
+      "mode": "Bus",
+      "borough": "Brooklyn",
+      "busiest_hour": 7,
+      "percent_7_to_8": 18.9,
+      "percent_14_to_18": 36.2
+    },
+    {
+      "mode": "Bus",
+      "borough": "Manhattan",
+      "busiest_hour": 8,
+      "percent_7_to_8": 17.0,
+      "percent_14_to_18": 39.1
+    },
+    {
+      "mode": "Bus",
+      "borough": "Other",
+      "busiest_hour": 7,
+      "percent_7_to_8": 15.3,
+      "percent_14_to_18": 34.1
+    },
+    {
+      "mode": "Bus",
+      "borough": "Queens",
+      "busiest_hour": 7,
+      "percent_7_to_8": 18.9,
+      "percent_14_to_18": 36.0
+    },
+    {
+      "mode": "Bus",
+      "borough": "Staten Island",
+      "busiest_hour": 7,
+      "percent_7_to_8": 20.3,
+      "percent_14_to_18": 37.7
+    },
+    {
+      "mode": "Subway",
+      "borough": "Bronx",
+      "busiest_hour": 7,
+      "percent_7_to_8": 24.8,
+      "percent_14_to_18": 28.0
+    },
+    {
+      "mode": "Subway",
+      "borough": "Brooklyn",
+      "busiest_hour": 8,
+      "percent_7_to_8": 22.7,
+      "percent_14_to_18": 32.4
+    },
+    {
+      "mode": "Subway",
+      "borough": "Manhattan",
+      "busiest_hour": 17,
+      "percent_7_to_8": 11.4,
+      "percent_14_to_18": 45.4
+    },
+    {
+      "mode": "Subway",
+      "borough": "Queens",
+      "busiest_hour": 8,
+      "percent_7_to_8": 24.5,
+      "percent_14_to_18": 28.5
+    },
+    {
+      "mode": "Subway",
+      "borough": "Staten Island",
+      "busiest_hour": 7,
+      "percent_7_to_8": 24.8,
+      "percent_14_to_18": 39.9
+    }
+  ]
+}
