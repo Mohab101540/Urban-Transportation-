@@ -76,7 +76,7 @@ K-means numbers its clusters in no fixed order, so cluster 0 could be the mornin
 
 ### 12.3.6 Testing
 
-Thirteen automatic tests check the rules on small examples with known answers. This one proves that a closed day does not lower a station's average:
+For cleaning, ranking and clustering, thirteen automatic tests check the rules on small examples with known answers. This one proves that a closed day does not lower a station's average:
 
 ```python
 def test_a_closed_day_does_not_lower_the_average():
@@ -98,4 +98,4 @@ For the clustering, a test builds twenty places with two known patterns and chec
 .venv\Scripts\python.exe python\cluster_patterns.py
 ```
 
-The two scripts for SQL and the dashboards, `run_q1_q3.py` and `dashboard_findings.py`, run last. They also need the cleaned capacity data (section 12.2).
+The two scripts for SQL and the dashboards, `run_q1_q3.py` and `dashboard_findings.py`, run last. The first one also needs the cleaned capacity data (section 12.2), and the second one needs the results of Q4 to Q7 (sections 15.1 and 15.2).

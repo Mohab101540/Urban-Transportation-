@@ -2,7 +2,7 @@
 
 Reads the files behind the dashboards and writes outputs/eda/dashboard_findings.json.
 
-Usage: python python/dashboard_findings.py    # run_q1_q3.py and run_q6_q7.py first
+Usage: python python/dashboard_findings.py    # run the scripts for Q1 to Q7 first
 """
 import json
 

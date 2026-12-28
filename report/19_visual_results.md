@@ -38,7 +38,7 @@ The blue Evening line and the blue circles on the map show the same 101 stations
 
 ### 19.4.1 Boroughs have different problems
 
-Choosing one borough after another on the three dashboards gives a different picture each time. The table collects these results.
+Choosing one borough after another on the three dashboards gives a different picture each time. The table compares the boroughs in one place. We calculated it from the files behind the dashboards.
 
 | Borough | Busiest hour, bus | Busiest hour, subway | Subway riders, 14:00 to 18:59 | Segments that lose 30% or more | Busy routes that are also slow |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@ Choosing one borough after another on the three dashboards gives a different pic
 | Queens | 07:00 | 08:00 | 28.5% | 19.2% | 21 of 54 |
 | Staten Island | 07:00 | 07:00 | 39.9% (two stations) | 15.9% | 0 of 17 |
 
-The hours and the shares of riders are for weekdays. "Busy" and "slow" compare a route with the median of its type in the whole city. The 22 routes with the borough "Other" are not shown.
+The hours and the shares of riders are for weekdays. "Busy" and "slow" compare a route with the median of its type in the whole city. The last column counts all four route types together, while the chart on dashboard 3 shows one type at a time. The 22 routes with the borough "Other" are not shown.
 
 - **In Manhattan, the afternoon matters most.** Its stations are busiest at 17:00, inside the period in which its buses are slowest. All 26 of its busy routes are also slow.
 - **In the Bronx, Brooklyn and Queens, stations are busiest in the morning.** Their buses are nevertheless slowest in the afternoon.
