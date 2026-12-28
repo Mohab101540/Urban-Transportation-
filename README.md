@@ -14,7 +14,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 | 2. Data acquisition and exploration | Done |
 | 3. Python data engineering | Cleaning done for all six sources |
 | 4. SQL database and analysis | Database ready. Queries for Q1 to Q7 and the export views written |
-| 5. Tableau dashboards | Dashboards 1 and 2 built and checked. Plan for dashboard 3 written |
+| 5. Tableau dashboards | Dashboards 1, 2 and 3 built and checked |
 | 6. Integration and validation | Not started |
 | 7. Report and presentation | Sections 6 to 17 drafted, dashboards and shared sections to do |
 | 8. Final audit | Not started |
@@ -32,7 +32,7 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Demand queries](sql/q1_q3.sql) and [export views](sql/export_views.sql): Q1 to Q3 and the data for Tableau, run with `python/run_q1_q3.py`
 - [Dashboard 1](tableau/dashboard1.png) and its [steps](documentation/dashboard1_steps.md): picture, formulas and click-by-click Tableau steps. The workbook is `tableau/transportation_dashboard.twbx`
 - [Dashboard 2](tableau/dashboard2.png) and its [steps](documentation/dashboard2_steps.md): the same for Q4, Q5 and Q9
-- [Dashboard 3 steps](documentation/dashboard3_steps.md): the same for Q6, Q7 and Q8, and who builds which chart
+- [Dashboard 3](tableau/dashboard3.png) and its [steps](documentation/dashboard3_steps.md): the same for Q6, Q7 and Q8, and who built which chart
 - [Report guide](report/README.md): who writes which section, the template and how to build the Word file
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners
 - [Bus data slides](presentation/1_bus_data_mohab.pptx) and [questions and answers](presentation/qa_1_bus_data_mohab.md)

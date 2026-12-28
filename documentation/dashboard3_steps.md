@@ -4,21 +4,20 @@ Owners: Vincent and Youssef. It answers Q6, Q7 and Q8. Written for **Tableau Pub
 
 **The message:** a route can be busy, slow or full, and these are three different problems.
 
-![What the dashboard should look like](dashboard3_preview.png)
+![The finished dashboard](../tableau/dashboard3.png)
 
-This preview was drawn with Python from the same files, at the same positions. These steps have not been tried in Tableau yet, but what we learned while building dashboard 1 is already included. The texts under the four numbers are now shorter than in the picture, because long ones do not fit in Tableau.
+This is a picture of the real dashboard, built in Tableau Public 2026.3. Vincent's steps (1, 4 and 7 to 11) were corrected while building on 29 December 2026. Steps 5 and 6 are the plan for Youssef's two charts, which are already in the workbook. The file is `tableau/transportation_dashboard.twbx`. The first plan, drawn with Python, is [here](dashboard3_preview.png).
 
 **Build dashboard 1 first.** Its [guide](dashboard1_steps.md) explains the basic clicks once. This file replaces the earlier layout proposal.
 
 **Never press Ctrl + S.** In Tableau Public it publishes the workbook on the internet. Use **File > Save**.
 
-## Who builds what
+## Who built what
 
 A `.twbx` file cannot be merged by Git, so only one of us edits it at a time. Say so in the group before you start.
 
-1. **Vincent** does steps 1 to 4, 7 and 8, and pushes the workbook.
-2. **Youssef** pulls, does steps 5 and 6, checks the first three numbers, and pushes.
-3. **Vincent** does steps 9 to 11. We write the text for sections 18 and 19 together.
+1. **Youssef** connected `Busy routes` and `Express load`, made their fields and the two parameters, and built `Busy and slow` and `Seats by hour` (steps 1 to 3, 5 and 6).
+2. **Vincent** connected `Patterns` and `Places`, and built the four numbers, the daily patterns, the map and the page (steps 1, 3, 4 and 7 to 11).
 
 ## Why it is built this way
 
@@ -173,6 +172,8 @@ SUM(IF [Cluster] = "Evening" THEN [Weekday Riders Per Day] END)
 
 Build them like the KPI sheets of dashboard 1 (its step 5), without a Mode filter and without `Show row`. All use the colour `#257de0`.
 
+The quick way: right-click the tab `KPI speed lost` of dashboard 2 and choose **Duplicate**. Drag the old field off **Text** and drag the new one on. Tableau then resets the text, so open **Text > ...** again: left aligned, the number bold in size 20, and the small text grey in size 9.
+
 | Tab name | Source | Field on Text | Format | Must show | Text under it |
 |---|---|---|---|---|---|
 | `KPI busy slow` | Busy routes | Busy and slow routes | Number, 0 decimals | 102 | of 346 routes are busy and slow |
@@ -240,16 +241,18 @@ Build them like the KPI sheets of dashboard 1 (its step 5), without a Mode filte
    | Peak-only | `#00b894` |
 
 5. Drag **Cluster** to **Label**. Click **Label**, choose **Min/Max**, scope **Line**, field **Share**, and untick **Label minimum value**. Each line then has its name at its highest point. All-day and Evening are both blue, but they are in different panels and both have a name.
-6. Format the vertical axis as **Percentage**, 0 decimals, and delete its title. Set the horizontal axis to **Fixed** from 0 to 23, with a tick every **6** hours, the number format `0":00"`, and no title.
+6. Format the vertical axis as **Percentage** with **1** decimal, and delete its title. The tooltip uses the same format, so with 0 decimals it would show 19% and not 19.3%. For the horizontal axis choose **Custom** with a fixed start 0 and a fixed end 23, a tick every **6** hours, the number format `0":00"`, and no title.
 7. Hide the field label `Kind`. **Entire View**.
 8. Drag **Places** to **Tooltip**:
 
     ```text
-    <Cluster> (<SUM(Places)> places), <Hour>:00
+    <Cluster> (<SUM(Places)> places) at <Hour>
     <SUM(Share)> of a weekday's riders
     ```
 
-9. Title: `Which daily patterns exist?` Second line: `Share of a weekday's riders in each hour. Each route or station in a group counts the same`.
+    Do not type `:00` after the hour here, because the format of step 7.6 already adds it.
+
+9. Title: `Which daily patterns exist?` Second line: `Share of weekday riders in each hour. Each route or station in a group counts the same`.
 10. **Check** the highest point of each line: Peak-only **19.3%** at 7:00, All-day **9.6%** at 7:00, Morning **15.3%** at 7:00, Two-peak **12.0%** at 8:00, and Evening **13.1%** at 17:00.
 
 This sheet has no `Show row`. It always shows the whole city.
@@ -268,15 +271,15 @@ This sheet has no `Show row`. It always shows the whole city.
     <SUM(Weekday Riders Per Day)> riders on a typical weekday
     ```
 
-6. Title: `Where are the station groups?` Second line: `Orange = Morning, grey = Two-peak, blue = Evening. A larger circle has more riders on a weekday`.
-7. **Check** with **Keep Only** in the legend: 187 Morning, 138 Two-peak, 101 Evening.
+6. Title: `Where are the station groups?` Second line: `Orange = Morning, grey = Two-peak, blue = Evening. Larger circle = more weekday riders`. A longer line does not fit.
+7. **Check** the groups: drag **Cluster** to **Filters**, tick one group and read the marks at the bottom left. It must be 187 Morning, 138 Two-peak and 101 Evening. Remove the filter again. A click on the legend only highlights the group, so the number of marks does not change.
 
 On dashboard 1 orange means subway. Here it means the group Morning, and the second line of the title says so.
 
 ## Step 9. Put the dashboard together
 
 1. **New Dashboard**, name `3 Demand and capacity`. **Fixed size 1200 x 900**, **Floating**.
-2. Type these positions in the **Layout** tab.
+2. Type these positions in the **Layout** tab, and press **Tab** after each number. The three parameters appear by themselves with the first two charts.
 
 | Object | x | y | w | h |
 |---|---|---|---|---|
@@ -292,11 +295,11 @@ On dashboard 1 orange means subway. Here it means the group Morning, and the sec
 | `Seats by hour` | 600 | 160 | 580 | 325 |
 | `Daily patterns` | 20 | 495 | 570 | 365 |
 | `Group map` | 600 | 495 | 580 | 365 |
-| Text: note | 20 | 862 | 1160 | 34 |
+| Text: note | 20 | 862 | 1160 | 36 |
 
-3. **Title:** `DEMAND AND CAPACITY: which routes are busy, slow or full?` (size 13, bold, as on dashboard 1). Second line: `New York City buses and subway, 2023` (size 10, grey). If it does not fit, use size 12.
+3. **Title:** `DEMAND AND CAPACITY: which routes are busy, slow or full?` (size 13, bold, as on dashboard 1). Second line: `New York City buses and subway, 2023` (size 10, grey).
 4. **Parameters:** show all three and give them the titles `Borough`, `Type (top left chart)` and `List (top right chart)`.
-5. Delete the legends.
+5. Delete the three legends: click each one in **Item hierarchy**, then the small **x** at its corner. Untick **Show title** for the four numbers.
 6. **Note** (size 8, grey):
 
    ```text
@@ -304,7 +307,8 @@ On dashboard 1 orange means subway. Here it means the group Morning, and the sec
    Seats: 79 express routes, April to September, at the fullest point of the route. The average of 36% includes weekends. Bus riders and speeds are for Monday to Friday, including holidays.
    ```
 
-7. **Link the two lower charts:** **Dashboard > Actions > Add Action > Highlight**. Source and target: only `Daily patterns` and `Group map`. Run on **Hover**. Selected field: **Cluster**. If nothing is highlighted, delete the action. The dashboard works without it.
+7. **Link the two lower charts:** **Dashboard > Actions > Add Action > Highlight**. Source and target: only `Daily patterns` and `Group map`. Run on **Hover**. Selected field: **Cluster**. Point at a line to see its stations on the map, or at a station to see its line.
+8. **Labels on the lines:** the chart is smaller here, so `Two-peak` and `All-day` may lie on a line. Click the highest point of the line once, move the mouse away until the tooltip is gone, and drag the name to a free place.
 
 ## Step 10. Test it
 
@@ -317,7 +321,7 @@ First compare with the result files, with the filters on All, Local and Fullest.
 | Average load | `outputs/cleaning/capacity_traffic_results.json` | 36.3% |
 | Evening stations | `outputs/eda/q8_results.json` | `share_of_weekday_riders` 0.4504 |
 
-Then test the filters. These values were calculated from the same files with Pandas.
+Then test the filters. These values were calculated from the same files with Pandas, and the finished dashboard shows the same ones.
 
 | What to look at | Bronx, Local, Fullest | Queens, Express, Emptiest | Manhattan, SBS, Fullest |
 |---|---|---|---|
