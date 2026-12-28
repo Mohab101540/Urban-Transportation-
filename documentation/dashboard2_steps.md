@@ -4,9 +4,9 @@ Owner: Vincent. It answers Q4 and Q5, and shows Youssef's result for Q9. Written
 
 **The message:** buses are slowest in the afternoon peak in every borough, and at peak times they are about a quarter slower than in the late evening.
 
-![What the dashboard should look like](dashboard2_preview.png)
+![The finished dashboard](../tableau/dashboard2.png)
 
-This preview was drawn with Python from the same files, at the same positions. These steps have not been tried in Tableau yet, but what we learned while building dashboard 1 is already included. The texts under the four numbers are now shorter than in the picture, because long ones do not fit in Tableau.
+This is a picture of the real dashboard, built with these steps in Tableau Public 2026.3 on 28 and 29 December 2026. The steps were corrected while building. The file is `tableau/transportation_dashboard.twbx`. The first plan, drawn with Python, is [here](dashboard2_preview.png).
 
 **Build dashboard 1 first.** Its [guide](dashboard1_steps.md) explains the basic clicks once, such as Duplicate, Entire View and Hide Title. Here we only name them.
 
@@ -36,6 +36,8 @@ This preview was drawn with Python from the same files, at the same positions. T
 5. In a new worksheet, right-click **Segment Id** in `Segments` and choose **Convert to Dimension**. It is a code, not a number.
 
 **Check:** drag **Segment Trips** from `Speed` to **Text**. You must see **65,915,813**. In another empty worksheet, **Trips** from `Sites` must give **83,734**. Then remove both.
+
+When you paste a formula in the next steps, first check that the formula window is open. Otherwise Tableau creates a new data source called **Clipboard**. If that happens, press **Ctrl + Z**.
 
 ## Step 2. One new parameter
 
@@ -179,7 +181,7 @@ In `Speed` and `Segments`, speeds and percentages are never averaged. Each formu
 
 ## Step 4. The four numbers (KPIs)
 
-Build them like the KPI sheets of dashboard 1 (its step 5), but skip the **Mode** filter, because these files hold only buses. Do not add `Show row`. All use the colour `#257de0`.
+Build them like the KPI sheets of dashboard 1 (its step 5), but skip the **Mode** filter, because these files hold only buses. Do not add `Show row`. All use the colour `#257de0`. Build the first one, then use **Duplicate** for the others, replace the field on **Text**, and write the new text. Set the grey colour of the small text again after that, and keep this text under about 35 characters.
 
 | Tab name | Source | Field on Text | Format | Must show | Text under it |
 |---|---|---|---|---|---|
@@ -195,9 +197,9 @@ Build them like the KPI sheets of dashboard 1 (its step 5), but skip the **Mode*
 3. Set the mark type to **Square**. Drag **Bus speed (mph)** to **Color**, and again to **Label**.
 4. Sort **Period**: right-click the pill, **Sort**, by **Field**, **Ascending**, field **Hour**, aggregation **Minimum**. The order must be Night, Early, AM peak, Midday, PM peak, Evening.
 5. Sort **Borough**: by **Field**, **Ascending**, field **Bus speed (mph)**. Manhattan is first.
-6. **Color > Edit Colors**: **Custom Sequential**, `#257de0`, and tick **Reversed**. The slowest squares must be the darkest.
+6. **Color > Edit Colors**: **Custom Sequential**, `#257de0`, and tick **Reverse**. The slowest squares must be the darkest.
 7. Right-click **Bus speed (mph)** in the Data pane and set the default number format to 1 decimal.
-8. Click **Label** and set the size to 10 and the colour to `#1f2933`. **Entire View**.
+8. Click **Label** and set the size to 10, the colour to `#1f2933` and the alignment to centre. **Entire View**.
 9. Hide both field labels (`Period` and `Borough`).
 10. Tooltip, after dragging **Segment Trips** to **Tooltip**:
 
@@ -215,12 +217,12 @@ Build them like the KPI sheets of dashboard 1 (its step 5), but skip the **Mode*
 1. New worksheet, name `Loss by borough`, source `Segments`.
 2. Drag **Borough** to **Rows** and **Morning** to **Columns**.
 3. Drag **Afternoon** onto the horizontal axis at the bottom, until you see **two green bars**, and drop it. Tableau now shows **Measure Values** on Columns.
-4. Make sure that **Measure Names** is on **Rows**, to the right of Borough. If it is not, drag it there. Drag it to **Color** too.
-5. If Afternoon is above Morning, drag its name below Morning in the chart.
+4. Tableau puts **Measure Names** on **Rows** itself, to the right of Borough. Drag **Measure Names** from the Data pane to **Color** too.
+5. If Afternoon is above Morning: right-click the **Measure Names** pill on Rows, **Sort**, **Alphabetic**, **Descending**.
 6. Colours: Morning `#9cc3f5`, Afternoon `#257de0`.
 7. Drag **Show row** to **Filters** and tick **True**.
 8. Sort **Borough** by **Field**, **Descending**, field **Afternoon**.
-9. Drag **Measure Values** to **Label**. Format it as **Percentage**, 0 decimals.
+9. Drag **Measure Values** from the **Data pane** to **Label**. Do not drag the pill from Columns, because that moves it and the bars disappear. Set the default number format of **Morning** and **Afternoon** to **Percentage**, 0 decimals.
 10. Right-click the axis and untick **Show Header**. Right-click the **Measure Names** pill on Rows and untick **Show Header**. Hide the field label. **Entire View**.
 11. Tooltip:
 
@@ -240,9 +242,9 @@ This chart always shows both peaks, so `Choose peak` does not change it.
 2. Drag **Segment Id** to **Rows**, then **Segment label** to the right of it. Drag **Chosen hours lost** to **Columns**.
 3. Right-click the **Segment Id** pill and untick **Show Header**. It stays in the chart, because some segments share the same label. Without the ID, Tableau would add them together.
 4. Drag **Show row** to **Filters**, tick **True**, and choose **Add to Context**. Do the same with **Has chosen peak**.
-5. Drag **Segment Id** to **Filters**, tab **Top**, **By field**: Top **10** by **Chosen hours lost**. If the list does not offer this field, choose **By formula** and type `[Chosen hours lost]`.
+5. Only after step 4, drag **Segment Id** to **Filters**, tab **Top**, **By field**: Top **10** by **Chosen hours lost**. If the list does not offer this field, choose **By formula** and type `[Chosen hours lost]`.
 6. Sort **Segment Id** by **Field**, **Descending**, field **Chosen hours lost**.
-7. Colour `#257de0`. Drag **Chosen hours lost** to **Label**, with 0 decimals. Hide the axis and the field labels. Make the column of names wide. **Entire View**.
+7. Colour `#257de0`. Drag **Chosen hours lost** to **Label**, with 0 decimals. Hide the axis and the field labels. Set the names to size 8 (right-click a name, **Format**, **Font**). **Entire View**. Change the width of the names here on the sheet, by dragging the line between the names and the bars. On the dashboard, the same drag can change the size of the whole chart.
 8. Tooltip, after dragging **Borough**, **Route Type**, **Direction** and **Chosen percent lost** to **Tooltip**:
 
     ```text
@@ -261,7 +263,7 @@ This chart always shows both peaks, so `Choose peak` does not change it.
 2. Double-click **Segment line** in the Data pane. Tableau draws a map.
 3. Drag **Segment Id** to **Detail**. The bottom left of the window must show **2,991 marks**.
 4. Drag **Show row** and **Has chosen peak** to **Filters** and tick **True** for both.
-5. Drag **Loss group** to **Color**: "30% or more" `#257de0`, "Less than 30%" `#cfd5dd`.
+5. Drag **Loss group** to **Color**: "30% or more" `#257de0`, "Less than 30%" `#a3adb9`. A lighter grey is almost invisible, because the map is grey too.
 6. In the colour legend, drag **30% or more** to the top, so that the blue lines are drawn over the grey ones. If grey covers blue, reverse the order.
 7. Click **Size** and make the lines thin.
 8. Menu **Map > Background Maps > Light**.
@@ -273,7 +275,7 @@ This chart always shows both peaks, so `Choose peak` does not change it.
     ```
 
 10. Title: `Where is 30% or more lost?` Second line: `Blue = 30% or more of speed lost, grey = less`.
-11. **Check:** right-click **30% or more** in the legend and choose **Keep Only**. The bottom left must show **809 marks**. Then press **Ctrl + Z**.
+11. **Check:** drag **Loss group** to **Filters** and tick only **30% or more**. The bottom left must show **809 marks**. Then drag **Loss group** out of **Filters**. Clicking on the legend only highlights the lines and does not count them.
 
 ## Step 9. Vehicles and bus speed (Q9)
 
@@ -286,17 +288,19 @@ This chart shows Youssef's result, from section 16.2.6 of the report. For each s
 5. Drag **Vehicles index** onto the vertical axis, until you see **two green bars**, and drop it. Both lines now share one axis.
 6. On the **Measure Values** card, both pills must start with **MEDIAN**. If one starts with SUM, right-click it and choose **Measure > Median**.
 7. Set the mark type to **Line** and check that **Measure Names** is on **Color**. Colours: Speed index `#257de0`, Vehicles index `#6b7280`.
-8. Right-click **Measure Names** in the Data pane and choose **Edit Aliases**. Call them `Bus speed` and `Vehicles`.
-9. Double-click the vertical axis. Keep **Include zero** and delete the axis title. Double-click the horizontal axis, choose **Fixed** from 0 to 23, delete the title, and set the tick marks to every **6** hours. Then right-click the axis, choose **Format**, and enter the custom number format `0":00"`.
+8. Right-click **Measure Names** in the Data pane and choose **Edit Aliases**. Call them `Bus speed` and `Vehicle count`. Tableau refuses `Vehicles`, because a field already has this name.
+9. Double-click the vertical axis. Keep **Include zero** and delete the axis title. Double-click the horizontal axis, choose **Custom** with a fixed start of 0 and a fixed end of 23, delete the title, and set the tick marks to every **6** hours. Then right-click the axis, choose **Format**, and enter the custom number format `0":00"`.
 10. Right-click **Speed index** and **Vehicles index** in the Data pane and set the default number format to 1 decimal.
 11. Tooltip:
 
     ```text
-    <Measure Names> at <Hour>:00
+    <Measure Names> at <Hour>
     <Measure Values>, where 100 is the daytime average
     ```
 
-12. Title: `Are buses slower when more vehicles pass?` Then two lines: `Blue = bus speed, grey = vehicles. Daytime average = 100` and `14 counting sites on 7 streets, not the whole city`.
+    Do not add `:00` after the hour. The format from step 9 already adds it.
+
+12. Title: `Are buses slower with more vehicles?` Then two lines: `Blue = speed, grey = vehicles. Daytime average = 100` and `14 counting sites on 7 streets, not the whole city`.
 13. **Check:** hover over the lines and compare with `outputs/eda/q9_day_index.csv`.
 
 | Hour | Vehicles | Bus speed |
@@ -312,7 +316,7 @@ This chart shows Youssef's result, from section 16.2.6 of the report. For each s
 ## Step 10. Put the dashboard together
 
 1. **New Dashboard**, name `2 Congestion`. **Fixed size 1200 x 900**, **Floating**, as in dashboard 1.
-2. Drag the objects and type these positions in the **Layout** tab.
+2. Drag the objects and type these positions in the **Layout** tab. Press **Tab** after each number, not Enter.
 
 | Object | x | y | w | h |
 |---|---|---|---|---|
@@ -326,14 +330,14 @@ This chart shows Youssef's result, from section 16.2.6 of the report. For each s
 | `KPI slowest` | 896 | 70 | 282 | 80 |
 | `Speed table` | 20 | 160 | 570 | 325 |
 | `Loss by borough` | 600 | 160 | 580 | 325 |
-| `Top segments` | 20 | 495 | 480 | 365 |
-| `Loss map` | 510 | 495 | 330 | 365 |
+| `Top segments` | 20 | 495 | 540 | 365 |
+| `Loss map` | 565 | 495 | 280 | 365 |
 | `Traffic and speed` | 850 | 495 | 330 | 365 |
-| Text: note | 20 | 862 | 1160 | 34 |
+| Text: note | 20 | 862 | 1160 | 36 |
 
 3. **Title:** `CONGESTION: where and when do buses lose time?` (size 13, bold, as on dashboard 1). Second line: `New York City buses, Monday to Friday, 2023` (size 10, grey).
-4. **Parameters:** show all three and give them the titles `Borough`, `Bus route type` and `Peak (list and map)`.
-5. Delete the legends. The titles explain the colours.
+4. **Parameters:** click a chart, open its small arrow menu and choose **Parameters**. Show all three and double-click their titles to change them to `Borough`, `Bus route type` and `Peak (list and map)`.
+5. Remove the legends with their small **x**. The titles explain the colours. Hide the titles of the four KPI sheets.
 6. **Note** (size 8, grey):
 
    ```text
@@ -341,7 +345,7 @@ This chart shows Youssef's result, from section 16.2.6 of the report. For each s
    Segments need 250 trips at peak and 250 late in the evening. On the map they are straight lines between stops, not the real path.
    ```
 
-7. **Link the list and the map:** **Dashboard > Actions > Add Action > Highlight**. Source and target: only `Top segments` and `Loss map`. Run on **Hover**. Selected field: **Segment Id**.
+7. **Link the list and the map:** **Dashboard > Actions > Add Action > Highlight**. Source and target: only `Top segments` and `Loss map`. Run on **Hover**. Selected field: **Segment Id**. Pointing at a bar now shows this segment on the map.
 
 ## Step 11. Test it
 
@@ -357,7 +361,7 @@ First compare with the results in `outputs/sql/` (for Q9, in `outputs/eda/`), wi
 | Top segments | `q5_2_worst_segments.csv` | The first ten rows |
 | Vehicles and bus speed | `q9_day_index.csv` | The three hours in step 9 |
 
-Then test the filters. These values were calculated from the same files with Pandas.
+Then test the filters. These values were calculated from the same files with Pandas, and all of them matched in Tableau on 29 December 2026. To count the blue lines, use the temporary filter from step 8.11.
 
 | What to look at | Brooklyn, Local, Afternoon | Bronx, Express, Both | Manhattan, All, Morning |
 |---|---|---|---|
