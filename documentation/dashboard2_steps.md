@@ -315,7 +315,7 @@ This chart shows Youssef's result, from section 16.2.6 of the [detailed notes](.
 
 ## Step 10. Put the dashboard together
 
-1. **New Dashboard**, name `2 Congestion`. **Fixed size 1200 x 900**, **Floating**, as in dashboard 1.
+1. **New Dashboard**, name `2 Congestion`. **Fixed size 1200 x 900**, **Floating**, and **Range** at the end, as in dashboard 1.
 2. Drag the objects and type these positions in the **Layout** tab. Press **Tab** after each number, not Enter.
 
 | Object | x | y | w | h |

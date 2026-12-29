@@ -307,7 +307,7 @@ Keep the text under a number at 35 characters or fewer. A longer text does not f
 ## Step 11. Put the dashboard together
 
 1. Click **New Dashboard** and name it `1 Mobility overview`.
-2. On the left, under **Size**, change **Range** to **Fixed size**, choose **Custom**, and type **1200 x 900**.
+2. On the left, under **Size**, change **Range** to **Fixed size**, choose **Custom**, and type **1200 x 900**. After the last object is in place, change it back to **Range**, with a minimum of 1200 x 900 and a maximum of 2400 x 1500. The dashboard then grows with the window, and numbers still fit on a screen with enlarged text.
 3. Lower on the left, click **Floating**. Every object then stays exactly where you put it.
 4. Drag each sheet onto the dashboard. Click it, open the **Layout** tab on the left, and type its position. Press **Tab** after each number. On the four KPI sheets, also untick **Show title**.
 

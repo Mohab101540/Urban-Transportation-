@@ -278,7 +278,7 @@ On dashboard 1 orange means subway. Here it means the group Morning, and the sec
 
 ## Step 9. Put the dashboard together
 
-1. **New Dashboard**, name `3 Demand and capacity`. **Fixed size 1200 x 900**, **Floating**.
+1. **New Dashboard**, name `3 Demand and capacity`. **Fixed size 1200 x 900**, **Floating**, and **Range** at the end, as in dashboard 1.
 2. Type these positions in the **Layout** tab, and press **Tab** after each number. The three parameters appear by themselves with the first two charts.
 
 | Object | x | y | w | h |

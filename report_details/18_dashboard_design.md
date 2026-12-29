@@ -22,7 +22,7 @@ Tableau Public cannot connect to MySQL. The workbook therefore reads ten CSV fil
 
 ## 18.3 One layout for all three
 
-Every dashboard has the same size, 1200 by 900 pixels, and the same order from top to bottom:
+Every dashboard has the same size, at least 1200 by 900 pixels, grows with the window, and the same order from top to bottom:
 
 1. the question as a title, with the filters beside it;
 2. four numbers that summarise the whole city;
@@ -90,7 +90,7 @@ All compared values agree. We did not compare every mark or every combination of
 
 ## 18.8 Limits of the design
 
-- The size is fixed for a computer screen. The dashboards are not designed for a phone.
+- The size is meant for a computer screen. The dashboards are not designed for a phone.
 - The borough is one parameter for the whole workbook. A choice on one dashboard also changes the others.
 - Tableau hides labels that would overlap, so not every blue dot on dashboard 3 has a name. The name appears when the reader points at the dot.
 - On the map of dashboard 2, a segment is a straight line between two stops and not the real street.
