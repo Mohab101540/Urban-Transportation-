@@ -90,7 +90,7 @@ No. The travel times include stops, so boarding passengers also slow buses down.
 Streets are quieter then, and buses still run. It is not perfectly free-flowing traffic, so the real loss may be larger. With other quiet hours the loss is between 22% and 32%, so we say "about a quarter".
 
 **What do you recommend from the bus speed results?**
-Study the segments that lose the most bus time first, such as `Q44+` on Main Street and `M15+` on 1 and 2 Avenue, and make sure that bus priority covers the whole **afternoon**. The slowest streets, such as 8 Avenue near 34 Street, are not among the 20 segments that lose the most time. First check on site whether traffic or boarding causes the delay, because our data cannot separate them.
+First repeat the measurements with newer data. Then study the segments that lose the most bus time, such as `Q44+` on Main Street and `M15+` on 1 and 2 Avenue, and make sure that bus priority covers the whole **afternoon**. The slowest streets, such as 8 Avenue near 34 Street, are not among the 20 segments that lose the most time. Before choosing a measure, check on site whether traffic or boarding causes the delay, because our data cannot separate them.
 
 **What are the limits of your part?**
 - One year cannot show whether the seasons repeat.

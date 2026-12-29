@@ -8,10 +8,10 @@ We join public data on riders, speed and seats to find out where New York buses 
 **What are the main results?**
 - Demand is highest at 07:00, but local buses are slowest at 15:00.
 - Buses are about 25% slower at peak times than late in the evening. This adds up to 1.09 million bus-hours in 2023.
-- Busy, slow and full are three different conditions. Few routes have all of them.
+- Busy, slow and full are three different conditions. Busy local routes tend to be slower, for example, but busy express routes are not.
 
 **What do you recommend?**
-Study the segments that lose the most bus time first: `Q44+`, `M15+`, `BX12+` and `B35`. Make sure that bus priority covers 14:00 to 18:59. Plan express seats by direction and hour.
+We give four steps, in this order. First, repeat the measurements with newer data, because the network has changed. Second, study the segments that lose the most bus time, on `Q44+`, `M15+`, `BX12+` and `B35`. Third, check that bus priority covers 14:00 to 18:59. Fourth, plan express seats by direction and hour.
 
 **Did anything change after 2023?**
 Yes. Congestion pricing began in January 2025, and Manhattan buses became up to 5% faster in the first month. The Queens bus network was redesigned in 2025. Our first recommendation is therefore to repeat the analysis with newer data.
@@ -47,9 +47,9 @@ Add a second year, add passenger counts at each stop, and use live vehicle posit
 | 1 | Youssef | 0:35 |
 | 2 to 4 | Mohab | 2:25 |
 | 5 | Youssef | 1:00 |
-| 6 and 7 | Mohab | 1:30 |
-| 8 | Youssef | 1:15 |
-| 9 to 11 | Vincent | 2:55 |
-| **Total** | | **9:40** |
+| 6 to 8 | Mohab | 1:50 |
+| 9 | Youssef | 1:15 |
+| 10 to 12 | Vincent | 2:55 |
+| **Total** | | **10:00** |
 
-For the 20-minute version, use the parts of the notes marked "IF THERE IS MORE TIME", "SHOW" and "LIVE DEMO". The times are estimates and must be tested in the rehearsal.
+For the 20-minute version, use the parts of the notes marked "IF THERE IS MORE TIME", "SHOW" and "LIVE DEMO". The times are estimates for a normal speaking speed and must be tested in the rehearsal. If you run late, leave out the live demo first, and then the sentences about the query on slide 7.

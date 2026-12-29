@@ -34,6 +34,8 @@ uv pip install -r requirements.txt
 .venv\Scripts\python.exe python\clean_capacity_traffic.py
 
 # Explore and group
+.venv\Scripts\python.exe python\explore_data.py
+.venv\Scripts\python.exe python\extra_checks.py
 .venv\Scripts\python.exe python\eda_bus.py
 .venv\Scripts\python.exe python\bus_statistics.py
 .venv\Scripts\python.exe python\eda_subway_demand.py
@@ -44,7 +46,8 @@ uv pip install -r requirements.txt
 
 # Database and queries
 .venv\Scripts\python.exe python\load_database.py
-.venv\Scripts\python.exe python\run_q1_q3.py
+.venv\Scripts\python.exe python\draw_er_diagram.py
+.venv\Scripts\python.exe python\run_q1_q3.py --mysql
 .venv\Scripts\python.exe python\run_q4_q5.py --mysql
 .venv\Scripts\python.exe python\run_q6_q7.py
 .venv\Scripts\python.exe python\traffic_and_speed.py

@@ -4,7 +4,7 @@ The recommendations are for planners at the MTA and NYC DOT. Each one states the
 
 ## 21.1 Repeat the measurements with newer data
 
-This should come first, because the network has changed since 2023. Congestion pricing began in January 2025, and nearly all buses in Manhattan became faster in its first month, by up to 5% (Office of the New York City Comptroller, 2025). The redesigned bus network in Queens has been in full operation since September 2025 (Mass Transit, 2025), which may have changed routes such as `Q44+` and `Q23`.
+This should come first, because the network has changed since 2023. Congestion pricing began in January 2025, and nearly all buses in Manhattan became faster in its first month, by up to 5% (Office of the New York City Comptroller, 2025). The redesigned bus network in Queens has been in full operation since September 2025 (MTA, 2025), which may have changed routes such as `Q44+` and `Q23`.
 
 Our scripts can process another year once the dates in the download script are changed and the cleaning checks are reviewed. The results for Manhattan and Queens need this step most. If a segment below no longer loses much time, it should leave the list.
 
@@ -32,7 +32,7 @@ Current bus lane hours are not part of our data. They must be compared with our 
 
 ## 21.4 On busy and slow local routes, measure the time at stops
 
-Local routes such as `B41`, `B35`, `Q23` and `M15` have many riders and a low speed. Part of their travel time is spent at stops while passengers board. Where this part is large, faster boarding would help more than a bus lane. The Comptroller reports that boarding through all doors helped to improve speeds on Select Bus Service routes by up to 19% (Office of the New York City Comptroller, 2025).
+Local routes such as `B41`, `B35`, `Q23` and `M15` have many riders and a low speed. Part of their travel time is spent at stops while passengers board. Where this part is large, faster boarding would help more than a bus lane. The Comptroller reports that boarding through all doors helped to improve speeds on Select Bus Service routes by up to 19%. It adds that the MTA dropped its plan to extend this to other routes because of fare evasion (Office of the New York City Comptroller, 2025). Any new proposal would have to deal with this problem.
 
 Our data gives one travel time for each segment and cannot separate stopping from driving. We therefore recommend measuring the time at stops on these routes first. The result decides which measure is suitable.
 
@@ -52,5 +52,5 @@ Morning stations have about half of their weekday riders between 05:00 and 09:59
 
 ## Sources cited in this section
 
-- Mass Transit. (2025, September 3). *MTA fully implements Queens bus network redesign* [Press release]. https://www.masstransitmag.com/bus/press-release/55313893/metropolitan-transportation-authority-ny-mta-mta-fully-implements-queens-bus-network-redesign
+- Metropolitan Transportation Authority. (2025, September 3). *MTA fully implements Queens bus network redesign* [Press release]. Mass Transit. https://www.masstransitmag.com/bus/press-release/55313893/metropolitan-transportation-authority-ny-mta-mta-fully-implements-queens-bus-network-redesign
 - New York City Department of Transportation. (2017, July 24). *DOT releases status report on "Transit Signal Priority" technology used to speed MTA buses* [Press release]. https://www.nyc.gov/html/dot/html/pr2017/pr17-055.shtml
