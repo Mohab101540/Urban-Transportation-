@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Transportation Analytics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<nav id="sidebar" aria-label="Dashboards">
+  <a class="logo" href="#/home" aria-label="Urban Transportation Analytics, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="19" rx="4"/><path d="M4 16h24M16 5v11M9 24v3M23 24v3"/></svg>
+    <span class="label">Urban Transportation<br>Analytics</span>
+  </a>
+  <ul id="menu"></ul>
+  <button id="collapse" type="button" aria-expanded="true"></button>
+</nav>
+<div id="shade" hidden></div>
+<div id="main">
+  <header>
+    <button id="open-menu" class="icon" type="button" aria-label="Open the menu"></button>
+    <h1 id="page-title"></h1>
+    <a id="bell" class="icon" href="#/notifications"></a>
+    <a id="gear" class="icon" href="#/settings" aria-label="Settings"></a>
+    <button id="profile" class="avatar" type="button" popovertarget="team" aria-label="About the project team">NYC</button>
+    <div id="team" popover>
+      <strong>Project team</strong>
+      <p>Mohab: bus data<br>Youssef: database, capacity and traffic counts<br>Vincent: subway data and Tableau</p>
+      <p>Data Wrangling and Visualization course project. The page has no accounts and sends nothing.</p>
+    </div>
+  </header>
+  <form id="filters" aria-label="Filters"></form>
+  <main id="content" tabindex="-1"></main>
+  <footer>New York City, 2023. Data: Metropolitan Transportation Authority and New York City Department of Transportation. Historical data, not live.</footer>
+</div>
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+<noscript>This dashboard needs JavaScript.</noscript>
+<script src="vendor/echarts.min.js"></script>
+<script src="data.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
