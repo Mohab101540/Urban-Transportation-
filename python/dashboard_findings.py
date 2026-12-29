@@ -1,4 +1,4 @@
-"""Facts that need more than one chart of the dashboards, for section 19 of the report.
+"""Facts that need more than one chart of the dashboards, for section 19 of report_details.
 
 Reads the files behind the dashboards and writes outputs/eda/dashboard_findings.json.
 

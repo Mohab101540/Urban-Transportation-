@@ -13,17 +13,17 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - 102 of 346 bus routes are both busy and slow for their type.
 - Only 5 of 158 express route directions reach 70% of their seats, even in their fullest hour.
 
-The data covers 2023 only and does not prove why buses are slow. Section 22 of the report lists the limits.
+The data covers 2023 only and does not prove why buses are slow. Section 10 of the report lists the limits.
 
 ## Start here
 
 | To see | Open |
 |---|---|
 | The dashboards | [Tableau workbook](tableau/transportation_dashboard.twbx), or download the repository and double-click `web_dashboard/index.html` ([guide](web_dashboard/README.md)) |
-| The report | Run `python/build_report.py`, or read the files in [report](report) |
+| The report | [Report](report/report.md). Run `python/build_report.py` for the Word file. Longer notes on every step are in [report_details](report_details/README.md) |
 | The slides | [Presentation](presentation/presentation.pptx) and [questions and answers](presentation/qa_0_general.md) |
 | The database | [Schema](sql/schema.sql), [diagram](outputs/database/er_diagram.png) and [how to build it](documentation/phase4_database.md) |
-| How to repeat everything | [Report section 25.2](report/25_appendices.md) |
+| How to repeat everything | [List of commands](report_details/25_appendices.md) |
 ## Documents
 
 - [Phase 1 plan](documentation/phase1_plan.md): scope, dataset comparison, questions, database draft, workload and schedule
@@ -38,7 +38,7 @@ The data covers 2023 only and does not prove why buses are slow. Section 22 of t
 - [Dashboard 1](tableau/dashboard1.png) and its [steps](documentation/dashboard1_steps.md): picture, formulas and click-by-click Tableau steps. The workbook is `tableau/transportation_dashboard.twbx`
 - [Dashboard 2](tableau/dashboard2.png) and its [steps](documentation/dashboard2_steps.md): the same for Q4, Q5 and Q9
 - [Dashboard 3](tableau/dashboard3.png) and its [steps](documentation/dashboard3_steps.md): the same for Q6, Q7 and Q8, and who built which chart
-- [Report guide](report/README.md): who writes which section, the template and how to build the Word file
+- [Detailed notes](report_details/README.md): the long version of each part, and who wrote what
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners
 - Slides and questions for each speaker: bus data ([slides](presentation/1_bus_data_mohab.pptx), [questions](presentation/qa_1_bus_data_mohab.md)), database and load ([slides](presentation/2_database_load_youssef.pptx), [questions](presentation/qa_2_database_load_youssef.md)), subway and dashboards ([slides](presentation/3_subway_dashboards_vincent.pptx), [questions](presentation/qa_3_subway_dashboards_vincent.md))
 - [Data folder guide](data/README.md): how to download the data yourself

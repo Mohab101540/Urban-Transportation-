@@ -12,7 +12,7 @@ All code, queries, results and dashboards are at https://github.com/Mohab101540/
 | `web_dashboard` | The interactive web version of the results |
 | `outputs` | Result tables, charts and the results of the checks |
 | `documentation` | Data dictionary, notes on each phase and the steps to build the dashboards |
-| `report`, `presentation` | This report, the slides, and questions with answers |
+| `report`, `presentation` | The short report, the slides, and questions with answers |
 | `tests` | Automatic tests |
 
 The [data dictionary](../documentation/data_dictionary.md) lists every table and column.
@@ -56,7 +56,7 @@ uv pip install -r requirements.txt
 .venv\Scripts\python.exe python\dashboard_findings.py
 .venv\Scripts\python.exe python\build_web_dashboard.py
 .venv\Scripts\python.exe -m pytest
-.venv\Scripts\python.exe python\build_report.py --final
+.venv\Scripts\python.exe python\build_report.py
 ```
 
 The publishers may revise their data. The file `data/raw/manifest.json` holds the query and checksum of every file, so a later download can be compared with ours.
@@ -72,7 +72,7 @@ The publishers may revise their data. The file `data/raw/manifest.json` holds th
 | Q4 and Q5 | MySQL compared with Pandas | 13 of 13 match |
 | Q6 and Q7 | MySQL compared with Pandas | 16 of 16 match |
 | Tableau dashboards | Main and filtered values compared with SQL and Pandas | All compared values match |
-| Code | Automatic tests | 69 of 69 pass |
+| Code | Automatic tests | 66 of 66 pass |
 
 ## 25.4 Web dashboard
 

@@ -329,15 +329,15 @@ function notices() {
 const unread = () => { const read = load("read", []); return notices().filter((n) => !read.includes(n.id)).length; };
 
 const QUESTIONS = [
-  ["Q1", "When does demand peak?", "Bus demand is highest at 07:00 and subway demand at 17:00. Seven peak hours carry 55% of weekday bus riders.", "demand", "sql/q1_q3.sql", "report/16_eda_1_bus.md"],
-  ["Q2", "How does demand change through the year?", "Weekday bus demand is highest in May and 19% lower in December. The subway is lowest in August and highest in October.", "demand", "sql/q1_q3.sql", "report/16_eda_1_bus.md"],
-  ["Q3", "Which routes and stations are busiest?", "Q58 leads the bus routes with 6.6 million riders, and Times Sq-42 St the stations with 42.7 million.", "places", "sql/q1_q3.sql", "report/16_eda_3_busiest_patterns.md"],
-  ["Q4", "Where and when are buses slowest?", "In the afternoon peak in every borough. Manhattan is slowest, at 5.3 mph.", "speed", "sql/q4_q5.sql", "report/15_sql_1_bus_speed.md"],
-  ["Q5", "How much speed is lost at peak times?", "About a quarter compared with the late evening, which adds up to about 1.09 million bus-hours.", "speed", "sql/q4_q5.sql", "report/15_sql_1_bus_speed.md"],
-  ["Q6", "Are busy routes also slow?", "102 of 346 routes are. Busier local routes tend to be slower, and busier express routes do not.", "capacity", "sql/q6_q7.sql", "report/15_sql_2_load.md"],
-  ["Q7", "Which express buses are full or empty?", "The average load is 36%. Only 5 of 158 route directions reach 70% in their fullest hour.", "capacity", "sql/q6_q7.sql", "report/15_sql_2_load.md"],
-  ["Q8", "Which daily patterns exist?", "Bus routes are All-day or Peak-only. Stations are Morning, Two-peak or Evening.", "patterns", "python/cluster_patterns.py", "report/16_eda_3_busiest_patterns.md"],
-  ["Q9", "Do vehicle counts and bus speed move together?", "Partly. Buses are faster at night, when few vehicles pass. During the day the link is weak and differs between streets.", "speed", "python/traffic_and_speed.py", "report/16_eda_2_load_traffic.md"],
+  ["Q1", "When does demand peak?", "Bus demand is highest at 07:00 and subway demand at 17:00. Seven peak hours carry 55% of weekday bus riders.", "demand", "sql/q1_q3.sql", "report_details/16_eda_1_bus.md"],
+  ["Q2", "How does demand change through the year?", "Weekday bus demand is highest in May and 19% lower in December. The subway is lowest in August and highest in October.", "demand", "sql/q1_q3.sql", "report_details/16_eda_1_bus.md"],
+  ["Q3", "Which routes and stations are busiest?", "Q58 leads the bus routes with 6.6 million riders, and Times Sq-42 St the stations with 42.7 million.", "places", "sql/q1_q3.sql", "report_details/16_eda_3_busiest_patterns.md"],
+  ["Q4", "Where and when are buses slowest?", "In the afternoon peak in every borough. Manhattan is slowest, at 5.3 mph.", "speed", "sql/q4_q5.sql", "report_details/15_sql_1_bus_speed.md"],
+  ["Q5", "How much speed is lost at peak times?", "About a quarter compared with the late evening, which adds up to about 1.09 million bus-hours.", "speed", "sql/q4_q5.sql", "report_details/15_sql_1_bus_speed.md"],
+  ["Q6", "Are busy routes also slow?", "102 of 346 routes are. Busier local routes tend to be slower, and busier express routes do not.", "capacity", "sql/q6_q7.sql", "report_details/15_sql_2_load.md"],
+  ["Q7", "Which express buses are full or empty?", "The average load is 36%. Only 5 of 158 route directions reach 70% in their fullest hour.", "capacity", "sql/q6_q7.sql", "report_details/15_sql_2_load.md"],
+  ["Q8", "Which daily patterns exist?", "Bus routes are All-day or Peak-only. Stations are Morning, Two-peak or Evening.", "patterns", "python/cluster_patterns.py", "report_details/16_eda_3_busiest_patterns.md"],
+  ["Q9", "Do vehicle counts and bus speed move together?", "Partly. Buses are faster at night, when few vehicles pass. During the day the link is weak and differs between streets.", "speed", "python/traffic_and_speed.py", "report_details/16_eda_2_load_traffic.md"],
 ];
 
 const ICONS = {
@@ -369,7 +369,7 @@ const PAGES = {
   capacity: { name: "Capacity performance", title: "Capacity performance: which routes are busy, slow or full?", uses: ["type", "borough", "day"], cards: () => [C.scatter(), C.fullest(), C.quadrants(), C.loadHours()] },
   patterns: { name: "Daily patterns", title: "Daily patterns: which places behave alike?", uses: ["borough"], cards: () => [C.pattern("Bus routes"), C.pattern("Stations"), C.groupMap(), C.groupSizes()] },
   reports: { name: "Reports", title: "Reports: the nine questions and their answers", uses: [],
-    html: () => `<div class="bar no-print"><button type="button" data-all>Download all result tables (Excel)</button><a href="${REPO}report/README.md" target="_blank" rel="noopener">Report guide on GitHub</a></div><div class="grid">${QUESTIONS.map(([q, title, answer, page, code, section]) => `<section class="card report"><h2>${q}. ${title}</h2><p>${answer}</p><div class="go"><a href="#/${page}">Open the charts</a><a href="${REPO}${code}" target="_blank" rel="noopener">${code.startsWith("sql") ? "SQL" : "Python"}</a><a href="${REPO}${section}" target="_blank" rel="noopener">Report section</a></div></section>`).join("")}</div>` },
+    html: () => `<div class="bar no-print"><button type="button" data-all>Download all result tables (Excel)</button><a href="${REPO}report/report.md" target="_blank" rel="noopener">Read the report on GitHub</a></div><div class="grid">${QUESTIONS.map(([q, title, answer, page, code, section]) => `<section class="card report"><h2>${q}. ${title}</h2><p>${answer}</p><div class="go"><a href="#/${page}">Open the charts</a><a href="${REPO}${code}" target="_blank" rel="noopener">${code.startsWith("sql") ? "SQL" : "Python"}</a><a href="${REPO}${section}" target="_blank" rel="noopener">Report section</a></div></section>`).join("")}</div>` },
   explorer: { name: "Data explorer", title: "Data explorer: search and export the result tables", uses: [], html: () => explorerHtml() },
   notifications: { name: "Notifications", title: "Notifications: unusual days and limits of the data", uses: [],
     html: () => { const read = load("read", []); return `<p class="lead">These notes were found in the 2023 data. They are not live alerts.</p><div class="bar no-print"><button type="button" data-read>Mark all as read</button></div><section class="card wide"><ul class="events">${notices().map((n) => `<li class="${read.includes(n.id) ? "" : "unread"}">${n.title}<small>${n.text} <a href="#/${n.page}">Open the charts</a></small></li>`).join("")}</ul></section>`; } },

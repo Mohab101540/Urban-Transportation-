@@ -1,6 +1,6 @@
 # Questions and answers: bus data (Mohab)
 
-Short answers for the discussion. Details are in the [report](../report/README.md). Practise saying them in your own words.
+Short answers for the discussion. Details are in the [report](../report/report.md) and the [detailed notes](../report_details/README.md). Practise saying them in your own words.
 
 ## The project
 

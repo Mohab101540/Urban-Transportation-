@@ -189,7 +189,7 @@ Lead roles stay as assigned. As first written, though, Mohab alone would hold mo
 | **Tableau** | Checks dashboard 2 | Builds dashboard 3 with Vincent | Dashboards 1 and 2, overall design |
 | **Report** | Sources and collection, plus everything about the bus data and Q4-Q5 | Database and ER diagram, plus everything about capacity, traffic counts and Q6-Q7 | Dashboards and visual results, plus everything about the subway data and Q1-Q3 |
 
-The full split of all 25 report sections is in the [report guide](../report/README.md). All three share the introduction, insights, recommendations, limitations and rehearsal. We will compare workload at the end of each milestone and move tasks if it is uneven.
+The full split of all 25 report sections is in the [guide to the detailed notes](../report_details/README.md). All three share the introduction, insights, recommendations, limitations and rehearsal. We will compare workload at the end of each milestone and move tasks if it is uneven.
 
 **Git rule:** everyone commits their own work from their own account. Nobody commits on another member's behalf.
 

@@ -68,7 +68,7 @@ The source has no zero rows, so an hour without riders is simply absent. 85,960 
 
 ### Outliers
 
-`python/subway_statistics.py` compares each hour with the same station's median for that weekday and hour. It finds 2,133 hours more than 3 times above it and 23,069 below a third of it, where at least 100 riders are usual. We kept them all: the largest are at 161 St-Yankee Stadium, and 47% of the low ones fall on federal holidays. Details are in [subway_statistics.json](../outputs/eda/subway_statistics.json) and report section 10.3.6.
+`python/subway_statistics.py` compares each hour with the same station's median for that weekday and hour. It finds 2,133 hours more than 3 times above it and 23,069 below a third of it, where at least 100 riders are usual. We kept them all: the largest are at 161 St-Yankee Stadium, and 47% of the low ones fall on federal holidays. Details are in [subway_statistics.json](../outputs/eda/subway_statistics.json) and [section 10.3.6 of the detailed notes](../report_details/10_cleaning_3_subway.md).
 
 ## 3. Does the 6-hour limit matter?
 

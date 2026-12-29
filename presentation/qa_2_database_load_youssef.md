@@ -1,6 +1,6 @@
 # Questions and answers: database, express load and traffic (Youssef)
 
-Short answers for the discussion. Details are in sections 8.2 to 17.2 of the [report](../report/README.md). Practise saying them in your own words.
+Short answers for the discussion. Details are in the [report](../report/report.md) and in sections 8.2 to 17.2 of the [detailed notes](../report_details/README.md). Practise saying them in your own words.
 
 ## Cleaning and transformation
 
@@ -17,7 +17,7 @@ We do not report them as full. Each one rests on 1 or 2 trips. Without the flagg
 No. Four street segments have two different volumes for the same 15 minutes. They come from two recorders. We separated them, flagged them and left them out of Q9, because we do not know what each recorder measured.
 
 **What is the dead counter?**
-Site `115413-N` reports zero vehicles for 15 days. The street was not empty, so we flagged these days. Otherwise a broken counter would look like a street without cars.
+Site `115413-N` reports zero vehicles for 15 days. The counter may have failed, or the street may have been closed. We cannot tell, so we flagged these days and left them out of Q9.
 
 **How did you put the traffic sites on a map?**
 Their coordinates use the New York State Plane system in feet. We converted them to latitude and longitude with the pyproj library, and checked on a map that all 150 sites land in the right borough.

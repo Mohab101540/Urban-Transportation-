@@ -35,7 +35,7 @@ No. We show where and when. The travel time includes stops, so traffic, passenge
 The errors looked like normal data. Zeros could mean no riders or no bus, rows that looked like duplicates were parts of one hour, and a direct join would have counted riders many times.
 
 **How can someone repeat the project?**
-All scripts are in the repository. Section 25.2 of the report lists the commands in order. The raw data is downloaded again, and checksums show if it has changed.
+All scripts are in the repository. Section 25.2 of the [detailed notes](../report_details/25_appendices.md) lists the commands in order. The raw data is downloaded again, and checksums show if it has changed.
 
 **What would you do with more time?**
 Add a second year, add passenger counts at each stop, and use live vehicle positions to separate the time at stops from the time in traffic.

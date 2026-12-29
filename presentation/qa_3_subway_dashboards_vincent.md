@@ -1,6 +1,6 @@
 # Questions and answers: subway, clusters and dashboards (Vincent)
 
-Short answers for the discussion. Details are in sections 8.3 to 19 of the [report](../report/README.md). Practise saying them in your own words.
+Short answers for the discussion. Details are in the [report](../report/report.md) and in sections 8.3 to 19 of the [detailed notes](../report_details/README.md). Practise saying them in your own words.
 
 ## Cleaning and transformation
 

@@ -1,4 +1,4 @@
-"""Descriptive statistics for bus demand and bus speed (report section 17).
+"""Descriptive statistics for bus demand and bus speed (section 17 of report_details).
 
 Reads data/processed/ and writes outputs/eda/bus_statistics.json and one chart.
 Usage: python python/bus_statistics.py

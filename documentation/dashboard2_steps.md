@@ -279,7 +279,7 @@ This chart always shows both peaks, so `Choose peak` does not change it.
 
 ## Step 9. Vehicles and bus speed (Q9)
 
-This chart shows Youssef's result, from section 16.2.6 of the report. For each site, the average of the hours from 07:00 to 19:59 is set to 100. A value of 150 means 50% above that average.
+This chart shows Youssef's result, from section 16.2.6 of the [detailed notes](../report_details/16_eda_2_load_traffic.md). For each site, the average of the hours from 07:00 to 19:59 is set to 100. A value of 150 means 50% above that average.
 
 1. New worksheet, name `Traffic and speed`, source `Sites`.
 2. Drag **Hour** to **Columns**. Right-click the pill and choose **Dimension**, then right-click it again and choose **Continuous**.
