@@ -4,21 +4,26 @@ How do bus demand, bus speed and crowding interact across New York City, and whe
 
 A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and **Vincent**, going from raw public data through Python cleaning, a MySQL database and Tableau dashboards.
 
-## Status
+## Results
 
-**Phase 3 is in progress.** Bus ridership, bus speeds and subway data are cleaned, and the bus speed queries are written. Express capacity and traffic counts are cleaned too.
+![Dashboard 2, congestion](tableau/dashboard2.png)
 
-| Phase | State |
+- Bus demand is highest at 07:00 on weekdays, but local buses are slowest at 15:00.
+- At peak times, buses are about 25% slower than late in the evening. This adds up to 1.09 million bus-hours in 2023.
+- 102 of 346 bus routes are both busy and slow for their type.
+- Only 5 of 158 express route directions reach 70% of their seats, even in their fullest hour.
+
+The data covers 2023 only and does not prove why buses are slow. Section 22 of the report lists the limits.
+
+## Start here
+
+| To see | Open |
 |---|---|
-| 1. Discovery and planning | Approved by Mohab |
-| 2. Data acquisition and exploration | Done |
-| 3. Python data engineering | Cleaning done for all six sources |
-| 4. SQL database and analysis | Database ready. Queries for Q1 to Q7 and the export views written |
-| 5. Tableau dashboards | Dashboards 1, 2 and 3 built and checked |
-| 6. Integration and validation | Not started |
-| 7. Report and presentation | Sections 6 to 19 drafted, shared sections to do |
-| 8. Final audit | Not started |
-
+| The dashboards | [Tableau workbook](tableau/transportation_dashboard.twbx), or download the repository and double-click `web_dashboard/index.html` ([guide](web_dashboard/README.md)) |
+| The report | Run `python/build_report.py`, or read the files in [report](report) |
+| The slides | [Presentation](presentation/presentation.pptx) and [questions and answers](presentation/qa_0_general.md) |
+| The database | [Schema](sql/schema.sql), [diagram](outputs/database/er_diagram.png) and [how to build it](documentation/phase4_database.md) |
+| How to repeat everything | [Report section 25.2](report/25_appendices.md) |
 ## Documents
 
 - [Phase 1 plan](documentation/phase1_plan.md): scope, dataset comparison, questions, database draft, workload and schedule
@@ -35,16 +40,16 @@ A Data Wrangling and Visualization course project by **Mohab**, **Youssef** and 
 - [Dashboard 3](tableau/dashboard3.png) and its [steps](documentation/dashboard3_steps.md): the same for Q6, Q7 and Q8, and who built which chart
 - [Report guide](report/README.md): who writes which section, the template and how to build the Word file
 - [Data dictionary](documentation/data_dictionary.md): agreed tables, columns and owners
-- [Bus data slides](presentation/1_bus_data_mohab.pptx) and [questions and answers](presentation/qa_1_bus_data_mohab.md)
+- Slides and questions for each speaker: bus data ([slides](presentation/1_bus_data_mohab.pptx), [questions](presentation/qa_1_bus_data_mohab.md)), database and load ([slides](presentation/2_database_load_youssef.pptx), [questions](presentation/qa_2_database_load_youssef.md)), subway and dashboards ([slides](presentation/3_subway_dashboards_vincent.pptx), [questions](presentation/qa_3_subway_dashboards_vincent.md))
 - [Data folder guide](data/README.md): how to download the data yourself
 - [Data sources](references/data_sources.md): citations, terms of use and the checks run on each source
 
-## Planned stack
+## Tools
 
-Python 3.12 (Pandas, NumPy, Scikit-learn), MySQL 8.0, Tableau Public.
+Python 3.12 (Pandas, NumPy, Scikit-learn), MySQL 8.0, Tableau Public 2026.3. The web dashboard uses Apache ECharts 5.6.0.
 
 ## How we work
 
 - Finished a task? Pull `main`, run the tests, then push straight to `main`. Nobody has to approve it.
 - Everyone commits from their own GitHub account.
-- Raw data, passwords and `.env` files are never committed. Scripts will download the data again.
+- Raw data, passwords and `.env` files are never committed. The scripts download the data again.
