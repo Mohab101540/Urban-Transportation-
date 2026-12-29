@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 
-from build_report import join  # noqa: E402
+from build_report import cover_options, join  # noqa: E402
 
 BUS = ("10_cleaning_1_bus.md", 1, "# 10. Cleaning\n\n## 10.1 Bus\n\nBus text.\n\n"
        "## Sources cited in this section\n\n- Zeta. (2023).\n- Alpha. (2023).\n")
@@ -43,3 +43,10 @@ def test_one_file_can_hold_two_sections():
 def test_different_titles_for_one_section_are_rejected():
     with pytest.raises(SystemExit):
         join([BUS, ("10_cleaning_2_capacity.md", 2, "# 10. Other title\n\nText.\n")])
+
+
+def test_cover_page_becomes_title_authors_and_date():
+    sections, _ = join([("01_cover_page.md", None, "# 1. Cover Page\n\nTitle: a\n\nReport\n\nAda\n\nCourse: b\n\n2027\n")])
+    assert cover_options(sections[1]) == [
+        "--metadata=title:Title: a", "--metadata=subtitle:Report", "--metadata=author:Ada",
+        "--metadata=author:Course: b", "--metadata=date:2027"]

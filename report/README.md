@@ -18,7 +18,7 @@ Each member writes separate files. A script joins them into one Word document, s
 | 17 Statistical findings | Bus | Capacity, traffic counts | Subway, clusters |
 | 18, 19 Dashboards, visual results | - | Dashboard 3, with Vincent | All |
 
-**Written together at the end:** 1 cover page, 2 abstract, 3 introduction, 4 problem statement, 5 objectives, 20 insights, 21 recommendations, 22 limitations, 23 conclusion, 25 appendices. Section 24, references, is collected by the script.
+**Written together at the end:** 1 cover page, 2 abstract, 3 introduction, 4 problem statement, 5 objectives, 20 insights, 21 recommendations, 22 limitations, 23 conclusion, 25 appendices. Section 24, references, is collected by the script. The script prints section 1 before the table of contents.
 
 ## File names
 

@@ -11,7 +11,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "report"
 REPOSITORY = "https://github.com/Mohab101540/Urban-Transportation-/blob/main/"
-TITLE = "Urban Transportation Analytics: New York City, 2023"
 SOURCES = "## Sources cited in this section"
 FILE_NAME = re.compile(r"(\d\d)_[a-z_]+?(?:_([123])_[a-z0-9_]+)?\.md")
 
@@ -69,6 +68,13 @@ def join(files):
     return {n: f"# {n}. {titles[n]}\n\n{sections[n]}" for n in sorted(sections)}, missing
 
 
+def cover_options(section):
+    """Return the cover page as Pandoc options, which print it before the table of contents."""
+    title, subtitle, *lines, date = section.split("\n\n")[1:]
+    return [f"--metadata={key}:{value}" for key, value in
+            [("title", title), ("subtitle", subtitle), *(("author", line) for line in lines), ("date", date)]]
+
+
 def check_images(text):
     for link in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", outside_code(text)):
         if not (REPORT / link).exists():
@@ -98,6 +104,7 @@ def style(path):
             fonts = document.styles[name].element.get_or_add_rPr().get_or_add_rFonts()
             for theme in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
                 fonts.attrib.pop(qn(f"w:{theme}"), None)
+    document.styles["Title"].paragraph_format.space_before = Pt(200)  # the cover page
     document.styles["Heading 1"].paragraph_format.page_break_before = True
     for paragraph in document.paragraphs:
         if paragraph.style.name == "Source Code":
@@ -138,6 +145,7 @@ def main():
     parser.add_argument("--final", action="store_true", help="stop if any part is missing")
     final = parser.parse_args().final
     sections, missing = join(read_files(REPORT))
+    count, cover = len(sections), cover_options(sections.pop(1)) if 1 in sections else []
     text = "\n\n".join(sections.values())
     check_images(text)
     for member in MEMBERS.values():
@@ -152,9 +160,9 @@ def main():
     out = REPORT / "build" / "technical_report.docx"
     out.parent.mkdir(exist_ok=True)
     pypandoc.convert_text(text, "docx", format="gfm", outputfile=str(out), extra_args=[
-        "--toc", "--toc-depth=2", f"--metadata=title:{TITLE}", f"--resource-path={REPORT}"])
+        "--toc", "--toc-depth=2", f"--resource-path={REPORT}", *cover])
     style(out)
-    print(f"Written: {out.relative_to(ROOT)} ({len(sections)} sections)")
+    print(f"Written: {out.relative_to(ROOT)} ({count} sections)")
 
 
 if __name__ == "__main__":
