@@ -108,10 +108,12 @@ def uncertain_clock(days):
 
 
 def to_feet(longitude, latitude):
+    """Convert longitude and latitude to New York State Plane feet."""
     return Transformer.from_crs(4326, 2263, always_xy=True).transform(longitude, latitude)
 
 
 def to_degrees(x, y):
+    """Convert New York State Plane feet to longitude and latitude."""
     return Transformer.from_crs(2263, 4326, always_xy=True).transform(x, y)
 
 
@@ -127,8 +129,10 @@ def link_stops(sites, stops):
 
 
 def clean_capacity(log, routes):
+    """Clean the express load data. Weak evidence is flagged and no row is removed."""
     raw = pd.read_csv(RAW / "express_capacity.csv.gz")
     load = raw.rename(columns={"route": "route_id", "trips_with_apc": "trips_measured"})
+    # Convert text dates to keys and use the direction codes of the speed data.
     load["week_start_key"] = pd.to_datetime(load.week).dt.strftime("%Y%m%d").astype("int32")
     load["direction"] = load.direction.map(DIRECTIONS)
     load["is_low_sample"] = load.trips_measured < MIN_TRIPS
@@ -136,6 +140,7 @@ def clean_capacity(log, routes):
 
     log.check("Express routes missing from bus_routes", 0,
               (~load.route_id.isin(routes.route_id)).sum())
+    # The borough must agree with bus_routes before this column can be dropped.
     borough = load.route_id.map(routes.set_index("route_id").borough)
     unclear = borough == "Other"
     log.check("Express rows whose borough disagrees with bus_routes, except 'Other'", 0,
@@ -155,6 +160,7 @@ def clean_capacity(log, routes):
     load = load[key + ["load_percentage", "trips_measured", "is_low_sample"]]
     load = load.sort_values(key, ignore_index=True).astype(
         {"hour": "int8", "trips_measured": "int16"})
+    # Rows, trips and loads must be the same as before cleaning.
     log.check("Express rows", len(raw), len(load))
     log.check("Measured express trips", raw.trips_with_apc.sum(), load.trips_measured.sum())
     log.check("Load times trips", (raw.load_percentage * raw.trips_with_apc).sum(),
@@ -184,6 +190,7 @@ def clean_capacity(log, routes):
 
 
 def clean_traffic(log, stops):
+    """Clean the traffic counts, build the site table and link sites to nearby bus stops."""
     raw = pd.read_csv(RAW / "traffic_counts.csv.gz")
     counts = pd.DataFrame({
         "segment_id_dot": raw.segmentid, "direction": raw.direction.map(DIRECTIONS),
@@ -191,11 +198,13 @@ def clean_traffic(log, stops):
         "borough": raw.boro, "wktgeom": raw.wktgeom, "volume": raw.vol, "hour": raw.hh,
         "minute": raw.mm, "time": pd.to_datetime(dict(
             year=raw.yr, month=raw.m, day=raw.d, hour=raw.hh, minute=raw.mm))})
+    # The two directions of a street are separate sites.
     counts["site_id"] = counts.segment_id_dot.astype(str) + "-" + counts.direction
     counts["date_key"] = counts.time.dt.strftime("%Y%m%d").astype("int32")
     log.change("traffic_counts, count_sites", "Directions NB, SB, EB, WB", "written N, S, E, W",
                len(counts), "Matches bus_segments")
 
+    # Some sites have two volumes for one time. Separate the two recorders.
     repeated_times = counts.groupby(KEY).ngroups - (~counts.duplicated(KEY, keep=False)).sum()
     same_volume = counts.duplicated(KEY + ["volume"]).sum()
     counts["series"], paired = number_series(counts)
@@ -216,6 +225,7 @@ def clean_traffic(log, stops):
     log.change("traffic_counts", "02:00 on 12 March", "kept, noted only", skipped.sum(),
                "Real vehicles. The recorders probably did not change their clocks")
 
+    # Look at whole days: complete, all zero, or with an uncertain clock.
     days = counts.groupby(DAY).agg(
         volume=("volume", "sum"), paired=("is_paired_series", "first"),
         complete=("is_complete_day", "first"), zero=("is_all_zero_day", "first")).reset_index()
@@ -229,12 +239,14 @@ def clean_traffic(log, stops):
                "noted only", ((ratio > OUTLIER_RATIO) | (ratio < 1 / OUTLIER_RATIO)).sum(),
                "Checked for unusual days")
 
+    # Days that can be used for question Q9.
     ready = days.complete & ~days.zero & ~days.paired & ~days.clock
 
     place = ["segment_id_dot", "direction", "street", "from_street", "to_street", "borough"]
     sites = counts[["site_id"] + place + ["wktgeom"]].drop_duplicates()
     log.check("Sites with more than one street, borough or location", 0,
               sites.site_id.duplicated().sum())
+    # Read the position from text and convert feet to degrees.
     points = sites.wktgeom.str.extract(r"^POINT \((\S+) (\S+)\)$").astype(float)
     sites["longitude"], sites["latitude"] = to_degrees(points[0].to_numpy(), points[1].to_numpy())
     sites = sites[["site_id"] + place + ["latitude", "longitude"]]
@@ -247,6 +259,7 @@ def clean_traffic(log, stops):
               & sites.longitude.between(located.longitude.min(), located.longitude.max()))
     log.check("Sites outside the area covered by bus stops", 0, (~inside).sum())
 
+    # The sources share no code, so link sites and stops by distance.
     links = link_stops(sites, located)
     unlinked = ~sites.site_id.isin(links.site_id)
     log.change("site_stop_links", f"Site without a bus stop within {LINK_METRES} m",
@@ -257,12 +270,14 @@ def clean_traffic(log, stops):
     table = counts[key + ["volume", "is_paired_series", "is_complete_day", "is_all_zero_day"]]
     table = table.sort_values(key, ignore_index=True).astype(
         {"series": "int8", "hour": "int8", "minute": "int8", "volume": "int32"})
+    # Rows and vehicles must be the same as before cleaning.
     log.check("Traffic rows", len(raw), len(table))
     log.check("Vehicles counted", raw.vol.sum(), table.volume.sum())
     log.check("Repeated traffic keys", 0, table.duplicated(key).sum())
     log.check("Empty values in traffic_counts", 0, table.isna().sum().sum())
     log.table("traffic_counts", len(raw), raw.shape[1], len(table), table.shape[1])
 
+    # Compare the two recorders at each of these sites.
     pairs = []
     for site in sorted(paired):
         wide = counts[counts.site_id == site].pivot(index="time", columns="series", values="volume")
@@ -292,6 +307,7 @@ def clean_traffic(log, stops):
 
 
 def main():
+    """Run both cleaning steps, then save the tables, the changes and the main figures."""
     for name in ("bus_routes", "bus_stops"):
         if not (PROCESSED / f"{name}.parquet").exists():
             raise SystemExit(f"{name} is missing. Run clean_bus.py first.")

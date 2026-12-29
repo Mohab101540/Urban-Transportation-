@@ -101,6 +101,7 @@ def link_by_site(pairs, hours, min_hours):
 
 
 def summary(link):
+    """Summarise the correlations of all sites."""
     return {"sites": int(link.notna().sum()), "median": round(link.median(), 2),
             "lowest": round(link.min(), 2), "highest": round(link.max(), 2),
             "negative": int((link < 0).sum()), "below_-0.5": int((link < -0.5).sum()),
@@ -108,6 +109,7 @@ def summary(link):
 
 
 def draw_sites(table):
+    """Draw the correlation of each site, for all hours and for daytime."""
     table = table.sort_values("daytime", ascending=False)
     figure, axis = plt.subplots(figsize=(9, 6.5))
     rows = np.arange(len(table))
@@ -147,6 +149,7 @@ def draw_day(pairs, sites):
 
 
 def main():
+    """Match sites with bus segments, compare vehicles with speed and test the choices."""
     sites, segments, stops, counts, calendar, speeds = (
         pd.read_parquet(PROCESSED / f"{name}.parquet") for name in (
             "count_sites", "bus_segments", "bus_stops", "traffic_counts", "calendar", "bus_segment_speeds"))
@@ -166,6 +169,7 @@ def main():
     day = pairs[pairs.hour.isin(DAY) & pairs.site_id.isin(table.index)]
     table["busiest_hour"] = day.loc[day.groupby("site_id").vehicles.idxmax()].set_index("site_id").hour
     table["slowest_hour"] = day.loc[day.groupby("site_id").mph.idxmin()].set_index("site_id").hour
+    # Compare speed in the three busiest and three quietest daytime hours.
     ends = {}
     for site, rows in day.sort_values(["vehicles", "hour"]).groupby("site_id"):
         ends[site] = 100 * (rows.mph.tail(3).mean() / rows.mph.head(3).mean() - 1)
@@ -177,6 +181,7 @@ def main():
     # Dashboard 2 reads this file. Distance and time let Tableau combine hours correctly.
     names[["street", "borough"]].merge(pairs[pairs.site_id.isin(table.index)], on="site_id").round(3).to_csv(OUT / "q9_hours.csv", index=False)
     curve.to_csv(OUT / "q9_day_index.csv")
+    # Repeat the result with other hours and stricter rules.
     tests = {f"{hours[0]:02d}:00 to {hours[-1]}:59": link_by_site(pairs, hours, len(hours))
              for hours in (range(6, 22), range(9, 19))}
     tests["daytime, at least 2 counted days"] = table.daytime[table.days >= 2]

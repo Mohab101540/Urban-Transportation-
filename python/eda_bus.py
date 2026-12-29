@@ -29,6 +29,7 @@ plt.rcParams.update({
 
 
 def finish(figure, axis, title, subtitle, name):
+    """Add the title and subtitle to a chart, save it and close it."""
     axis.set_title(f"{title}\n", loc="left", fontsize=13, fontweight="bold", color=INK)
     axis.text(0, 1.03, subtitle, transform=axis.transAxes, color=SOFT)
     figure.savefig(OUT / f"{name}.png", bbox_inches="tight", facecolor="white")
@@ -36,6 +37,7 @@ def finish(figure, axis, title, subtitle, name):
 
 
 def load_rides():
+    """Bus riders of the whole city for each date and hour, with the calendar columns."""
     rides = pd.read_parquet(PROCESSED / "bus_ridership.parquet",
                             columns=["date_key", "hour", "ridership"])
     calendar = pd.read_parquet(PROCESSED / "calendar.parquet")
@@ -114,6 +116,7 @@ def demand_by_month(hourly, results):
 
 
 def speed_by_hour(results):
+    """Calculate and draw weekday speed by hour, and test the effect of the outliers."""
     segments = pd.read_parquet(PROCESSED / "bus_segments.parquet",
                                columns=["segment_id", "route_type"])
     speeds = pd.read_parquet(PROCESSED / "bus_segment_speeds.parquet",
@@ -122,6 +125,7 @@ def speed_by_hour(results):
     speeds = speeds[speeds.day_number <= 5].merge(segments, on="segment_id")
 
     def average(frame):
+        """Total distance divided by total time for each route type and hour."""
         total = frame.groupby(["route_type", "hour"])[["total_miles", "total_minutes"]].sum()
         return (total.total_miles / (total.total_minutes / 60)).unstack(0)
 
@@ -169,6 +173,7 @@ def compare_outlier_rules(results):
         for name, flag in rules.items()}
 
 def summary_statistics():
+    """Save summary statistics of riders per route for each route type."""
     routes = pd.read_parquet(PROCESSED / "bus_routes.parquet")
     share = pd.read_parquet(PROCESSED / "bus_hourly_share.parquet",
                             columns=["route_id", "weekday_riders_per_day"])
@@ -178,6 +183,7 @@ def summary_statistics():
 
 
 def main():
+    """Run every bus analysis and save the results."""
     OUT.mkdir(parents=True, exist_ok=True)
     results = {}
     hourly = load_rides()

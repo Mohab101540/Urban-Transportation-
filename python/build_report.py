@@ -11,6 +11,7 @@ REPOSITORY = "https://github.com/Mohab101540/Urban-Transportation-/blob/main/"
 
 
 def check_links(text):
+    """Stop if the report points to a picture or file that does not exist."""
     for link in re.findall(r"\]\((\.\./[^)]+)\)", text):
         if not (SOURCE.parent / link).exists():
             raise SystemExit(f"File not found: {link}")
@@ -24,6 +25,7 @@ def style(path):
     from docx.shared import Cm, Pt, RGBColor
 
     def element(tag, **attributes):
+        """Create one Word XML element with its attributes."""
         item = OxmlElement(tag)
         for key, value in attributes.items():
             item.set(qn(f"w:{key}"), value)
@@ -86,6 +88,7 @@ def style(path):
 
 
 def main():
+    """Convert the Markdown report to Word and apply the style."""
     import pypandoc
     text = SOURCE.read_text("utf-8")
     check_links(text)

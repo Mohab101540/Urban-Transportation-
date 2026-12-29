@@ -23,8 +23,10 @@ def compare_with_own_median(rows):
 
 
 def outliers(rows, names):
+    """Compare the standard outlier rules with our own, and test the effect of removal."""
     riders = rows.ridership
     high, low, usual = compare_with_own_median(rows)
+    # The z-score and IQR compare every station with the whole city.
     first, third = riders.quantile([0.25, 0.75])
     spread = third - first
     rules = {"z_score_3": (riders - riders.mean()).abs() > 3 * riders.std(),
@@ -44,6 +46,7 @@ def outliers(rows, names):
     top = rows[high].assign(usual=usual).nlargest(10, "ridership")
     result["largest_high_rows"] = top.assign(name=top.complex_id.map(names))[
         ["name", "date_key", "hour", "ridership", "usual"]].to_dict("records")
+    # Would the results change if the outliers were removed?
     kept = rows[~(high | low)]
     change = kept.groupby("hour").ridership.mean() / rows.groupby("hour").ridership.mean() - 1
     result["largest_hourly_average_change_if_removed_pct"] = float(change.abs().max() * 100)
@@ -77,6 +80,7 @@ def averages(rides, calendar, share, names):
     large = share.loc[ours.nlargest(50).index]
 
     def describe(station):
+        """Riders and two hourly shares of one station."""
         row = share.loc[station]
         return {"name": names[station], "weekday_riders": float(row.weekday_riders_per_day),
                 "share_08": float(row.hour_8), "share_17": float(row.hour_17)}
@@ -99,6 +103,7 @@ def daily_demand():
 
 
 def main():
+    """Calculate all subway statistics and save them as JSON."""
     calendar = pd.read_parquet(PROCESSED / "calendar.parquet")
     rides = pd.read_parquet(PROCESSED / "subway_ridership.parquet").merge(
         calendar[["date_key", "day_number", "day_type", "is_weekend"]], on="date_key",

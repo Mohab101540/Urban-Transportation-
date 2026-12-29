@@ -62,12 +62,14 @@ def service_status(ridership, bus_seen):
 
 
 def clean_speeds(log):
+    """Clean the speed data one month at a time and build the segment, stop and route tables."""
     segments, parts, stops, type_trips, boroughs = None, [], [], [], []
     before = {"rows": 0, "trips": 0, "miles": 0.0, "minutes": 0.0}
     split_rows = 0
     for path in raw_files("bus_speeds"):
         raw = pd.read_csv(path)
         columns_before = raw.shape[1]
+        # Collect stop names and boroughs, which the source repeats in every row.
         for end in ("timepoint", "next_timepoint"):
             stops.append(raw[[f"{end}_stop_id", f"{end}_stop_name", f"{end}_stop_latitude",
                               f"{end}_stop_longitude"]]
@@ -75,16 +77,19 @@ def clean_speeds(log):
                          .drop_duplicates())
         boroughs.append(raw[["route_id", "borough"]].drop_duplicates())
         frame = raw.rename(columns=SPEED_NAMES)
+        # Days have an order, so encode Monday to Sunday as 1 to 7.
         frame["day_number"] = frame.day_of_week.map(
             {day: i for i, day in enumerate(WEEKDAYS, 1)})
         if frame.day_number.isna().any():
             raise SystemExit(f"Unknown day of week in {path.name}")
+        # Remember the totals, to prove later that nothing was lost.
         before["rows"] += len(frame)
         before["trips"] += int(frame.trips.sum())
         before["miles"] += float((frame.miles * frame.trips).sum())
         before["minutes"] += float((frame.minutes * frame.trips).sum())
         type_trips.append(frame.groupby(["route_id", "route_type"], as_index=False).trips.sum())
 
+        # Combine split rows and give every segment a short number.
         merged = combine_split_speeds(frame)
         split_rows += len(frame) - len(merged)
         new = merged[SEGMENT].drop_duplicates()
@@ -100,9 +105,11 @@ def clean_speeds(log):
 
     speeds = pd.concat(parts, ignore_index=True)
     del parts
+    # Doubtful rows are flagged and kept.
     speeds["is_low_sample"] = speeds.trips < MIN_TRIPS
     speeds["is_outlier"] = flag_outliers(speeds)
 
+    # Trips, miles and minutes must be the same as before cleaning.
     log.check("Bus trips in speed data", before["trips"], speeds.trips.sum())
     log.check("Bus miles in speed data", before["miles"], speeds.total_miles.sum(), 1e-9)
     log.check("Bus minutes in speed data", before["minutes"], speeds.total_minutes.sum(), 1e-9)
@@ -129,11 +136,13 @@ def clean_speeds(log):
     log.change("bus_stops", "Stop without name or coordinates", "flagged",
                (~stops.has_location).sum(), "Not available anywhere in the source")
 
+    # Average length of each segment, weighted by trips.
     distance = speeds.groupby("segment_id")[["total_miles", "trips"]].sum()
     segments = segments.assign(segment_id=np.arange(1, len(segments) + 1, dtype="int32"))
     segments["miles"] = segments.segment_id.map(distance.total_miles / distance.trips)
     segments = segments[["segment_id"] + SEGMENT + ["miles"]]
 
+    # A route can have several types. Its main type is the one with most trips.
     types = pd.concat(type_trips).groupby(["route_id", "route_type"], as_index=False).trips.sum()
     types["share"] = types.trips / types.groupby("route_id").trips.transform("sum")
     types = types.sort_values(["route_id", "trips"], ascending=[True, False])
@@ -149,6 +158,8 @@ def clean_speeds(log):
 
 
 def clean_ridership(log, calendar, speeds, segments, routes):
+    """Clean the ridership data, label its zeros, join it to speeds and calculate hourly shares."""
+    # Months, weekdays and hours in which a bus was recorded on each route.
     route_of = segments.set_index("segment_id").route_id
     seen = speeds[["segment_id"] + SLOT].assign(route_id=speeds.segment_id.map(route_of))
     seen = seen[["route_id"] + SLOT].drop_duplicates().assign(bus_seen=True)
@@ -160,6 +171,7 @@ def clean_ridership(log, calendar, speeds, segments, routes):
     rows_before, columns_before = raw.shape
     riders_before, transfers_before = int(raw.ridership.sum()), int(raw.transfers.sum())
 
+    # Make the route codes match the speed data (Q06 becomes Q6).
     published = pd.Series(raw.bus_route.cat.categories.astype(str))
     renamed = dict(zip(published, fix_route(published)))
     changed = [old for old, new in renamed.items() if old != new]
@@ -167,6 +179,7 @@ def clean_ridership(log, calendar, speeds, segments, routes):
               len(published) - len(set(renamed.values())))
     log.change("bus_ridership", f"Route codes {', '.join(changed)}", "renamed",
                raw.bus_route.isin(changed).sum(), "Speed data writes them without the zero")
+    # Remove route codes without any rider, and the hour skipped by the clock change.
     totals = raw.groupby("bus_route", observed=True).ridership.sum()
     unused = totals.index[totals == 0]
     is_unused = raw.bus_route.isin(unused)
@@ -178,11 +191,13 @@ def clean_ridership(log, calendar, speeds, segments, routes):
                "This hour did not exist: clocks moved forward")
     frame = raw.loc[~is_unused & ~is_skipped].copy()
     del raw
+    # Turn the text timestamp into a date and an hour, then add the calendar.
     frame["route_id"] = frame.bus_route.astype(str).map(renamed)
     frame["date"] = frame.timestamp.dt.normalize()
     frame["hour"] = frame.timestamp.dt.hour.astype("int8")
     frame = frame.merge(calendar[["date", "date_key", "month", "day_number"]], on="date",
                         validate="many_to_one")
+    # Separate true zeros from hours without service.
     frame = frame.merge(seen, on=["route_id"] + SLOT, how="left", validate="many_to_one")
     frame["service_status"] = service_status(frame.ridership, frame.bus_seen.notna())
     for status, reason in (
@@ -192,12 +207,14 @@ def clean_ridership(log, calendar, speeds, segments, routes):
         log.change("bus_ridership", f"service_status = {status}", "flagged",
                    (frame.service_status == status).sum(), reason)
 
+    # Riders and transfers must be the same as before cleaning.
     log.check("Bus riders", riders_before, frame.ridership.sum())
     log.check("Bus transfers", transfers_before, frame.transfers.sum())
     log.check("Ridership rows: before = after + removed", rows_before,
               len(frame) + is_unused.sum() + is_skipped.sum())
     log.check("Repeated ridership keys", 0, frame.duplicated(["route_id", "date_key", "hour"]).sum())
 
+    # Add yearly riders to the routes. A route without speed data stays, as Unknown.
     riders = frame.groupby("route_id").ridership.sum()
     routes = routes.merge(riders.rename("riders_2023"), on="route_id", how="outer")
     routes["primary_route_type"] = routes.primary_route_type.fillna("Unknown")
@@ -234,6 +251,7 @@ def clean_ridership(log, calendar, speeds, segments, routes):
 
 
 def main():
+    """Run both cleaning steps, then save the tables and the record of changes."""
     log = QualityLog("bus")
     calendar = build_calendar()
     speeds, segments, stops, routes = clean_speeds(log)

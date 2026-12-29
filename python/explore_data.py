@@ -26,6 +26,7 @@ SPEED_KEY = ["year", "month", "day_of_week", "hour_of_day", "route_id", "directi
 
 
 def files(folder):
+    """List the raw files of one dataset, or stop if there are none."""
     found = sorted((RAW / folder).glob("*.csv.gz"))
     if not found:
         raise SystemExit(f"No files in {RAW / folder}. Run download_data.py first.")
@@ -36,9 +37,11 @@ class ColumnProfile:
     """Accumulate per-column statistics over several files."""
 
     def __init__(self, source):
+        """Start an empty profile for one dataset."""
         self.source, self.rows, self.columns = source, 0, {}
 
     def add(self, frame):
+        """Update type, missing values, minimum and maximum with one more file."""
         self.rows += len(frame)
         for name, col in frame.items():
             entry = self.columns.setdefault(
@@ -51,6 +54,7 @@ class ColumnProfile:
                 entry["max"] = high if entry["max"] is None else max(entry["max"], high)
 
     def table(self):
+        """Return the profile as one row per column."""
         return [{"source": self.source, "column": name, "rows": self.rows, **stats}
                 for name, stats in self.columns.items()]
 
@@ -119,6 +123,7 @@ def check_detail_week(prefix, folder, id_column):
 
 
 def profile_speeds():
+    """Examine the raw speed data: repeated rows, gaps, unusual values and wrong weekdays."""
     profile, totals = ColumnProfile("S2"), []
     count = dict.fromkeys(["duplicate_keys", "duplicate_keys_ignoring_distance", "under_5_trips", "zero_distance",
                            "speed_mismatch", "weekday_mismatch", "over_30_mph",
@@ -174,6 +179,7 @@ def profile_speeds():
 
 
 def profile_capacity():
+    """Examine the raw express capacity data: repeated rows, few trips and full loads."""
     frame = pd.read_csv(RAW / "express_capacity.csv.gz")
     profile = ColumnProfile("S3")
     profile.add(frame)
@@ -194,6 +200,7 @@ def profile_capacity():
 
 
 def profile_traffic():
+    """Examine the raw traffic counts: repeated times, zeros and incomplete days."""
     frame = pd.read_csv(RAW / "traffic_counts.csv.gz")
     profile = ColumnProfile("S6")
     profile.add(frame)
@@ -219,6 +226,7 @@ def profile_traffic():
 
 
 def main():
+    """Profile all six datasets, test the joins between them and save the results."""
     OUT.mkdir(parents=True, exist_ok=True)
     results, columns = {}, []
 

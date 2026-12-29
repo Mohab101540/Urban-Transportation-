@@ -31,6 +31,7 @@ COLORS = {"Peak-only": SERIES["Express"], "All-day": SERIES["Local"],
 
 
 def fit(shares, k, seed=SEED):
+    """Run K-means on the 24 hourly shares. The fixed seed gives the same groups in every run."""
     return KMeans(n_clusters=k, n_init=STARTS, random_state=seed).fit(shares[HOURS].to_numpy())
 
 
@@ -96,9 +97,11 @@ def describe(shares, labels, ranking):
 
 
 def study(kind, shares, rides, calendar, groups):
+    """Cluster one kind of place, then test whether other minimum sizes give the same groups."""
     names = NAMES[kind]
     kept = shares[shares.weekday_riders_per_day >= MIN_RIDERS]
     scores, labels = score_k(kept), cluster(kept, names)
+    # Repeat the clustering with other minimum numbers of riders.
     minimums = {}
     for minimum in TESTED_MINIMUMS:
         other = shares[shares.weekday_riders_per_day >= minimum]
@@ -138,6 +141,7 @@ def service_when_quiet(labels, calendar):
 
 
 def chart_k(scores):
+    """Draw the elbow and silhouette charts used to choose the number of clusters."""
     figure, (elbow, silhouette) = plt.subplots(1, 2, figsize=(11, 3.9))
     figure.subplots_adjust(wspace=0.22)
     for axis, column in ((elbow, "unexplained_pct"), (silhouette, "silhouette")):
@@ -179,6 +183,7 @@ def chart_patterns(kind, shares, labels, places, spots, title):
 
 
 def chart_map(stations):
+    """Draw the map of stations, coloured by cluster."""
     figure, axis = plt.subplots(figsize=(8.6, 8.2))
     stations = stations.sort_values("weekday_riders_per_day", ascending=False)
     axis.scatter(stations.longitude, stations.latitude, s=stations.weekday_riders_per_day / 260,
@@ -204,6 +209,7 @@ def chart_map(stations):
 
 
 def main():
+    """Cluster bus routes and stations, then save the results and charts."""
     calendar = pd.read_parquet(PROCESSED / "calendar.parquet")
     routes = pd.read_parquet(PROCESSED / "bus_routes.parquet").set_index("route_id")
     places = pd.read_parquet(PROCESSED / "station_complexes.parquet").set_index("complex_id")

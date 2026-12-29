@@ -31,6 +31,7 @@ WIDTH, GAP, ROW, HEIGHT = 5.4, 1.5, 0.34, 17.5
 
 
 def read_schema():
+    """Read tables, columns and keys from the live database, so the diagram matches it."""
     connection = connect()
     cursor = connection.cursor()
     cursor.execute("""SELECT table_name, column_name, column_type, column_key = 'PRI'
@@ -59,6 +60,7 @@ def shorten(columns):
 
 
 def draw_table(axis, name, columns, x, top):
+    """Draw one table as a box and return the position of each column."""
     height = ROW * (len(columns) + 1.25)
     axis.add_patch(Rectangle((x, top - height), WIDTH, height, facecolor="white",
                              edgecolor="#b5b5b5", linewidth=1, zorder=2))
@@ -98,6 +100,7 @@ def draw_link(axis, parent, child, column, one_to_one, shift):
     axis.plot(*zip(*path), color=LINE, linewidth=1.3, zorder=1)
 
     def across(point, back, size=0.11):
+        """End points of a short bar across the line, at a distance from the table."""
         x, y = point[0] + way[0] * back, point[1] + way[1] * back
         return [x - way[1] * size, x + way[1] * size], [y - way[0] * size, y + way[0] * size]
 
@@ -112,6 +115,7 @@ def draw_link(axis, parent, child, column, one_to_one, shift):
 
 
 def main():
+    """Place all tables, draw their links and save the diagram."""
     columns, links = read_schema()
     placed = [name for column in LAYOUT for name in column]
     if set(placed) != set(columns):

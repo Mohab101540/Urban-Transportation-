@@ -57,6 +57,7 @@ def concentration(table):
 
 
 def bars(table, labels, color, title, subtitle, name):
+    """Draw the ten busiest places as sorted bars."""
     top = table.head(TOP).iloc[::-1]
     millions = top.riders_2023 / 1e6
     figure, axis = plt.subplots(figsize=(9, 4.4))
@@ -119,6 +120,7 @@ def station_map(stations, labels):
 
 
 def main():
+    """Rank routes and stations, then save the tables, charts and map."""
     calendar = pd.read_parquet(PROCESSED / "calendar.parquet")
     columns = ["date_key", "ridership"]
     routes = rank_by_riders(pd.read_parquet(PROCESSED / "bus_ridership.parquet",

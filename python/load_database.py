@@ -42,12 +42,14 @@ CLUSTERS = {"bus_clusters": ("q8_bus_clusters.csv", ["route_id", "cluster"]),
 
 
 def source_file(table):
+    """Path of the file that fills a table."""
     if table in CLUSTERS:
         return OUTPUTS / "eda" / CLUSTERS[table][0]
     return PROCESSED / f"{table}.parquet"
 
 
 def read_source(table):
+    """Read the source file of a table. IDs stay text."""
     if table not in CLUSTERS:
         return pq.read_table(source_file(table))
     columns = CLUSTERS[table][1]
@@ -56,6 +58,7 @@ def read_source(table):
 
 
 def read_settings(path=ROOT / ".env"):
+    """Read the database login from the local .env file, which Git ignores."""
     if not path.exists():
         raise SystemExit("No .env file. Copy .env.example to .env and add your password.")
     lines = [line.strip() for line in path.read_text("utf-8").splitlines()]
@@ -70,6 +73,7 @@ def read_settings(path=ROOT / ".env"):
 
 
 def connect():
+    """Open a connection to the project database."""
     try:
         return mysql.connector.connect(**read_settings())
     except mysql.connector.Error as error:
@@ -82,6 +86,7 @@ def statements(sql):
 
 
 def create_tables():
+    """Create all tables again from sql/schema.sql."""
     connection = connect()
     cursor = connection.cursor()
     cursor.execute("SELECT VERSION()")
@@ -138,6 +143,7 @@ def compare(table):
 
 
 def main():
+    """Create and fill the tables, then compare each one with its source file."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare only, change nothing")
     args = parser.parse_args()

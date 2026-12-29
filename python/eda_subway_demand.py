@@ -28,6 +28,7 @@ def city_total(rides, calendar):
 
 
 def load_subway():
+    """Subway riders of the whole city by date and hour, without the two tram stations."""
     stations = pd.read_parquet(PROCESSED / "station_complexes.parquet")
     rides = pd.read_parquet(PROCESSED / "subway_ridership.parquet",
                             columns=["complex_id", "date_key", "hour", "ridership"])
@@ -80,6 +81,7 @@ def describe(hourly):
 
 
 def line_chart(x, table, labels, title, subtitle, name, ylabel, bottom):
+    """Draw one line for buses and one for the subway."""
     figure, axis = plt.subplots(figsize=(9, 4))
     for mode, color in COLORS.items():
         axis.plot(x, table[mode], color=color, linewidth=2, marker="o", markersize=5,
@@ -94,6 +96,7 @@ def line_chart(x, table, labels, title, subtitle, name, ylabel, bottom):
 
 
 def main():
+    """Compare bus and subway demand by hour and month, and save the results."""
     subway, tram_riders = load_subway()
     results, grids, shares, months = {"tram_riders_left_out": tram_riders}, {}, {}, {}
     for mode, hourly in (("Bus", load_rides()), ("Subway", subway)):

@@ -38,6 +38,7 @@ def map_sites():
 
 
 def paired_recorders():
+    """Draw the two recorders at one site after they were separated."""
     counts = pd.read_parquet(PROCESSED / "traffic_counts.parquet")
     rows = counts[counts.site_id == PAIRED_EXAMPLE].copy()
     rows["time"] = (pd.to_datetime(rows.date_key.astype(str))

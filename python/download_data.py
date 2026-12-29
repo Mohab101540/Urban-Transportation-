@@ -39,6 +39,7 @@ SPEED_COLUMNS = (
 
 
 def between(start, end):
+    """Filter for one period. The end date itself is not included."""
     return (
         f"transit_timestamp >= '{start}T00:00:00' "
         f"AND transit_timestamp < '{end}T00:00:00'"
@@ -88,11 +89,13 @@ def build_jobs():
 
 
 def count_rows(path):
+    """Count the data rows of a compressed CSV file, without its header."""
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
         return sum(1 for _ in csv.reader(handle)) - 1
 
 
 def fetch(job, attempts=5):
+    """Download one file, check it and return its record. Failed downloads are tried again."""
     source, name, host, dataset, query = job
     target = RAW / name
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -102,6 +105,7 @@ def fetch(job, attempts=5):
     for attempt in range(1, attempts + 1):
         started = time.time()
         try:
+            # Save the file in blocks and calculate its checksum at the same time.
             digest = hashlib.sha256()
             with requests.get(url, params={"$query": full_query}, stream=True,
                               timeout=(20, 300)) as response:
@@ -111,6 +115,7 @@ def fetch(job, attempts=5):
                         digest.update(block)
                         out.write(block)
             rows = count_rows(partial)
+            # An empty or cut-off file counts as a failure.
             if rows <= 0:
                 raise ValueError("empty response")
             if rows >= ROW_LIMIT:
@@ -129,6 +134,7 @@ def fetch(job, attempts=5):
 
 
 def main():
+    """Download every missing file and record its query, row count and checksum."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", nargs="+", metavar="S1", help="sources to download")
     parser.add_argument("--workers", type=int, default=4)

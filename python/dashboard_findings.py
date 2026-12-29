@@ -26,6 +26,7 @@ def busiest_hours(hourly):
 
 
 def main():
+    """Combine the dashboard files into one summary for each borough and busy route."""
     top = pd.read_csv(SQL / "q3_1_busiest_routes.csv").head(KEEP)
     worst = pd.read_csv(SQL / "q5_2_worst_segments.csv").head(KEEP)
     routes = pd.read_csv(SQL / "q6_1_busy_and_slow_routes.csv")

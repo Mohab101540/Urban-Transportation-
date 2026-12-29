@@ -61,6 +61,7 @@ def fix_negative_transfers(transfers):
 
 
 def clean_stations(log, ridership_ids):
+    """Build the station table: full borough names, two added tram stations and a ridership flag."""
     raw = pd.read_csv(RAW / "subway_complexes.csv.gz", dtype={"complex_id": str})
     stations = pd.DataFrame({
         "complex_id": raw.complex_id,
@@ -72,6 +73,7 @@ def clean_stations(log, ridership_ids):
     log.change("station_complexes", "Borough codes M, Bx, Bk, Q, SI", "written in full",
                len(stations), "Matches the borough names in the bus tables")
 
+    # The station file has no trams, so take them from the full-detail week.
     detail = pd.concat([pd.read_csv(path, dtype={"station_complex_id": str}, usecols=[
         "transit_mode", "station_complex_id", "station_complex", "borough", "latitude",
         "longitude"]).query("transit_mode == 'tram'")
@@ -83,6 +85,7 @@ def clean_stations(log, ridership_ids):
                len(trams), "Names and coordinates come from the full-detail week")
 
     stations = pd.concat([stations, trams], ignore_index=True)
+    # Keep stations without ridership and flag them.
     stations["has_ridership"] = stations.complex_id.isin(ridership_ids)
     without = stations[~stations.has_ridership]
     log.change("station_complexes", "Staten Island Railway stations", "mode = subway",
@@ -103,6 +106,7 @@ def clean_stations(log, ridership_ids):
 
 
 def read_ridership():
+    """Read all weekly files with the right data types. Station IDs are text because of TRAM1."""
     frame = pd.concat([pd.read_csv(path, dtype={"station_complex_id": str}).astype(
         {"ridership": "int32", "transfers": "int32"}) for path in raw_files("subway_ridership")],
         ignore_index=True)
@@ -155,12 +159,14 @@ def compare_limits(weekday_rows, weekday_gaps, gaps):
 
 
 def clean_ridership(log, calendar):
+    """Fix negative transfers, fill short gaps with zero and leave long gaps missing."""
     frame, columns_before = read_ridership()
     rows_before, riders_before = len(frame), int(frame.ridership.sum())
     transfers_before = int(frame.transfers.sum())
     log.check("Rows at 02:00 on 12 March before cleaning", 0,
               frame.timestamp.eq(SKIPPED_HOUR).sum())
 
+    # A count cannot be negative.
     negative = frame.transfers[frame.transfers < 0]
     frame["transfers"] = fix_negative_transfers(frame.transfers)
     log.change("subway_ridership", "Negative transfers", "set to zero", len(negative),
@@ -170,12 +176,14 @@ def clean_ridership(log, calendar):
     log.change("subway_ridership", "Published transit_mode", "column dropped", rows_before,
                "It depends only on the station, so mode is kept in station_complexes")
 
+    # Build a grid of every station and hour to find the missing rows.
     hours = pd.date_range(calendar.date.iloc[0], periods=len(calendar) * 24, freq="h")
     hours = hours[hours != SKIPPED_HOUR]
     present = frame.assign(present=True).pivot(
         index="timestamp", columns="complex_id", values="present").reindex(hours).notna()
     gaps = missing_hours(present)
     gaps["usual"] = usual_riders(frame, gaps)
+    # Short gaps mean no riders. Long gaps may be closures, so they stay missing.
     short = gaps.gap_hours <= GAP_LIMIT
     log.change("subway_ridership", f"Gap of up to {GAP_LIMIT} hours", "filled with zero, is_filled",
                short.sum(), "The source leaves out hours with no riders")
@@ -185,12 +193,14 @@ def clean_ridership(log, calendar):
     log.change("subway_ridership", f"Gap of more than {GAP_LIMIT} hours", "left missing",
                (~short).sum(), "The station may have been closed")
 
+    # Add the short gaps as rows with zero riders.
     filled = gaps.loc[short, KEY].assign(ridership=0, transfers=0, is_filled=True)
     frame = pd.concat([frame.assign(is_filled=False), filled], ignore_index=True)
     for table in (frame, gaps):
         table["date_key"] = table.timestamp.dt.strftime("%Y%m%d").astype("int32")
         table["hour"] = table.timestamp.dt.hour.astype("int8")
 
+    # Riders must not change, and every station-hour must be accounted for.
     log.check("Subway riders", riders_before, frame.ridership.sum())
     log.check("Subway transfers: before + negatives set to zero = after",
               transfers_before - negative.sum(), frame.transfers.sum())
@@ -200,6 +210,7 @@ def clean_ridership(log, calendar):
     log.check("Rows at 02:00 on 12 March after cleaning", 0, frame.timestamp.eq(SKIPPED_HOUR).sum())
     log.check("Repeated ridership keys", 0, frame.duplicated(["complex_id", "date_key", "hour"]).sum())
 
+    # Normalise: each hour as a share of the station's weekday riders.
     weekday = calendar.date_key[calendar.day_type == "Weekday"]
     rows, weekday_gaps = (t[t.date_key.isin(weekday)] for t in (frame, gaps))
     share = hourly_share(rows)
@@ -215,6 +226,7 @@ def clean_ridership(log, calendar):
 
 
 def main():
+    """Run both cleaning steps, then save the tables, the changes and the test of the gap limit."""
     log = QualityLog("subway")
     ridership, share, limits = clean_ridership(log, build_calendar())
     stations = clean_stations(log, ridership.complex_id.unique())

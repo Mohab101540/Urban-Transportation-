@@ -34,6 +34,7 @@ def compare_repeats(frame, ignored):
 
 
 def check_speeds():
+    """Test for each month whether repeated speed rows are copies or different trips."""
     result = {}
     for path in files("bus_speeds"):
         frame = pd.read_csv(path, usecols=SPEED_KEY + SAME_VALUES)
@@ -52,6 +53,7 @@ def check_speeds():
 
 
 def check_subway_gaps():
+    """Measure how many station-hours are missing and how long each gap is."""
     parts = [pd.read_csv(p, usecols=["transit_timestamp", "station_complex_id"],
                          dtype={"station_complex_id": str}) for p in files("subway_ridership")]
     seen = pd.concat(parts)
@@ -87,12 +89,14 @@ def check_subway_gaps():
 
 
 def riders_at(folder, week, hours):
+    """Riders of the whole city in the given hours of one weekly file."""
     frame = pd.read_csv(RAW / folder / f"{week}.csv.gz")
     return {h: int(frame.ridership[frame.transit_timestamp.str.startswith(h)].sum())
             for h in hours}
 
 
 def check_bx18():
+    """Riders per month on BX18, the one route missing from the speed data."""
     monthly = {}
     for path in files("bus_ridership"):
         frame = pd.read_csv(path, usecols=["transit_timestamp", "bus_route", "ridership"])
@@ -103,6 +107,7 @@ def check_bx18():
 
 
 def check_paired_counts():
+    """Compare the two volumes published for the same site and time."""
     frame = pd.read_csv(RAW / "traffic_counts.csv.gz")
     key = ["segmentid", "direction", "yr", "m", "d", "hh", "mm"]
     frame["series"] = frame.groupby(key).cumcount()
@@ -114,6 +119,7 @@ def check_paired_counts():
 
 
 def check_checksums():
+    """Calculate every checksum again and compare it with the record of the download."""
     manifest = json.loads((RAW / "manifest.json").read_text("utf-8"))
     correct = 0
     for name, record in manifest.items():
@@ -126,6 +132,7 @@ def check_checksums():
 
 
 def main():
+    """Run all extra checks and save the results."""
     march = ["2023-03-12T01", "2023-03-12T02", "2023-03-12T03"]
     november = ["2023-11-05T00", "2023-11-05T01", "2023-11-05T02"]
     results = {

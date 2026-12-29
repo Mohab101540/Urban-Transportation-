@@ -22,6 +22,7 @@ def variance_explained(values, groups):
 
 
 def demand(results):
+    """Describe daily bus riders and what explains the difference between weekdays."""
     hourly = load_rides()
     daily = hourly.groupby(["date", "month", "day_of_week", "day_type"],
                            as_index=False).ridership.sum()
@@ -45,6 +46,7 @@ def demand(results):
 def percent_lost(speeds, hours):
     """Percent of speed each segment loses in these hours, against its own late evening."""
     def total(chosen):
+        """Speed of each segment over the chosen hours, if it has enough trips."""
         out = speeds[speeds.hour.isin(chosen)].groupby("segment_id")[
             ["trips", "total_miles", "total_minutes"]].sum()
         out = out[out.trips >= MIN_TRIPS]
@@ -53,6 +55,7 @@ def percent_lost(speeds, hours):
 
 
 def speed(results):
+    """Describe segment speeds and the speed lost at peak times, and draw the histogram."""
     segments = pd.read_parquet(PROCESSED / "bus_segments.parquet")
     stops = pd.read_parquet(PROCESSED / "bus_stops.parquet")
     unnamed = stops.stop_id[~stops.has_location]
@@ -64,10 +67,12 @@ def speed(results):
     speeds = speeds[speeds.segment_id.isin(keep.segment_id)]
 
     def spread(values):
+        """Mean and percentiles of a set of values."""
         q = values.quantile([0.1, 0.25, 0.5, 0.75, 0.9])
         return {"segments": len(values), "mean": values.mean(),
                 **{f"p{int(k * 100)}": v for k, v in q.items()}}
 
+    # Each segment is compared with its own late-evening speed.
     both = percent_lost(speeds, AM + PM)
     results["percent_speed_lost_per_segment"] = spread(both)
     paired = pd.concat([percent_lost(speeds, AM), percent_lost(speeds, PM)], axis=1,
@@ -76,6 +81,7 @@ def speed(results):
         "segments": len(paired), "am_median": paired.am.median(), "pm_median": paired.pm.median(),
         "share_losing_more_in_pm": float((paired.pm > paired.am).mean()),
         "median_difference_points": (paired.pm - paired.am).median()}
+    # Is the pattern the same in both halves of the year?
     halves = pd.concat([percent_lost(speeds[speeds.month <= 6], AM + PM),
                         percent_lost(speeds[speeds.month > 6], AM + PM)], axis=1,
                        keys=["first", "second"]).dropna()
@@ -105,6 +111,7 @@ def speed(results):
 
 
 def main():
+    """Calculate all statistics and save them as JSON."""
     results = {}
     demand(results)
     speed(results)

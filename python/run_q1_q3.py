@@ -49,6 +49,7 @@ def read_sql(name):
 
 
 def connect():
+    """Open DuckDB with one view for each cleaned file."""
     connection = duckdb.connect(config={"memory_limit": "1GB", "threads": 1})
     for path in PROCESSED.glob("*.parquet"):
         connection.execute(f"CREATE VIEW {path.stem} AS "
@@ -61,10 +62,12 @@ def connect():
 
 
 def save(frame, path):
+    """Save a result as CSV."""
     frame.convert_dtypes().to_csv(path, index=False)  # writes whole numbers as 63, not 63.0
 
 
 def run(connection):
+    """Run all queries and export views in DuckDB and save the results."""
     queries, views = {}, {}
     for name, query in read_sql("q1_q3.sql").items():
         queries[name] = connection.execute(query).df()
@@ -124,6 +127,7 @@ def same_result(expected, found, keys=None):
 
 
 def close(expected, actual, tolerance):
+    """True if both sets of numbers have the same shape and agree within the tolerance."""
     expected, actual = np.asarray(expected, float), np.asarray(actual, float)
     return bool(expected.shape == actual.shape
                 and np.allclose(expected, actual, atol=tolerance, rtol=1e-9, equal_nan=True))
@@ -188,6 +192,7 @@ def check_queries(q):
 
 
 def mph(frame):
+    """Speed as total distance divided by total time."""
     return frame.total_miles / (frame.total_minutes / 60)
 
 
@@ -197,6 +202,7 @@ def check_views(connection, q, v):
               for name, keys in VIEW_KEYS.items()}
 
     def one(query):
+        """First row of a query result."""
         return connection.execute(query).fetchone()
 
     # Dashboard 1: apply the Tableau formulas and compare with the queries.
@@ -288,6 +294,7 @@ def check_views(connection, q, v):
 
 
 def report(checks, name, **extra):
+    """Save the results of the checks and stop if one failed."""
     checks = {check: bool(passed) for check, passed in checks.items()}
     (OUT / name).write_text(json.dumps({"checks": checks, **extra}, indent=2), "utf-8")
     failed = [check for check, passed in checks.items() if not passed]
@@ -297,6 +304,7 @@ def report(checks, name, **extra):
 
 
 def main():
+    """Run and check the queries in DuckDB and, if asked, in MySQL."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mysql", action="store_true", help="also run in the project database")
     use_mysql = parser.parse_args().mysql

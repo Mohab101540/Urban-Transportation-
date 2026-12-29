@@ -59,18 +59,22 @@ class QualityLog:
     """Record what cleaning changed, and stop if totals do not reconcile."""
 
     def __init__(self, name):
+        """Start an empty record with the name used for its files."""
         self.name, self.tables, self.changes, self.checks = name, [], [], []
 
     def table(self, name, before_rows, before_columns, after_rows, after_columns):
+        """Record the size of a table before and after cleaning."""
         self.tables.append({"table": name, "rows_before": int(before_rows),
                             "columns_before": before_columns, "rows_after": int(after_rows),
                             "columns_after": after_columns})
 
     def change(self, table, rule, action, rows, reason):
+        """Record one cleaning rule, the number of rows it affected and the reason."""
         self.changes.append({"table": table, "rule": rule, "action": action,
                              "rows": int(rows), "reason": reason})
 
     def check(self, description, before, after, tolerance=0.0):
+        """Compare a total before and after cleaning, and stop the program if it changed."""
         passed = bool(abs(before - after) <= tolerance * max(abs(before), 1))
         self.checks.append({"check": description, "before": float(before),
                             "after": float(after), "passed": passed})
@@ -78,6 +82,7 @@ class QualityLog:
             raise SystemExit(f"FAILED: {description}: {before} became {after}")
 
     def save(self):
+        """Write the record as JSON, and the list of changes as CSV."""
         folder = OUTPUTS / "cleaning"
         folder.mkdir(parents=True, exist_ok=True)
         content = {"tables": self.tables, "changes": self.changes, "checks": self.checks}
@@ -86,6 +91,7 @@ class QualityLog:
 
 
 def save_processed(frame, name):
+    """Save a cleaned table as Parquet, which keeps the data type of every column."""
     PROCESSED.mkdir(parents=True, exist_ok=True)
     frame.to_parquet(PROCESSED / f"{name}.parquet", index=False)
     print(f"{name}: {len(frame):,} rows, {frame.shape[1]} columns", flush=True)

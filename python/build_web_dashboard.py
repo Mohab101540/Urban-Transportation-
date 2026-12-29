@@ -32,6 +32,7 @@ def cube(frame, keys, sizes, value):
 
 
 def whole(array):
+    """Round to whole numbers, which keeps the data file small."""
     return np.rint(array).astype(int).tolist()
 
 
@@ -153,6 +154,7 @@ def tables():
 
 
 def build():
+    """Collect every table the web dashboard needs in one dictionary."""
     connection = connect()
     views = read_sql("export_views.sql")
     for name in VIEWS:
@@ -169,6 +171,7 @@ def build():
 
 
 def main():
+    """Write the data as a JavaScript file, so the page opens without a server."""
     text = json.dumps(build(), separators=(",", ":"), allow_nan=False)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(f"window.DATA={text};\n", "utf-8")

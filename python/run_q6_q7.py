@@ -21,6 +21,7 @@ SHOWN = 15
 
 
 def run_queries():
+    """Run the seven queries in MySQL and save the results."""
     results, connection = {}, connect()
     cursor = connection.cursor()
     for name, query in read_sql("q6_q7.sql").items():
@@ -63,6 +64,7 @@ def route_table():
     named = ~speeds.from_stop_id.isin(unnamed) & ~speeds.to_stop_id.isin(unnamed)
 
     def mph(frame, keys):
+        """Speed as total distance divided by total time for each group."""
         sums = frame.groupby(keys)[["total_miles", "total_minutes"]].sum()
         return 60 * sums.total_miles / sums.total_minutes
 
@@ -89,12 +91,14 @@ def busy_and_slow(table, speed="mph"):
 
 
 def check(q, table, hours, load):
+    """Calculate every query result again in Pandas and compare."""
     checks = {}
     ours = q["q6_1_busy_and_slow_routes"].set_index("route_id").reindex(table.index)
     checks["q6_1 riders"] = close(table.riders, ours.riders_per_day, 0.51)
     checks["q6_1 speed"] = close(table.mph, ours.speed_mph, 0.0051)
     checks["q6_1 busy and slow"] = (busy_and_slow(table) == (ours.quadrant == "Busy and slow")).all()
 
+    # Q6: quieter half against busier half, and speed by hour.
     halves = q["q6_2_busy_against_quiet"].set_index("route_type")
     checks["q6_2 routes"] = halves.routes.to_dict() == table.type.value_counts().to_dict()
     half = table.riders.groupby(table.type).rank(method="first") > (
@@ -107,6 +111,7 @@ def check(q, table, hours, load):
     checks["q6_3 riders"] = close(expected.riders, cells.riders_per_day, 0.51)
     checks["q6_3 speed"] = close(expected.mph, cells.speed_mph, 0.0051)
 
+    # Q7: load by route, by hour and by direction.
     weekday = load[load.day_type == "Weekday"]
     routes = load_of(weekday, ["route_id", "direction"])
     ours = q["q7_1_fullest_and_emptiest_routes"].set_index(["route_id", "direction"]).reindex(routes.index)
@@ -149,6 +154,7 @@ def check_dashboard(q, load):
 
 
 def describe(q, table, load):
+    """Calculate the statistics on busy routes and express load used in the report."""
     weekday = load[load.day_type == "Weekday"]
     routes = load_of(weekday, ["route_id", "direction"]).load
     cells = load_of(weekday, ["route_id", "direction", "hour"])
@@ -156,6 +162,7 @@ def describe(q, table, load):
     fullest = kept.load.groupby(["route_id", "direction"]).max()
 
     def top(minimum):
+        """The fullest hour if at least this many trips are required."""
         name = cells.load[cells.trips >= minimum].idxmax()
         return {"route_direction_hour": [name[0], name[1], int(name[2])],
                 "load": round(cells.load[name], 1), "trips": int(cells.trips[name])}
@@ -223,6 +230,7 @@ def draw_heatmap(load):
 
 
 def main():
+    """Run and check the queries, then save the statistics and draw the chart."""
     OUT.mkdir(parents=True, exist_ok=True)
     load = pd.read_parquet(PROCESSED / "express_load.parquet")
     load["load_percentage"] = load.load_percentage.round(2)

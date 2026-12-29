@@ -27,12 +27,14 @@ PEAK, LATE = [7, 8, 14, 15, 16, 17, 18], [21, 22, 23]
 
 
 def read_queries():
+    """Split the SQL file into its named queries."""
     text = (ROOT / "sql" / "q4_q5.sql").read_text("utf-8")
     pieces = re.split(r"^-- name: (\w+)\s*$", text, flags=re.M)[1:]
     return {name: body.split(";")[0] for name, body in zip(pieces[::2], pieces[1::2])}
 
 
 def run_queries():
+    """Run the six queries in DuckDB and save the results."""
     connection = duckdb.connect(config={"memory_limit": "1GB", "threads": 1})
     for table in TABLES:
         path = (PROCESSED / f"{table}.parquet").as_posix()
@@ -84,6 +86,7 @@ def same_as_saved(results):
 
 
 def mph(frame):
+    """Speed as total distance divided by total time."""
     return frame.total_miles / (frame.total_minutes / 60)
 
 
@@ -101,6 +104,7 @@ def check(results):
     amounts, checks = ["trips", "total_miles", "total_minutes"], {}
 
     def compare(name, expected, actual, tolerance):
+        """Record whether SQL and Pandas give the same numbers."""
         expected, actual = np.asarray(expected, float), np.asarray(actual, float)
         checks[name] = bool(len(expected) == len(actual)
                             and np.allclose(expected, actual, atol=tolerance, rtol=1e-9))
@@ -131,6 +135,7 @@ def check(results):
     late = late[late.trips >= 250]
 
     def losses(hours):
+        """Time lost by each segment, compared with its own late-evening speed."""
         peak = speeds[speeds.hour.isin(hours)].groupby("segment_id")[amounts].sum()
         peak = peak[peak.trips >= 250].join(late.add_suffix("_late"), how="inner")
         late_mph = peak.total_miles_late / (peak.total_minutes_late / 60)
@@ -184,6 +189,7 @@ def check(results):
 
 
 def draw(results):
+    """Draw the table of speeds by borough and the chart of the worst segments."""
     q = results["q4_1_speed_by_borough_and_period"].copy()
     grid = q.pivot(index="borough", columns="time_period", values="speed_mph")
     grid = grid.loc[grid.mean(axis=1).sort_values().index]
@@ -224,6 +230,7 @@ def draw(results):
 
 
 def main():
+    """Run the queries, compare them with Pandas and draw the charts."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mysql", action="store_true", help="run in the project database")
     OUT.mkdir(parents=True, exist_ok=True)
