@@ -37,7 +37,7 @@ We split it into nine smaller questions.
 | Q8 | Which daily patterns do routes and stations follow? |
 | Q9 | Are buses slower when more vehicles pass? |
 
-Three terms are used often. A **segment** is the part of a route between two stops where buses are timed. **Load** is the share of a bus's 55 seats that is taken. **Peak** means 07:00 to 08:59 and 14:00 to 18:59 on weekdays.
+Three terms are used often. A **segment** is the part of a route between two stops where buses are timed. **Load** is the share of a bus's 55 seats that is taken at the point where the bus is fullest. **Peak** means 07:00 to 08:59 and 14:00 to 18:59 on weekdays.
 
 # 3. Data
 
@@ -88,7 +88,16 @@ In the bus ridership file, 39% of the rows are zero. A zero can mean that nobody
 | Bus ran, nobody got on | 77,965 | Kept as a real zero |
 | No bus recorded | 703,769 | Kept and marked `no_service_seen` |
 
-The subway file has the opposite problem. It leaves out hours without riders. We filled gaps of up to 6 hours with zero (44,111 rows). We left longer gaps empty (41,849 hours), because the station may have been closed. We tested limits of 3 and 12 hours as well. The total changed by about 0.01%, and the 20 busiest stations stayed the same.
+This function sets the labels. NumPy checks whole columns at once, so three million rows need no loop:
+
+```python
+def service_status(ridership, bus_seen):
+    return np.select(
+        [(ridership > 0) & bus_seen, (ridership == 0) & bus_seen, ridership > 0],
+        ["served", "no_riders", "riders_without_speed_data"], default="no_service_seen")
+```
+
+The subway file has the opposite problem. It leaves out hours without riders. We filled gaps of up to 6 hours with zero (44,111 rows). We left longer gaps empty (41,849 hours), because the station may have been closed. We tested limits of 3 and 12 hours as well. The sum of the stations' weekday averages changed by about 0.01%, and the 20 busiest stations stayed the same.
 
 Two bus stops have no name or location anywhere in the data. We marked them and left them off the maps.
 
@@ -126,7 +135,7 @@ We compared the two standard rules, the z-score and the interquartile range (IQR
 
 The standard rules mostly mark fast roads and find no slow buses. Our rule finds unusual speeds in both directions, so we used it. We kept the 4,021 rows, because a very slow bus can be real. Removing them would change the average speed of any hour by 0.07 mph at most.
 
-We used the same idea for the subway. The highest values were at 161 St-Yankee Stadium and look like real events, so we kept them.
+We used the same idea for the subway. The largest outliers were at 161 St-Yankee Stadium and look like real events, so we kept them.
 
 ## 4.6 Checks after cleaning
 
@@ -192,7 +201,7 @@ The cleaned data is in a MySQL 8.0 database with 17 tables and 13,246,378 rows. 
 
 The database refuses wrong data. We tried to insert five bad rows, such as hour 24 and a load of 120%, and it rejected all five. After loading, we compared every table with its source file. All 283 comparisons matched.
 
-We wrote 21 queries and 10 views for Tableau. They use joins, `CASE`, common table expressions (named steps inside a query) and window functions. This one finds the slowest hour of each segment (Q4). It is slightly shortened:
+We wrote 21 queries and 10 views for Tableau. They use joins, `CASE`, common table expressions (named steps inside a query) and window functions. The queries for Q6 first add up riders and speeds to one row per route, and then join them. The query below finds the slowest hour of each segment (Q4). It is slightly shortened:
 
 ```sql
 WITH hourly AS (
@@ -237,7 +246,7 @@ We explored the data in Python with summary statistics and charts, and used SQL 
 
 *Figure 2. Buses are busiest at 07:00 and the subway at 17:00.*
 
-Weekday bus demand is highest in May and 19% lower in December. The subway is quietest in August, but does not drop in December.
+Weekday bus demand is highest in May and 19% lower in December. In December, buses are 12% below their average month, while the subway is 1% above its own. The subway is quietest in August.
 
 The busiest bus route is `Q58` with 6.6 million riders. The busiest station is Times Sq-42 St with 42.7 million. Just 63 of 347 bus routes carry half of all bus riders, and 63 of 428 stations carry half of all station riders.
 
@@ -255,13 +264,15 @@ Vehicle counts explain only part of this. At 20 counting sites, buses are faster
 
 ## 7.3 Busy, slow and full (Q6 and Q7)
 
-We call a route busy and slow if it has more riders and a lower speed than the median of its type. There are 102 such routes, and they carry 47.6% of bus riders. Busy local routes tend to be slower (rank correlation -0.35). Busy express routes do not (0.18).
+We call a route busy and slow if it has more riders and a lower speed than the median of its type. Of the 346 routes with both riders and speeds, 102 are busy and slow, and they carry 47.6% of bus riders. Busy local routes tend to be slower (rank correlation -0.35). Busy express routes do not (0.18).
 
-Only 5 of 158 express route directions reach 70% of their seats, even in their fullest hour. In Queens, morning buses are 34% full going west and 6% full going east. An almost empty bus may be the return trip of a fuller one.
+Only 5 of 158 express route directions reach 70% of their seats, even in their fullest hour: `SIM8`, `BXM7`, `SIM1C` and `SIM4C` southbound, and `BM2` westbound. The emptiest over the whole weekday are `BXM4` southbound (13.9%), and `QM40` and `QM12` eastbound (both 14.2%).
+
+In Queens, morning buses are 34% full going west and 6% full going east. An almost empty bus may be the return trip of a fuller one.
 
 ## 7.4 Daily patterns (Q8)
 
-We grouped routes and stations by their hourly shares with K-means from Scikit-learn. We chose the number of groups with the elbow and silhouette methods. For stations the two methods disagreed (3 and 2). We chose 3, because the third group cuts the unexplained difference between stations from 42% to 29%.
+We grouped routes and stations by their hourly shares with K-means from Scikit-learn. We left out places with fewer than 250 riders per weekday, because a few people can change their pattern. We chose the number of groups with the elbow and silhouette methods. For stations the two methods disagreed (3 and 2). We chose 3, because the third group cuts the unexplained difference between stations from 42% to 29%.
 
 | Group | Places | Main pattern |
 |---|---|---|
@@ -300,7 +311,7 @@ We also made a web version that opens in any browser without Tableau (`web_dashb
 
 # 10. Limits
 
-- The data covers one year, so we cannot say if the patterns repeat.
+- All the data is historical. We have no live data, and one year cannot show if the patterns repeat.
 - Only riders who paid are counted. The MTA estimates that more than 40% of bus riders do not pay (Office of the New York City Comptroller, 2025).
 - Slow buses do not prove heavy traffic. The travel time also includes stops, where passengers get on.
 - Seats are known for express buses only, from April to September.
@@ -309,7 +320,7 @@ We also made a web version that opens in any browser without Tableau (`web_dashb
 
 # 11. Conclusion
 
-Busy, slow and full are three different problems. They happen on different routes and at different hours, so an operator needs to check all three before choosing what to fix. The clearest place to start is weekday afternoons, on the small group of segments that loses the most time.
+Busy, slow and full are three different problems. They happen on different routes and at different hours, so an operator needs to check all three before choosing what to fix. After measuring again, the clearest place to act is weekday afternoons, on the small group of segments that loses the most time.
 
 Wrong route codes, split rows and unclear zeros gave no error message, but each one would have changed the results. That is why we spent so much of the project on cleaning.
 
