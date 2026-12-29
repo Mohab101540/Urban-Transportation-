@@ -1,6 +1,6 @@
 # 1. Cover Page
 
-Urban Transportation Analytics: New York City, 2023
+Urban Transportation Analytics: New York City, 2023
 
 Technical report
 
