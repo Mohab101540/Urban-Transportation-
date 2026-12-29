@@ -105,7 +105,8 @@ def style(path):
             for theme in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
                 fonts.attrib.pop(qn(f"w:{theme}"), None)
     document.styles["Title"].paragraph_format.space_before = Pt(200)  # the cover page
-    document.styles["Subtitle"].paragraph_format.space_before = Pt(12)
+    for name in ("Subtitle", "Author", "Date"):  # these inherit the space from Title
+        document.styles[name].paragraph_format.space_before = Pt(12)
     document.styles["Heading 1"].paragraph_format.page_break_before = True
     for paragraph in document.paragraphs:
         if paragraph.style.name == "Source Code":
